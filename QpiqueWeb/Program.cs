@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Npgsql.EntityFrameworkCore.PostgreSQL;
 using QpiqueWeb.Data;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
@@ -9,12 +10,11 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 // Inicializacion y conexion de la base de datos
 var builder = WebApplication.CreateBuilder(args);
 
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
-    ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
+var connection = builder.Configuration.GetConnectionString("PostgreSQL")
+    ?? throw new InvalidOperationException("Connection string PostgreSQL no encontrada");
 
-// Se usa Mysql para la base de datos
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseMySql(connectionString, new MySqlServerVersion(new Version(8, 0, 30))));
+    options.UseNpgsql(connection));
 
 // Filtro de errores
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();

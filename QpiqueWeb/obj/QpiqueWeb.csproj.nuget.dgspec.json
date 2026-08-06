@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\QpiqueWeb.csproj": {}
+    "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/QpiqueWeb.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\QpiqueWeb.csproj": {
+    "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/QpiqueWeb.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\QpiqueWeb.csproj",
+        "projectUniqueName": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/QpiqueWeb.csproj",
         "projectName": "QpiqueWeb",
-        "projectPath": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\QpiqueWeb.csproj",
-        "packagesPath": "C:\\Users\\Nahuel\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\obj\\",
+        "projectPath": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/QpiqueWeb.csproj",
+        "packagesPath": "/home/nahuel/.nuget/packages/",
+        "outputPath": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\Nahuel\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "/home/nahuel/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
@@ -32,11 +32,6 @@
           "warnAsError": [
             "NU1605"
           ]
-        },
-        "restoreAuditProperties": {
-          "enableAudit": "true",
-          "auditLevel": "low",
-          "auditMode": "direct"
         }
       },
       "frameworks": {
@@ -71,9 +66,9 @@
               "target": "Package",
               "version": "[9.0.0, )"
             },
-            "Pomelo.EntityFrameworkCore.MySql": {
+            "Npgsql.EntityFrameworkCore.PostgreSQL": {
               "target": "Package",
-              "version": "[8.0.3, )"
+              "version": "[8.0.0, )"
             }
           },
           "imports": [
@@ -87,6 +82,12 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[8.0.29, 8.0.29]"
+            }
+          ],
           "frameworkReferences": {
             "Microsoft.AspNetCore.App": {
               "privateAssets": "none"
@@ -95,7 +96,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.410/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/8.0.129/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

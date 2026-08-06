@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using QpiqueWeb.Data;
 using QpiqueWeb.Models;
+using System.Linq;
 using System.Security.Claims;
 
 namespace QpiqueWeb.Controllers.Api

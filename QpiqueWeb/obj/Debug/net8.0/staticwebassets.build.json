@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "aR1Fs2wvdj0hCHabOKELhCGHeCbEVTj1yNUTDn90Mo4=",
+  "Hash": "1K9rxTal+c6pKxpWtN2Gp9SA1dc4CT7ylCa7MFT2X7A=",
   "Source": "QpiqueWeb",
   "BasePath": "_content/QpiqueWeb",
   "Mode": "Default",
@@ -8,19 +8,19 @@
   "ReferencedProjectsConfiguration": [],
   "DiscoveryPatterns": [
     {
-      "Name": "QpiqueWeb\\wwwroot",
+      "Name": "QpiqueWeb/wwwroot",
       "Source": "QpiqueWeb",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "Pattern": "**"
     }
   ],
   "Assets": [
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\css\\site.css",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/css/site.css",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "css/site.css",
       "AssetKind": "All",
@@ -33,13 +33,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\css\\site.css"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/css/site.css"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\favicon.ico",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/favicon.ico",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "favicon.ico",
       "AssetKind": "All",
@@ -52,13 +52,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\favicon.ico"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/favicon.ico"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\js\\site.js",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/js/site.js",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "js/site.js",
       "AssetKind": "All",
@@ -71,13 +71,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\js\\site.js"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/js/site.js"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-grid.css",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-grid.css",
       "AssetKind": "All",
@@ -90,13 +90,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-grid.css"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-grid.css.map",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-grid.css.map",
       "AssetKind": "All",
@@ -109,13 +109,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-grid.css.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-grid.min.css",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-grid.min.css",
       "AssetKind": "All",
@@ -128,13 +128,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-grid.min.css"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-grid.min.css.map",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-grid.min.css.map",
       "AssetKind": "All",
@@ -147,13 +147,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-grid.min.css.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-grid.rtl.css",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-grid.rtl.css",
       "AssetKind": "All",
@@ -166,13 +166,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-grid.rtl.css"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-grid.rtl.css.map",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-grid.rtl.css.map",
       "AssetKind": "All",
@@ -185,13 +185,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-grid.rtl.css.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-grid.rtl.min.css",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-grid.rtl.min.css",
       "AssetKind": "All",
@@ -204,13 +204,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-grid.rtl.min.css"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-grid.rtl.min.css.map",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-grid.rtl.min.css.map",
       "AssetKind": "All",
@@ -223,13 +223,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-grid.rtl.min.css.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-reboot.css",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-reboot.css",
       "AssetKind": "All",
@@ -242,13 +242,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-reboot.css"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-reboot.css.map",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-reboot.css.map",
       "AssetKind": "All",
@@ -261,13 +261,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-reboot.css.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-reboot.min.css",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-reboot.min.css",
       "AssetKind": "All",
@@ -280,13 +280,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-reboot.min.css"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-reboot.min.css.map",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-reboot.min.css.map",
       "AssetKind": "All",
@@ -299,13 +299,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-reboot.min.css.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-reboot.rtl.css",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-reboot.rtl.css",
       "AssetKind": "All",
@@ -318,13 +318,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-reboot.rtl.css"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-reboot.rtl.css.map",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-reboot.rtl.css.map",
       "AssetKind": "All",
@@ -337,13 +337,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-reboot.rtl.css.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-reboot.rtl.min.css",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-reboot.rtl.min.css",
       "AssetKind": "All",
@@ -356,13 +356,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-reboot.rtl.min.css"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-reboot.rtl.min.css.map",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-reboot.rtl.min.css.map",
       "AssetKind": "All",
@@ -375,13 +375,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-reboot.rtl.min.css.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-utilities.css",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-utilities.css",
       "AssetKind": "All",
@@ -394,13 +394,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-utilities.css"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-utilities.css.map",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-utilities.css.map",
       "AssetKind": "All",
@@ -413,13 +413,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-utilities.css.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-utilities.min.css",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-utilities.min.css",
       "AssetKind": "All",
@@ -432,13 +432,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-utilities.min.css"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-utilities.min.css.map",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-utilities.min.css.map",
       "AssetKind": "All",
@@ -451,13 +451,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-utilities.min.css.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-utilities.rtl.css",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-utilities.rtl.css",
       "AssetKind": "All",
@@ -470,13 +470,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-utilities.rtl.css"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-utilities.rtl.css.map",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-utilities.rtl.css.map",
       "AssetKind": "All",
@@ -489,13 +489,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-utilities.rtl.css.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-utilities.rtl.min.css",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-utilities.rtl.min.css",
       "AssetKind": "All",
@@ -508,13 +508,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-utilities.rtl.min.css"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-utilities.rtl.min.css.map",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-utilities.rtl.min.css.map",
       "AssetKind": "All",
@@ -527,13 +527,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap-utilities.rtl.min.css.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap.css",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap.css",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap.css",
       "AssetKind": "All",
@@ -546,13 +546,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap.css"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap.css"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap.css.map",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap.css.map",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap.css.map",
       "AssetKind": "All",
@@ -565,13 +565,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap.css.map"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap.css.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap.min.css",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap.min.css",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap.min.css",
       "AssetKind": "All",
@@ -584,13 +584,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap.min.css"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap.min.css"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap.min.css.map",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap.min.css.map",
       "AssetKind": "All",
@@ -603,13 +603,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap.min.css.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap.rtl.css",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap.rtl.css",
       "AssetKind": "All",
@@ -622,13 +622,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap.rtl.css"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap.rtl.css.map",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap.rtl.css.map",
       "AssetKind": "All",
@@ -641,13 +641,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap.rtl.css.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap.rtl.min.css",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap.rtl.min.css",
       "AssetKind": "All",
@@ -660,13 +660,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap.rtl.min.css"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap.rtl.min.css.map",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap.rtl.min.css.map",
       "AssetKind": "All",
@@ -679,13 +679,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/css/bootstrap.rtl.min.css.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/js/bootstrap.bundle.js",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.bundle.js",
       "AssetKind": "All",
@@ -698,13 +698,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/js/bootstrap.bundle.js"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/js/bootstrap.bundle.js.map",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.bundle.js.map",
       "AssetKind": "All",
@@ -717,13 +717,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/js/bootstrap.bundle.js.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/js/bootstrap.bundle.min.js",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.bundle.min.js",
       "AssetKind": "All",
@@ -736,13 +736,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/js/bootstrap.bundle.min.js"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/js/bootstrap.bundle.min.js.map",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.bundle.min.js.map",
       "AssetKind": "All",
@@ -755,13 +755,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/js/bootstrap.bundle.min.js.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/js/bootstrap.esm.js",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.esm.js",
       "AssetKind": "All",
@@ -774,13 +774,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/js/bootstrap.esm.js"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/js/bootstrap.esm.js.map",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.esm.js.map",
       "AssetKind": "All",
@@ -793,13 +793,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/js/bootstrap.esm.js.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/js/bootstrap.esm.min.js",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.esm.min.js",
       "AssetKind": "All",
@@ -812,13 +812,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/js/bootstrap.esm.min.js"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/js/bootstrap.esm.min.js.map",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.esm.min.js.map",
       "AssetKind": "All",
@@ -831,13 +831,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/js/bootstrap.esm.min.js.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\js\\bootstrap.js",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/js/bootstrap.js",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.js",
       "AssetKind": "All",
@@ -850,13 +850,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\js\\bootstrap.js"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/js/bootstrap.js"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\js\\bootstrap.js.map",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/js/bootstrap.js.map",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.js.map",
       "AssetKind": "All",
@@ -869,13 +869,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\js\\bootstrap.js.map"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/js/bootstrap.js.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\js\\bootstrap.min.js",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/js/bootstrap.min.js",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.min.js",
       "AssetKind": "All",
@@ -888,13 +888,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\js\\bootstrap.min.js"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/js/bootstrap.min.js"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/js/bootstrap.min.js.map",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.min.js.map",
       "AssetKind": "All",
@@ -907,13 +907,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/dist/js/bootstrap.min.js.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\LICENSE",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/LICENSE",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/bootstrap/LICENSE",
       "AssetKind": "All",
@@ -926,13 +926,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\bootstrap\\LICENSE"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/bootstrap/LICENSE"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js",
       "AssetKind": "All",
@@ -945,13 +945,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js",
       "AssetKind": "All",
@@ -964,13 +964,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\jquery-validation-unobtrusive\\LICENSE.txt",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/jquery-validation-unobtrusive/LICENSE.txt",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/jquery-validation-unobtrusive/LICENSE.txt",
       "AssetKind": "All",
@@ -983,13 +983,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\jquery-validation-unobtrusive\\LICENSE.txt"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/jquery-validation-unobtrusive/LICENSE.txt"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\jquery-validation\\dist\\additional-methods.js",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/jquery-validation/dist/additional-methods.js",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/jquery-validation/dist/additional-methods.js",
       "AssetKind": "All",
@@ -1002,13 +1002,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\jquery-validation\\dist\\additional-methods.js"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/jquery-validation/dist/additional-methods.js"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\jquery-validation\\dist\\additional-methods.min.js",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/jquery-validation/dist/additional-methods.min.js",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/jquery-validation/dist/additional-methods.min.js",
       "AssetKind": "All",
@@ -1021,13 +1021,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\jquery-validation\\dist\\additional-methods.min.js"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/jquery-validation/dist/additional-methods.min.js"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\jquery-validation\\dist\\jquery.validate.js",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/jquery-validation/dist/jquery.validate.js",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/jquery-validation/dist/jquery.validate.js",
       "AssetKind": "All",
@@ -1040,13 +1040,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\jquery-validation\\dist\\jquery.validate.js"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/jquery-validation/dist/jquery.validate.js"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\jquery-validation\\dist\\jquery.validate.min.js",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/jquery-validation/dist/jquery.validate.min.js",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/jquery-validation/dist/jquery.validate.min.js",
       "AssetKind": "All",
@@ -1059,13 +1059,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\jquery-validation\\dist\\jquery.validate.min.js"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/jquery-validation/dist/jquery.validate.min.js"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\jquery-validation\\LICENSE.md",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/jquery-validation/LICENSE.md",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/jquery-validation/LICENSE.md",
       "AssetKind": "All",
@@ -1078,13 +1078,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\jquery-validation\\LICENSE.md"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/jquery-validation/LICENSE.md"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\jquery\\dist\\jquery.js",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/jquery/dist/jquery.js",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/jquery/dist/jquery.js",
       "AssetKind": "All",
@@ -1097,13 +1097,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\jquery\\dist\\jquery.js"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/jquery/dist/jquery.js"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\jquery\\dist\\jquery.min.js",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/jquery/dist/jquery.min.js",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/jquery/dist/jquery.min.js",
       "AssetKind": "All",
@@ -1116,13 +1116,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\jquery\\dist\\jquery.min.js"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/jquery/dist/jquery.min.js"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\jquery\\dist\\jquery.min.map",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/jquery/dist/jquery.min.map",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/jquery/dist/jquery.min.map",
       "AssetKind": "All",
@@ -1135,13 +1135,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\jquery\\dist\\jquery.min.map"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/jquery/dist/jquery.min.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\jquery\\LICENSE.txt",
+      "Identity": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/jquery/LICENSE.txt",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
-      "ContentRoot": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\",
+      "ContentRoot": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/",
       "BasePath": "Identity",
       "RelativePath": "lib/jquery/LICENSE.txt",
       "AssetKind": "All",
@@ -1154,13 +1154,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\Nahuel\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\8.0.16\\staticwebassets\\V5\\lib\\jquery\\LICENSE.txt"
+      "OriginalItemSpec": "/home/nahuel/.nuget/packages/microsoft.aspnetcore.identity.ui/8.0.16/staticwebassets/V5/lib/jquery/LICENSE.txt"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\css\\site.css",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/css/site.css",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "css/site.css",
       "AssetKind": "All",
@@ -1173,13 +1173,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\css\\site.css"
+      "OriginalItemSpec": "wwwroot/css/site.css"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\favicon.ico",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/favicon.ico",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "favicon.ico",
       "AssetKind": "All",
@@ -1192,13 +1192,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\favicon.ico"
+      "OriginalItemSpec": "wwwroot/favicon.ico"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\avatar.png",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/avatar.png",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/avatar.png",
       "AssetKind": "All",
@@ -1211,13 +1211,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\avatar.png"
+      "OriginalItemSpec": "wwwroot/img/avatar.png"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\avatars\\0506e8e5-9ad9-4531-9a88-d5498e7c73f4.jpeg",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/avatars/0506e8e5-9ad9-4531-9a88-d5498e7c73f4.jpeg",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/avatars/0506e8e5-9ad9-4531-9a88-d5498e7c73f4.jpeg",
       "AssetKind": "All",
@@ -1230,13 +1230,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\avatars\\0506e8e5-9ad9-4531-9a88-d5498e7c73f4.jpeg"
+      "OriginalItemSpec": "wwwroot/img/avatars/0506e8e5-9ad9-4531-9a88-d5498e7c73f4.jpeg"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\avatars\\070a8af2-6b79-48d9-9dbd-c489c5c41aad.jpg",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/avatars/070a8af2-6b79-48d9-9dbd-c489c5c41aad.jpg",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/avatars/070a8af2-6b79-48d9-9dbd-c489c5c41aad.jpg",
       "AssetKind": "All",
@@ -1249,13 +1249,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\avatars\\070a8af2-6b79-48d9-9dbd-c489c5c41aad.jpg"
+      "OriginalItemSpec": "wwwroot/img/avatars/070a8af2-6b79-48d9-9dbd-c489c5c41aad.jpg"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\avatars\\32eeb85f-e3cd-457f-9b37-8fd2743bb533.jpg",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/avatars/32eeb85f-e3cd-457f-9b37-8fd2743bb533.jpg",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/avatars/32eeb85f-e3cd-457f-9b37-8fd2743bb533.jpg",
       "AssetKind": "All",
@@ -1268,13 +1268,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\avatars\\32eeb85f-e3cd-457f-9b37-8fd2743bb533.jpg"
+      "OriginalItemSpec": "wwwroot/img/avatars/32eeb85f-e3cd-457f-9b37-8fd2743bb533.jpg"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\avatars\\62e55904-2e47-4cbf-bf1e-208ebad0ce62.jpg",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/avatars/62e55904-2e47-4cbf-bf1e-208ebad0ce62.jpg",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/avatars/62e55904-2e47-4cbf-bf1e-208ebad0ce62.jpg",
       "AssetKind": "All",
@@ -1287,13 +1287,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\avatars\\62e55904-2e47-4cbf-bf1e-208ebad0ce62.jpg"
+      "OriginalItemSpec": "wwwroot/img/avatars/62e55904-2e47-4cbf-bf1e-208ebad0ce62.jpg"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\avatars\\b675477a-6479-4d74-9b99-fc722809b048.jpg",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/avatars/b675477a-6479-4d74-9b99-fc722809b048.jpg",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/avatars/b675477a-6479-4d74-9b99-fc722809b048.jpg",
       "AssetKind": "All",
@@ -1306,13 +1306,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\avatars\\b675477a-6479-4d74-9b99-fc722809b048.jpg"
+      "OriginalItemSpec": "wwwroot/img/avatars/b675477a-6479-4d74-9b99-fc722809b048.jpg"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\avatars\\fee9b4cc-9b43-4183-a244-a29ed94c6747.jpeg",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/avatars/fee9b4cc-9b43-4183-a244-a29ed94c6747.jpeg",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/avatars/fee9b4cc-9b43-4183-a244-a29ed94c6747.jpeg",
       "AssetKind": "All",
@@ -1325,13 +1325,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\avatars\\fee9b4cc-9b43-4183-a244-a29ed94c6747.jpeg"
+      "OriginalItemSpec": "wwwroot/img/avatars/fee9b4cc-9b43-4183-a244-a29ed94c6747.jpeg"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\Carrousel1.jpg",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/Carrousel1.jpg",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/Carrousel1.jpg",
       "AssetKind": "All",
@@ -1344,13 +1344,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\Carrousel1.jpg"
+      "OriginalItemSpec": "wwwroot/img/Carrousel1.jpg"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\Carrousel2.jpg",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/Carrousel2.jpg",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/Carrousel2.jpg",
       "AssetKind": "All",
@@ -1363,13 +1363,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\Carrousel2.jpg"
+      "OriginalItemSpec": "wwwroot/img/Carrousel2.jpg"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\Carrousel3.jpg",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/Carrousel3.jpg",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/Carrousel3.jpg",
       "AssetKind": "All",
@@ -1382,13 +1382,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\Carrousel3.jpg"
+      "OriginalItemSpec": "wwwroot/img/Carrousel3.jpg"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\categorias\\15baa3be-982a-4270-8635-8887d47d1842.jpg",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/categorias/15baa3be-982a-4270-8635-8887d47d1842.jpg",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/categorias/15baa3be-982a-4270-8635-8887d47d1842.jpg",
       "AssetKind": "All",
@@ -1401,13 +1401,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\categorias\\15baa3be-982a-4270-8635-8887d47d1842.jpg"
+      "OriginalItemSpec": "wwwroot/img/categorias/15baa3be-982a-4270-8635-8887d47d1842.jpg"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\categorias\\168ee885-02b3-45fe-b082-c74bc55eb60c.png",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/categorias/168ee885-02b3-45fe-b082-c74bc55eb60c.png",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/categorias/168ee885-02b3-45fe-b082-c74bc55eb60c.png",
       "AssetKind": "All",
@@ -1420,13 +1420,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\categorias\\168ee885-02b3-45fe-b082-c74bc55eb60c.png"
+      "OriginalItemSpec": "wwwroot/img/categorias/168ee885-02b3-45fe-b082-c74bc55eb60c.png"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\categorias\\2e2abb23-dad7-48aa-ba4a-35514b912da0.jpg",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/categorias/2e2abb23-dad7-48aa-ba4a-35514b912da0.jpg",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/categorias/2e2abb23-dad7-48aa-ba4a-35514b912da0.jpg",
       "AssetKind": "All",
@@ -1439,13 +1439,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\categorias\\2e2abb23-dad7-48aa-ba4a-35514b912da0.jpg"
+      "OriginalItemSpec": "wwwroot/img/categorias/2e2abb23-dad7-48aa-ba4a-35514b912da0.jpg"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\categorias\\3e75394c-22e8-4900-b53e-99d3c38d47a9.jpg",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/categorias/3e75394c-22e8-4900-b53e-99d3c38d47a9.jpg",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/categorias/3e75394c-22e8-4900-b53e-99d3c38d47a9.jpg",
       "AssetKind": "All",
@@ -1458,13 +1458,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\categorias\\3e75394c-22e8-4900-b53e-99d3c38d47a9.jpg"
+      "OriginalItemSpec": "wwwroot/img/categorias/3e75394c-22e8-4900-b53e-99d3c38d47a9.jpg"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\categorias\\7695ea56-1565-410b-8cef-883a5c5932c4.jpg",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/categorias/7695ea56-1565-410b-8cef-883a5c5932c4.jpg",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/categorias/7695ea56-1565-410b-8cef-883a5c5932c4.jpg",
       "AssetKind": "All",
@@ -1477,13 +1477,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\categorias\\7695ea56-1565-410b-8cef-883a5c5932c4.jpg"
+      "OriginalItemSpec": "wwwroot/img/categorias/7695ea56-1565-410b-8cef-883a5c5932c4.jpg"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\categorias\\b9b78761-e551-4d1d-a7f6-4b53b9aff2a3.jpg",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/categorias/b9b78761-e551-4d1d-a7f6-4b53b9aff2a3.jpg",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/categorias/b9b78761-e551-4d1d-a7f6-4b53b9aff2a3.jpg",
       "AssetKind": "All",
@@ -1496,13 +1496,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\categorias\\b9b78761-e551-4d1d-a7f6-4b53b9aff2a3.jpg"
+      "OriginalItemSpec": "wwwroot/img/categorias/b9b78761-e551-4d1d-a7f6-4b53b9aff2a3.jpg"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\categorias\\fde4c6c5-5a79-4e68-9557-0773ccc03d99.png",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/categorias/fde4c6c5-5a79-4e68-9557-0773ccc03d99.png",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/categorias/fde4c6c5-5a79-4e68-9557-0773ccc03d99.png",
       "AssetKind": "All",
@@ -1515,13 +1515,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\categorias\\fde4c6c5-5a79-4e68-9557-0773ccc03d99.png"
+      "OriginalItemSpec": "wwwroot/img/categorias/fde4c6c5-5a79-4e68-9557-0773ccc03d99.png"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\FondoNuevo.jpeg",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/FondoNuevo.jpeg",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/FondoNuevo.jpeg",
       "AssetKind": "All",
@@ -1534,13 +1534,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\FondoNuevo.jpeg"
+      "OriginalItemSpec": "wwwroot/img/FondoNuevo.jpeg"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\FotoIndex.jpeg",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/FotoIndex.jpeg",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/FotoIndex.jpeg",
       "AssetKind": "All",
@@ -1553,13 +1553,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\FotoIndex.jpeg"
+      "OriginalItemSpec": "wwwroot/img/FotoIndex.jpeg"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\productos\\08ae604a-be58-457a-b3a9-8a485ef15177.png",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/productos/08ae604a-be58-457a-b3a9-8a485ef15177.png",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/productos/08ae604a-be58-457a-b3a9-8a485ef15177.png",
       "AssetKind": "All",
@@ -1572,13 +1572,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\productos\\08ae604a-be58-457a-b3a9-8a485ef15177.png"
+      "OriginalItemSpec": "wwwroot/img/productos/08ae604a-be58-457a-b3a9-8a485ef15177.png"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\productos\\1aa12ad9-a1cb-4cf1-b11a-3a8df8032616.jpg",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/productos/1aa12ad9-a1cb-4cf1-b11a-3a8df8032616.jpg",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/productos/1aa12ad9-a1cb-4cf1-b11a-3a8df8032616.jpg",
       "AssetKind": "All",
@@ -1591,13 +1591,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\productos\\1aa12ad9-a1cb-4cf1-b11a-3a8df8032616.jpg"
+      "OriginalItemSpec": "wwwroot/img/productos/1aa12ad9-a1cb-4cf1-b11a-3a8df8032616.jpg"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\productos\\2981361c-5357-4f85-b87e-9e2bcaa386d8.jpg",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/productos/2981361c-5357-4f85-b87e-9e2bcaa386d8.jpg",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/productos/2981361c-5357-4f85-b87e-9e2bcaa386d8.jpg",
       "AssetKind": "All",
@@ -1610,13 +1610,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\productos\\2981361c-5357-4f85-b87e-9e2bcaa386d8.jpg"
+      "OriginalItemSpec": "wwwroot/img/productos/2981361c-5357-4f85-b87e-9e2bcaa386d8.jpg"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\productos\\302559ea-4eaa-4821-8f21-550d56c19e50.jpg",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/productos/302559ea-4eaa-4821-8f21-550d56c19e50.jpg",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/productos/302559ea-4eaa-4821-8f21-550d56c19e50.jpg",
       "AssetKind": "All",
@@ -1629,13 +1629,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\productos\\302559ea-4eaa-4821-8f21-550d56c19e50.jpg"
+      "OriginalItemSpec": "wwwroot/img/productos/302559ea-4eaa-4821-8f21-550d56c19e50.jpg"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\productos\\40f9244e-a404-49d8-80a8-cf68ffdddb78.jpg",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/productos/40f9244e-a404-49d8-80a8-cf68ffdddb78.jpg",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/productos/40f9244e-a404-49d8-80a8-cf68ffdddb78.jpg",
       "AssetKind": "All",
@@ -1648,13 +1648,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\productos\\40f9244e-a404-49d8-80a8-cf68ffdddb78.jpg"
+      "OriginalItemSpec": "wwwroot/img/productos/40f9244e-a404-49d8-80a8-cf68ffdddb78.jpg"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\productos\\4228304e-e9c9-409b-9d3a-2dbb12ccb43b.jpg",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/productos/4228304e-e9c9-409b-9d3a-2dbb12ccb43b.jpg",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/productos/4228304e-e9c9-409b-9d3a-2dbb12ccb43b.jpg",
       "AssetKind": "All",
@@ -1667,13 +1667,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\productos\\4228304e-e9c9-409b-9d3a-2dbb12ccb43b.jpg"
+      "OriginalItemSpec": "wwwroot/img/productos/4228304e-e9c9-409b-9d3a-2dbb12ccb43b.jpg"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\productos\\43141cf4-5856-4f88-bbbc-9909d2f961cc.jpg",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/productos/43141cf4-5856-4f88-bbbc-9909d2f961cc.jpg",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/productos/43141cf4-5856-4f88-bbbc-9909d2f961cc.jpg",
       "AssetKind": "All",
@@ -1686,13 +1686,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\productos\\43141cf4-5856-4f88-bbbc-9909d2f961cc.jpg"
+      "OriginalItemSpec": "wwwroot/img/productos/43141cf4-5856-4f88-bbbc-9909d2f961cc.jpg"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\productos\\4e6790fa-cd9c-4890-80f1-e5b02c965600.jpg",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/productos/4e6790fa-cd9c-4890-80f1-e5b02c965600.jpg",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/productos/4e6790fa-cd9c-4890-80f1-e5b02c965600.jpg",
       "AssetKind": "All",
@@ -1705,13 +1705,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\productos\\4e6790fa-cd9c-4890-80f1-e5b02c965600.jpg"
+      "OriginalItemSpec": "wwwroot/img/productos/4e6790fa-cd9c-4890-80f1-e5b02c965600.jpg"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\productos\\5085ed2e-fe7b-4115-b501-14b08f2c55b3.jpg",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/productos/5085ed2e-fe7b-4115-b501-14b08f2c55b3.jpg",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/productos/5085ed2e-fe7b-4115-b501-14b08f2c55b3.jpg",
       "AssetKind": "All",
@@ -1724,13 +1724,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\productos\\5085ed2e-fe7b-4115-b501-14b08f2c55b3.jpg"
+      "OriginalItemSpec": "wwwroot/img/productos/5085ed2e-fe7b-4115-b501-14b08f2c55b3.jpg"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\productos\\513f0dae-02cf-45e3-8304-47ffd8ad2fa8.jpg",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/productos/513f0dae-02cf-45e3-8304-47ffd8ad2fa8.jpg",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/productos/513f0dae-02cf-45e3-8304-47ffd8ad2fa8.jpg",
       "AssetKind": "All",
@@ -1743,13 +1743,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\productos\\513f0dae-02cf-45e3-8304-47ffd8ad2fa8.jpg"
+      "OriginalItemSpec": "wwwroot/img/productos/513f0dae-02cf-45e3-8304-47ffd8ad2fa8.jpg"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\productos\\5d07fc4c-ee3c-4a7e-a446-4f92fd155aff.jpg",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/productos/5d07fc4c-ee3c-4a7e-a446-4f92fd155aff.jpg",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/productos/5d07fc4c-ee3c-4a7e-a446-4f92fd155aff.jpg",
       "AssetKind": "All",
@@ -1762,13 +1762,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\productos\\5d07fc4c-ee3c-4a7e-a446-4f92fd155aff.jpg"
+      "OriginalItemSpec": "wwwroot/img/productos/5d07fc4c-ee3c-4a7e-a446-4f92fd155aff.jpg"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\productos\\6e17959f-f1ec-4d5c-974e-571120ac7269.jpg",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/productos/6e17959f-f1ec-4d5c-974e-571120ac7269.jpg",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/productos/6e17959f-f1ec-4d5c-974e-571120ac7269.jpg",
       "AssetKind": "All",
@@ -1781,13 +1781,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\productos\\6e17959f-f1ec-4d5c-974e-571120ac7269.jpg"
+      "OriginalItemSpec": "wwwroot/img/productos/6e17959f-f1ec-4d5c-974e-571120ac7269.jpg"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\productos\\75ed38a4-8e37-4edf-8543-eec048cfe299.jpg",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/productos/75ed38a4-8e37-4edf-8543-eec048cfe299.jpg",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/productos/75ed38a4-8e37-4edf-8543-eec048cfe299.jpg",
       "AssetKind": "All",
@@ -1800,13 +1800,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\productos\\75ed38a4-8e37-4edf-8543-eec048cfe299.jpg"
+      "OriginalItemSpec": "wwwroot/img/productos/75ed38a4-8e37-4edf-8543-eec048cfe299.jpg"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\productos\\790949f8-2a27-4da4-a773-414cb6437ad3.jpg",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/productos/790949f8-2a27-4da4-a773-414cb6437ad3.jpg",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/productos/790949f8-2a27-4da4-a773-414cb6437ad3.jpg",
       "AssetKind": "All",
@@ -1819,13 +1819,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\productos\\790949f8-2a27-4da4-a773-414cb6437ad3.jpg"
+      "OriginalItemSpec": "wwwroot/img/productos/790949f8-2a27-4da4-a773-414cb6437ad3.jpg"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\productos\\826d40c0-1e4a-43b0-83db-b39d907012e8.jpg",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/productos/826d40c0-1e4a-43b0-83db-b39d907012e8.jpg",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/productos/826d40c0-1e4a-43b0-83db-b39d907012e8.jpg",
       "AssetKind": "All",
@@ -1838,13 +1838,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\productos\\826d40c0-1e4a-43b0-83db-b39d907012e8.jpg"
+      "OriginalItemSpec": "wwwroot/img/productos/826d40c0-1e4a-43b0-83db-b39d907012e8.jpg"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\productos\\a12c90d1-222f-42ff-b073-b2290c4a0c19.jpg",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/productos/a12c90d1-222f-42ff-b073-b2290c4a0c19.jpg",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/productos/a12c90d1-222f-42ff-b073-b2290c4a0c19.jpg",
       "AssetKind": "All",
@@ -1857,13 +1857,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\productos\\a12c90d1-222f-42ff-b073-b2290c4a0c19.jpg"
+      "OriginalItemSpec": "wwwroot/img/productos/a12c90d1-222f-42ff-b073-b2290c4a0c19.jpg"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\productos\\aa135769-be71-461e-bfc8-ffee003d8f16.jpg",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/productos/aa135769-be71-461e-bfc8-ffee003d8f16.jpg",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/productos/aa135769-be71-461e-bfc8-ffee003d8f16.jpg",
       "AssetKind": "All",
@@ -1876,13 +1876,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\productos\\aa135769-be71-461e-bfc8-ffee003d8f16.jpg"
+      "OriginalItemSpec": "wwwroot/img/productos/aa135769-be71-461e-bfc8-ffee003d8f16.jpg"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\productos\\aa96226b-ad94-476c-b478-fc7d09965736.jpg",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/productos/aa96226b-ad94-476c-b478-fc7d09965736.jpg",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/productos/aa96226b-ad94-476c-b478-fc7d09965736.jpg",
       "AssetKind": "All",
@@ -1895,13 +1895,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\productos\\aa96226b-ad94-476c-b478-fc7d09965736.jpg"
+      "OriginalItemSpec": "wwwroot/img/productos/aa96226b-ad94-476c-b478-fc7d09965736.jpg"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\productos\\c4e67db4-fb14-40e4-86e6-c5a545fd8c08.jpg",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/productos/c4e67db4-fb14-40e4-86e6-c5a545fd8c08.jpg",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/productos/c4e67db4-fb14-40e4-86e6-c5a545fd8c08.jpg",
       "AssetKind": "All",
@@ -1914,13 +1914,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\productos\\c4e67db4-fb14-40e4-86e6-c5a545fd8c08.jpg"
+      "OriginalItemSpec": "wwwroot/img/productos/c4e67db4-fb14-40e4-86e6-c5a545fd8c08.jpg"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\productos\\ccd537aa-8c44-4ace-b7a7-f659fadd86a0.jpg",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/productos/ccd537aa-8c44-4ace-b7a7-f659fadd86a0.jpg",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/productos/ccd537aa-8c44-4ace-b7a7-f659fadd86a0.jpg",
       "AssetKind": "All",
@@ -1933,13 +1933,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\productos\\ccd537aa-8c44-4ace-b7a7-f659fadd86a0.jpg"
+      "OriginalItemSpec": "wwwroot/img/productos/ccd537aa-8c44-4ace-b7a7-f659fadd86a0.jpg"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\productos\\d2208ebe-a628-4548-a1cd-6318000fa470.jpg",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/productos/d2208ebe-a628-4548-a1cd-6318000fa470.jpg",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/productos/d2208ebe-a628-4548-a1cd-6318000fa470.jpg",
       "AssetKind": "All",
@@ -1952,13 +1952,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\productos\\d2208ebe-a628-4548-a1cd-6318000fa470.jpg"
+      "OriginalItemSpec": "wwwroot/img/productos/d2208ebe-a628-4548-a1cd-6318000fa470.jpg"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\productos\\e65f9a5e-d5b7-43b1-88a3-62a223a9ed45.jpg",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/productos/e65f9a5e-d5b7-43b1-88a3-62a223a9ed45.jpg",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/productos/e65f9a5e-d5b7-43b1-88a3-62a223a9ed45.jpg",
       "AssetKind": "All",
@@ -1971,13 +1971,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\productos\\e65f9a5e-d5b7-43b1-88a3-62a223a9ed45.jpg"
+      "OriginalItemSpec": "wwwroot/img/productos/e65f9a5e-d5b7-43b1-88a3-62a223a9ed45.jpg"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\productos\\fbdc4330-6a0a-4f98-9bb8-cd7d00958d92.jpg",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/productos/fbdc4330-6a0a-4f98-9bb8-cd7d00958d92.jpg",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/productos/fbdc4330-6a0a-4f98-9bb8-cd7d00958d92.jpg",
       "AssetKind": "All",
@@ -1990,13 +1990,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\productos\\fbdc4330-6a0a-4f98-9bb8-cd7d00958d92.jpg"
+      "OriginalItemSpec": "wwwroot/img/productos/fbdc4330-6a0a-4f98-9bb8-cd7d00958d92.jpg"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\img\\QpiqueLogo.jpeg",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/img/QpiqueLogo.jpeg",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "img/QpiqueLogo.jpeg",
       "AssetKind": "All",
@@ -2009,13 +2009,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\img\\QpiqueLogo.jpeg"
+      "OriginalItemSpec": "wwwroot/img/QpiqueLogo.jpeg"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\js\\site.js",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/js/site.js",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "js/site.js",
       "AssetKind": "All",
@@ -2028,13 +2028,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\js\\site.js"
+      "OriginalItemSpec": "wwwroot/js/site.js"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.css",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-grid.css",
       "AssetKind": "All",
@@ -2047,13 +2047,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/css/bootstrap-grid.css"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.css.map",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-grid.css.map",
       "AssetKind": "All",
@@ -2066,13 +2066,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/css/bootstrap-grid.css.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.min.css",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-grid.min.css",
       "AssetKind": "All",
@@ -2085,13 +2085,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/css/bootstrap-grid.min.css"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.min.css.map",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-grid.min.css.map",
       "AssetKind": "All",
@@ -2104,13 +2104,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/css/bootstrap-grid.min.css.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.rtl.css",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-grid.rtl.css",
       "AssetKind": "All",
@@ -2123,13 +2123,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/css/bootstrap-grid.rtl.css"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.rtl.css.map",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-grid.rtl.css.map",
       "AssetKind": "All",
@@ -2142,13 +2142,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/css/bootstrap-grid.rtl.css.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.rtl.min.css",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-grid.rtl.min.css",
       "AssetKind": "All",
@@ -2161,13 +2161,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/css/bootstrap-grid.rtl.min.css"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.rtl.min.css.map",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-grid.rtl.min.css.map",
       "AssetKind": "All",
@@ -2180,13 +2180,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/css/bootstrap-grid.rtl.min.css.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.css",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-reboot.css",
       "AssetKind": "All",
@@ -2199,13 +2199,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.css"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.css.map",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-reboot.css.map",
       "AssetKind": "All",
@@ -2218,13 +2218,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.css.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.min.css",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-reboot.min.css",
       "AssetKind": "All",
@@ -2237,13 +2237,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.min.css"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.min.css.map",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-reboot.min.css.map",
       "AssetKind": "All",
@@ -2256,13 +2256,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.min.css.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.rtl.css",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-reboot.rtl.css",
       "AssetKind": "All",
@@ -2275,13 +2275,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.rtl.css"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.rtl.css.map",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-reboot.rtl.css.map",
       "AssetKind": "All",
@@ -2294,13 +2294,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.rtl.css.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.rtl.min.css",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-reboot.rtl.min.css",
       "AssetKind": "All",
@@ -2313,13 +2313,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.rtl.min.css"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.rtl.min.css.map",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-reboot.rtl.min.css.map",
       "AssetKind": "All",
@@ -2332,13 +2332,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.rtl.min.css.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.css",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-utilities.css",
       "AssetKind": "All",
@@ -2351,13 +2351,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.css"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.css.map",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-utilities.css.map",
       "AssetKind": "All",
@@ -2370,13 +2370,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.css.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.min.css",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-utilities.min.css",
       "AssetKind": "All",
@@ -2389,13 +2389,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.min.css"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.min.css.map",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-utilities.min.css.map",
       "AssetKind": "All",
@@ -2408,13 +2408,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.min.css.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.rtl.css",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-utilities.rtl.css",
       "AssetKind": "All",
@@ -2427,13 +2427,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.rtl.css"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.rtl.css.map",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-utilities.rtl.css.map",
       "AssetKind": "All",
@@ -2446,13 +2446,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.rtl.css.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.rtl.min.css",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-utilities.rtl.min.css",
       "AssetKind": "All",
@@ -2465,13 +2465,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.rtl.min.css"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.rtl.min.css.map",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-utilities.rtl.min.css.map",
       "AssetKind": "All",
@@ -2484,13 +2484,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.rtl.min.css.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/css/bootstrap.css",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap.css",
       "AssetKind": "All",
@@ -2503,13 +2503,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/css/bootstrap.css"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css.map",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/css/bootstrap.css.map",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap.css.map",
       "AssetKind": "All",
@@ -2522,13 +2522,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css.map"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/css/bootstrap.css.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/css/bootstrap.min.css",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap.min.css",
       "AssetKind": "All",
@@ -2541,13 +2541,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/css/bootstrap.min.css"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/css/bootstrap.min.css.map",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap.min.css.map",
       "AssetKind": "All",
@@ -2560,13 +2560,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/css/bootstrap.min.css.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/css/bootstrap.rtl.css",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap.rtl.css",
       "AssetKind": "All",
@@ -2579,13 +2579,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/css/bootstrap.rtl.css"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/css/bootstrap.rtl.css.map",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap.rtl.css.map",
       "AssetKind": "All",
@@ -2598,13 +2598,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/css/bootstrap.rtl.css.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/css/bootstrap.rtl.min.css",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap.rtl.min.css",
       "AssetKind": "All",
@@ -2617,13 +2617,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/css/bootstrap.rtl.min.css"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/css/bootstrap.rtl.min.css.map",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap.rtl.min.css.map",
       "AssetKind": "All",
@@ -2636,13 +2636,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/css/bootstrap.rtl.min.css.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.js",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.bundle.js",
       "AssetKind": "All",
@@ -2655,13 +2655,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.js"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.js.map",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.bundle.js.map",
       "AssetKind": "All",
@@ -2674,13 +2674,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.js.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.min.js",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.bundle.min.js",
       "AssetKind": "All",
@@ -2693,13 +2693,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.min.js"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.min.js.map",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.bundle.min.js.map",
       "AssetKind": "All",
@@ -2712,13 +2712,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.min.js.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/js/bootstrap.esm.js",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.esm.js",
       "AssetKind": "All",
@@ -2731,13 +2731,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/js/bootstrap.esm.js"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/js/bootstrap.esm.js.map",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.esm.js.map",
       "AssetKind": "All",
@@ -2750,13 +2750,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/js/bootstrap.esm.js.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/js/bootstrap.esm.min.js",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.esm.min.js",
       "AssetKind": "All",
@@ -2769,13 +2769,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/js/bootstrap.esm.min.js"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/js/bootstrap.esm.min.js.map",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.esm.min.js.map",
       "AssetKind": "All",
@@ -2788,13 +2788,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/js/bootstrap.esm.min.js.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/js/bootstrap.js",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.js",
       "AssetKind": "All",
@@ -2807,13 +2807,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/js/bootstrap.js"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js.map",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/js/bootstrap.js.map",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.js.map",
       "AssetKind": "All",
@@ -2826,13 +2826,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js.map"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/js/bootstrap.js.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/js/bootstrap.min.js",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.min.js",
       "AssetKind": "All",
@@ -2845,13 +2845,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/js/bootstrap.min.js"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/dist/js/bootstrap.min.js.map",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.min.js.map",
       "AssetKind": "All",
@@ -2864,13 +2864,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/dist/js/bootstrap.min.js.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\bootstrap\\LICENSE",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/bootstrap/LICENSE",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/bootstrap/LICENSE",
       "AssetKind": "All",
@@ -2883,13 +2883,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\LICENSE"
+      "OriginalItemSpec": "wwwroot/lib/bootstrap/LICENSE"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js",
       "AssetKind": "All",
@@ -2902,13 +2902,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js"
+      "OriginalItemSpec": "wwwroot/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js",
       "AssetKind": "All",
@@ -2921,13 +2921,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js"
+      "OriginalItemSpec": "wwwroot/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\jquery-validation-unobtrusive\\LICENSE.txt",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/jquery-validation-unobtrusive/LICENSE.txt",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/jquery-validation-unobtrusive/LICENSE.txt",
       "AssetKind": "All",
@@ -2940,13 +2940,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\jquery-validation-unobtrusive\\LICENSE.txt"
+      "OriginalItemSpec": "wwwroot/lib/jquery-validation-unobtrusive/LICENSE.txt"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.js",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/jquery-validation/dist/additional-methods.js",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/jquery-validation/dist/additional-methods.js",
       "AssetKind": "All",
@@ -2959,13 +2959,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\jquery-validation\\dist\\additional-methods.js"
+      "OriginalItemSpec": "wwwroot/lib/jquery-validation/dist/additional-methods.js"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.min.js",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/jquery-validation/dist/additional-methods.min.js",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/jquery-validation/dist/additional-methods.min.js",
       "AssetKind": "All",
@@ -2978,13 +2978,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\jquery-validation\\dist\\additional-methods.min.js"
+      "OriginalItemSpec": "wwwroot/lib/jquery-validation/dist/additional-methods.min.js"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.js",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/jquery-validation/dist/jquery.validate.js",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/jquery-validation/dist/jquery.validate.js",
       "AssetKind": "All",
@@ -2997,13 +2997,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.js"
+      "OriginalItemSpec": "wwwroot/lib/jquery-validation/dist/jquery.validate.js"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.min.js",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/jquery-validation/dist/jquery.validate.min.js",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/jquery-validation/dist/jquery.validate.min.js",
       "AssetKind": "All",
@@ -3016,13 +3016,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.min.js"
+      "OriginalItemSpec": "wwwroot/lib/jquery-validation/dist/jquery.validate.min.js"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\jquery-validation\\LICENSE.md",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/jquery-validation/LICENSE.md",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/jquery-validation/LICENSE.md",
       "AssetKind": "All",
@@ -3035,13 +3035,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\jquery-validation\\LICENSE.md"
+      "OriginalItemSpec": "wwwroot/lib/jquery-validation/LICENSE.md"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\jquery\\dist\\jquery.js",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/jquery/dist/jquery.js",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/jquery/dist/jquery.js",
       "AssetKind": "All",
@@ -3054,13 +3054,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\jquery\\dist\\jquery.js"
+      "OriginalItemSpec": "wwwroot/lib/jquery/dist/jquery.js"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\jquery\\dist\\jquery.min.js",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/jquery/dist/jquery.min.js",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/jquery/dist/jquery.min.js",
       "AssetKind": "All",
@@ -3073,13 +3073,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\jquery\\dist\\jquery.min.js"
+      "OriginalItemSpec": "wwwroot/lib/jquery/dist/jquery.min.js"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\jquery\\dist\\jquery.min.map",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/jquery/dist/jquery.min.map",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/jquery/dist/jquery.min.map",
       "AssetKind": "All",
@@ -3092,13 +3092,13 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\jquery\\dist\\jquery.min.map"
+      "OriginalItemSpec": "wwwroot/lib/jquery/dist/jquery.min.map"
     },
     {
-      "Identity": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\lib\\jquery\\LICENSE.txt",
+      "Identity": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/lib/jquery/LICENSE.txt",
       "SourceId": "QpiqueWeb",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\Nahuel\\Desktop\\Programacion\\.Net\\Qpique\\qpiqueweb\\wwwroot\\",
+      "ContentRoot": "/home/nahuel/Documentos/Programacion/Qpique/AppWeb/Qpique/QpiqueWeb/wwwroot/",
       "BasePath": "_content/QpiqueWeb",
       "RelativePath": "lib/jquery/LICENSE.txt",
       "AssetKind": "All",
@@ -3111,7 +3111,7 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\lib\\jquery\\LICENSE.txt"
+      "OriginalItemSpec": "wwwroot/lib/jquery/LICENSE.txt"
     }
   ]
 }
