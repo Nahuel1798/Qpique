@@ -1,0 +1,23 @@
+# .NET
+**/bin/
+**/obj/
+
+# Imágenes subidas en runtime (las imágenes base del catálogo sí se versionan)
+backend/QpiqueApi/wwwroot/img/productos/*
+backend/QpiqueApi/wwwroot/img/categorias/*
+backend/QpiqueApi/wwwroot/img/avatars/*
+!backend/QpiqueApi/wwwroot/img/productos/.gitkeep
+!backend/QpiqueApi/wwwroot/img/categorias/.gitkeep
+!backend/QpiqueApi/wwwroot/img/avatars/.gitkeep
+
+# Node / Vue
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.local
+
+# IDE / SO
+.vs/
+.vscode/
+.idea/
+.DS_Store
