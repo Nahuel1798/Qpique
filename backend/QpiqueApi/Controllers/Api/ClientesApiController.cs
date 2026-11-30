@@ -3,220 +3,218 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using QpiqueApi.Data;
+using QpiqueApi.DTOs;
 using QpiqueApi.Models;
 
-namespace QpiqueApi.Controllers.Api
+namespace QpiqueApi.Controllers.Api;
+
+/// <summary>ABM de clientes.</summary>
+[Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
+[Route("api/[controller]")]
+[ApiController]
+[Authorize(Roles = "Administrador, Empleado")]
+[Produces("application/json")]
+public class ClientesApiController : ControllerBase
 {
-    // Controla que se use JWT en vez de Cookies
-    [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
-    [Route("api/[controller]")]
-    [ApiController]
-    [Authorize(Roles = "Administrador, Empleado")]
-    public class ClientesApiController : ControllerBase
+    private readonly ApplicationDbContext _context;
+
+    public ClientesApiController(ApplicationDbContext context)
     {
-        private readonly ApplicationDbContext _context; //Usa Entity para conectarse a la base de datos
+        _context = context;
+    }
 
-        public ClientesApiController(ApplicationDbContext context)
-        {
-            _context = context;
-        }
-
-        // Trae todos los Clientes
-        // GET: api/ClientesApi
-        [HttpGet]
-        public async Task<IActionResult> GetClientes()
-        {
-            var clientes = await _context.Clientes
-                //Ordenar los datos
-                .OrderBy(c => c.Apellido)
-                .ThenBy(c => c.Nombre)
-                .Select(c => new ClienteDto
-                {
-                    Id = c.Id,
-                    Nombre = c.Nombre,
-                    Apellido = c.Apellido,
-                    Telefono = c.Telefono,
-                    Email = c.Email
-                })
-                .ToListAsync();
-
-            return Ok(clientes);
-        }
-
-        // Trae los Clientes con paginado
-        // GET: api/ClientesApi/Paginado?page=1&pageSize=10&search=nombre
-        [HttpGet("Paginado")]
-        public async Task<IActionResult> GetClientesPaginado(
-            [FromQuery] int page = 1,
-            [FromQuery] int pageSize = 10,
-            [FromQuery] string search = "")
-        {
-            var query = _context.Clientes.AsQueryable();
-
-            if (!string.IsNullOrWhiteSpace(search))
+    /// <summary>Devuelve todos los clientes ordenados por apellido y nombre.</summary>
+    [HttpGet]
+    [ProducesResponseType(typeof(List<ClienteDto>), StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetClientes()
+    {
+        var clientes = await _context.Clientes
+            .OrderBy(c => c.Apellido)
+            .ThenBy(c => c.Nombre)
+            .Select(c => new ClienteDto
             {
-                var lowered = search.ToLower();
-                query = query.Where(c =>
-                    c.Nombre.ToLower().Contains(lowered) ||
-                    c.Apellido.ToLower().Contains(lowered));
-            }
+                Id = c.Id,
+                Nombre = c.Nombre,
+                Apellido = c.Apellido,
+                Telefono = c.Telefono,
+                Email = c.Email
+            })
+            .ToListAsync();
 
-            var total = await query.CountAsync();
+        return Ok(clientes);
+    }
 
-            var clientes = await query
-                .OrderBy(c => c.Apellido)
-                .ThenBy(c => c.Nombre)
-                .Skip((page - 1) * pageSize)
-                .Take(pageSize)
-                .Select(c => new ClienteDto
-                {
-                    Id = c.Id,
-                    Nombre = c.Nombre,
-                    Apellido = c.Apellido,
-                    Telefono = c.Telefono,
-                    Email = c.Email
-                })
-                .ToListAsync();
+    /// <summary>Devuelve clientes con paginado y búsqueda por nombre o apellido.</summary>
+    /// <response code="200">Objeto con <c>total</c> y <c>clientes</c>.</response>
+    [HttpGet("Paginado")]
+    [ProducesResponseType(typeof(ClientePaginadoDto), StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetClientesPaginado(
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 10,
+        [FromQuery] string search = "")
+    {
+        var query = _context.Clientes.AsQueryable();
 
-            return Ok(new { total, clientes });
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var lowered = search.ToLower();
+            query = query.Where(c =>
+                c.Nombre.ToLower().Contains(lowered) ||
+                c.Apellido.ToLower().Contains(lowered));
         }
 
-        // Busca por Nombre
-        // GET: api/ClientesApi/Buscar?nombre
-        [HttpGet("Buscar")]
-        public async Task<IActionResult> BuscarClientes([FromQuery] string nombre)
-        {
-            var filtro = nombre?.Trim().ToLower() ?? "";
+        var total = await query.CountAsync();
 
-            var clientes = await _context.Clientes
-                .Where(c => c.Nombre.ToLower().Contains(filtro) || c.Apellido.ToLower().Contains(filtro))
-                .OrderBy(c => c.Apellido)
-                .ThenBy(c => c.Nombre)
-                .Select(c => new ClienteDto
-                {
-                    Id = c.Id,
-                    Nombre = c.Nombre,
-                    Apellido = c.Apellido,
-                    Telefono = c.Telefono,
-                    Email = c.Email
-                })
-                .ToListAsync();
-
-            return Ok(clientes);
-        }
-
-        // Busca por Id
-        // GET: api/ClientesApi/id
-        [HttpGet("{id}")]
-        public async Task<IActionResult> GetCliente(int id)
-        {
-            var cliente = await _context.Clientes
-                .Where(c => c.Id == id)
-                .Select(c => new ClienteDto
-                {
-                    Id = c.Id,
-                    Nombre = c.Nombre,
-                    Apellido = c.Apellido,
-                    Telefono = c.Telefono,
-                    Email = c.Email
-                })
-                .FirstOrDefaultAsync();
-
-            if (cliente == null)
-                return NotFound();
-
-            return Ok(cliente);
-        }
-
-        // Crea Cliente
-        // POST: api/ClientesApi
-        [HttpPost]
-        public async Task<IActionResult> PostCliente([FromBody] ClienteDto dto)
-        {
-            if (string.IsNullOrWhiteSpace(dto.Nombre) || string.IsNullOrWhiteSpace(dto.Apellido))
-                return BadRequest("El nombre y apellido son obligatorios.");
-
-            var cliente = new Cliente
+        var clientes = await query
+            .OrderBy(c => c.Apellido)
+            .ThenBy(c => c.Nombre)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .Select(c => new ClienteDto
             {
-                Nombre = dto.Nombre.Trim(),
-                Apellido = dto.Apellido.Trim(),
-                Telefono = (dto.Telefono ?? "").Trim(),
-                Email = (dto.Email ?? "").Trim()
-            };
+                Id = c.Id,
+                Nombre = c.Nombre,
+                Apellido = c.Apellido,
+                Telefono = c.Telefono,
+                Email = c.Email
+            })
+            .ToListAsync();
 
-            _context.Clientes.Add(cliente);
+        return Ok(new ClientePaginadoDto { Total = total, Clientes = clientes });
+    }
+
+    /// <summary>Busca clientes por nombre o apellido.</summary>
+    [HttpGet("Buscar")]
+    [ProducesResponseType(typeof(List<ClienteDto>), StatusCodes.Status200OK)]
+    public async Task<IActionResult> BuscarClientes([FromQuery] string nombre)
+    {
+        var filtro = nombre?.Trim().ToLower() ?? "";
+
+        var clientes = await _context.Clientes
+            .Where(c => c.Nombre.ToLower().Contains(filtro) || c.Apellido.ToLower().Contains(filtro))
+            .OrderBy(c => c.Apellido)
+            .ThenBy(c => c.Nombre)
+            .Select(c => new ClienteDto
+            {
+                Id = c.Id,
+                Nombre = c.Nombre,
+                Apellido = c.Apellido,
+                Telefono = c.Telefono,
+                Email = c.Email
+            })
+            .ToListAsync();
+
+        return Ok(clientes);
+    }
+
+    /// <summary>Devuelve un cliente por su id.</summary>
+    [HttpGet("{id}")]
+    [ProducesResponseType(typeof(ClienteDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetCliente(int id)
+    {
+        var cliente = await _context.Clientes
+            .Where(c => c.Id == id)
+            .Select(c => new ClienteDto
+            {
+                Id = c.Id,
+                Nombre = c.Nombre,
+                Apellido = c.Apellido,
+                Telefono = c.Telefono,
+                Email = c.Email
+            })
+            .FirstOrDefaultAsync();
+
+        if (cliente == null)
+            return NotFound(new ErrorDto { Message = "Cliente no encontrado." });
+
+        return Ok(cliente);
+    }
+
+    /// <summary>Crea un cliente.</summary>
+    /// <response code="201">Cliente creado.</response>
+    /// <response code="400">Nombre o apellido vacíos.</response>
+    [HttpPost]
+    [ProducesResponseType(typeof(ClienteCreadoDto), StatusCodes.Status201Created)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> PostCliente([FromBody] ClienteDto dto)
+    {
+        if (string.IsNullOrWhiteSpace(dto.Nombre) || string.IsNullOrWhiteSpace(dto.Apellido))
+            return BadRequest(new ErrorDto { Message = "El nombre y apellido son obligatorios." });
+
+        var cliente = new Cliente
+        {
+            Nombre = dto.Nombre.Trim(),
+            Apellido = dto.Apellido.Trim(),
+            Telefono = (dto.Telefono ?? "").Trim(),
+            Email = (dto.Email ?? "").Trim()
+        };
+
+        _context.Clientes.Add(cliente);
+        await _context.SaveChangesAsync();
+
+        return CreatedAtAction(nameof(GetCliente), new { id = cliente.Id }, new ClienteCreadoDto
+        {
+            Id = cliente.Id,
+            Nombre = cliente.Nombre,
+            Apellido = cliente.Apellido,
+            Email = cliente.Email
+        });
+    }
+
+    /// <summary>Modifica un cliente.</summary>
+    [HttpPut("{id}")]
+    [ProducesResponseType(typeof(MensajeDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> PutCliente(int id, [FromBody] ClienteDto dto)
+    {
+        if (id != dto.Id)
+            return BadRequest(new ErrorDto { Message = "El ID del cliente no coincide." });
+
+        if (string.IsNullOrWhiteSpace(dto.Nombre) || string.IsNullOrWhiteSpace(dto.Apellido))
+            return BadRequest(new ErrorDto { Message = "El nombre y apellido son obligatorios." });
+
+        var cliente = await _context.Clientes.FindAsync(id);
+        if (cliente == null)
+            return NotFound(new ErrorDto { Message = "Cliente no encontrado." });
+
+        cliente.Nombre = dto.Nombre.Trim();
+        cliente.Apellido = dto.Apellido.Trim();
+        cliente.Telefono = (dto.Telefono ?? "").Trim();
+        cliente.Email = (dto.Email ?? "").Trim();
+
+        try
+        {
             await _context.SaveChangesAsync();
-
-            return CreatedAtAction(nameof(GetCliente), new { id = cliente.Id }, new
-            {
-                cliente.Id,
-                cliente.Nombre,
-                cliente.Apellido,
-                cliente.Email
-            });
+            return Ok(new MensajeDto { Message = "Cliente actualizado correctamente." });
         }
-
-        // Modifica Cliente
-        // PUT: api/ClientesApi/5
-        [HttpPut("{id}")]
-        public async Task<IActionResult> PutCliente(int id, [FromBody] ClienteDto dto)
+        catch
         {
-            if (id != dto.Id)
-                return BadRequest("El ID del cliente no coincide.");
-
-            if (string.IsNullOrWhiteSpace(dto.Nombre) || string.IsNullOrWhiteSpace(dto.Apellido))
-                return BadRequest("El nombre y apellido son obligatorios.");
-
-            var cliente = await _context.Clientes.FindAsync(id);
-            if (cliente == null)
-                return NotFound("Cliente no encontrado.");
-
-            cliente.Nombre = dto.Nombre.Trim();
-            cliente.Apellido = dto.Apellido.Trim();
-            cliente.Telefono = (dto.Telefono ?? "").Trim();
-            cliente.Email = (dto.Email ?? "").Trim();
-
-            try
-            {
-                await _context.SaveChangesAsync();
-                return Ok("Cliente actualizado correctamente.");
-            }
-            catch
-            {
-                return StatusCode(500, "Error al actualizar el cliente.");
-            }
+            return StatusCode(500, new ErrorDto { Message = "Error al actualizar el cliente." });
         }
+    }
 
-        //Borra Cliente
-        // DELETE: api/ClientesApi/5
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteCliente(int id)
+    /// <summary>Elimina un cliente.</summary>
+    [HttpDelete("{id}")]
+    [ProducesResponseType(typeof(MensajeDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> DeleteCliente(int id)
+    {
+        var cliente = await _context.Clientes.FindAsync(id);
+        if (cliente == null)
+            return NotFound(new ErrorDto { Message = "Cliente no encontrado." });
+
+        _context.Clientes.Remove(cliente);
+
+        try
         {
-            var cliente = await _context.Clientes.FindAsync(id);
-            if (cliente == null)
-                return NotFound("Cliente no encontrado.");
-
-            _context.Clientes.Remove(cliente);
-
-            try
-            {
-                await _context.SaveChangesAsync();
-                return Ok("Cliente eliminado correctamente.");
-            }
-            catch
-            {
-                return StatusCode(500, "Error al eliminar el cliente.");
-            }
+            await _context.SaveChangesAsync();
+            return Ok(new MensajeDto { Message = "Cliente eliminado correctamente." });
         }
-
-        // DTO para Cliente(Evita exponer mas campos del modelo real)
-        public class ClienteDto
+        catch
         {
-            public int Id { get; set; }
-            public string Nombre { get; set; }
-            public string Apellido { get; set; }
-            public string Telefono { get; set; }
-            public string Email { get; set; }
+            return StatusCode(500, new ErrorDto { Message = "Error al eliminar el cliente." });
         }
     }
 }

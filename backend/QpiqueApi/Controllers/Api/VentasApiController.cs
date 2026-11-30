@@ -3,57 +3,42 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using QpiqueApi.Data;
+using QpiqueApi.DTOs;
 using QpiqueApi.Models;
-using System.Linq;
 using System.Security.Claims;
 
 namespace QpiqueApi.Controllers.Api
 {
+    /// <summary>Registro, consulta y mantención de ventas.</summary>
     // Controla que se use JWT en vez de Cookies
     [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     [Route("api/[controller]")]
     [ApiController]
     [Authorize(Roles = "Administrador, Empleado")]
+    [Produces("application/json")]
     public class VentasApiController : ControllerBase
     {
         private readonly ApplicationDbContext _context; //Usa Entity para conectarse a la base de datos
+
+        // La columna Fecha es timestamptz: Npgsql solo acepta DateTime con Kind=Utc.
+        // Las fechas que vienen del frontend son días calendario de Argentina.
+        private static readonly TimeZoneInfo ZonaLocal =
+            TimeZoneInfo.FindSystemTimeZoneById("America/Argentina/Buenos_Aires");
+
+        private static DateTime InicioDiaUtc(DateTime fecha)
+            => TimeZoneInfo.ConvertTimeToUtc(
+                DateTime.SpecifyKind(fecha.Date, DateTimeKind.Unspecified), ZonaLocal);
 
         public VentasApiController(ApplicationDbContext context)
         {
             _context = context;
         }
 
-        // DTO para creación de venta(Evita exponer mas campos del modelo real)
-        public class VentaCrearDTO
-        {
-            public int ClienteId { get; set; }
-            public List<DetalleCrearDTO> Detalles { get; set; }
-        }
-
-        // DTO para detalles de venta(Evita exponer mas campos del modelo real)
-        public class DetalleCrearDTO
-        {
-            public int ProductoId { get; set; }
-            public int Cantidad { get; set; }
-        }
-
-        // DTOs para actualización PUT(Evita exponer mas campos del modelo real)
-        public class VentaActualizarDTO
-        {
-            public List<DetalleActualizarDTO> Detalles { get; set; }
-        }
-
-        // DTO para actualizar detalles de venta(Evita exponer mas campos del modelo real)
-        public class DetalleActualizarDTO
-        {
-            public int ProductoId { get; set; }
-            public int Cantidad { get; set; }
-            public decimal PrecioUnitario { get; set; }
-        }
-
-        // Trae Ventas Con Paginada
-        // GET: api/VentasApi/Filtradas
-        [HttpGet("Filtradas")]
+        /// <summary>Lista ventas con filtros y paginado.</summary>
+        /// <remarks>Las fechas se interpretan como días calendario de Argentina (America/Argentina/Buenos_Aires). Enviarlas en formato ISO 8601, por ejemplo <c>2026-11-28</c>.</remarks>
+        /// <response code="200">Objeto con <c>total</c> y <c>ventas</c>.</response>
+        [HttpGet("Filtradas", Name = "GetVentasFiltradas")]
+        [ProducesResponseType(typeof(VentaPaginadaDto), StatusCodes.Status200OK)]
         public async Task<IActionResult> GetVentasFiltradas(
             [FromQuery] string? cliente,
             [FromQuery] string? producto,
@@ -69,27 +54,27 @@ namespace QpiqueApi.Controllers.Api
                 .AsQueryable();
 
             if (!string.IsNullOrEmpty(cliente))
-                query = query.Where(v => v.Cliente.Nombre.Contains(cliente));
+                query = query.Where(v => v.Cliente != null && v.Cliente.Nombre.Contains(cliente));
 
             if (!string.IsNullOrEmpty(producto))
-                query = query.Where(v => v.Detalles.Any(d => d.Producto.Nombre.Contains(producto)));
+                query = query.Where(v => v.Detalles.Any(d => d.Producto != null && d.Producto.Nombre.Contains(producto)));
 
             if (dia.HasValue)
             {
-                var inicioDia = dia.Value.Date;
-                var finDia = inicioDia.AddDays(1);
+                var inicioDia = InicioDiaUtc(dia.Value);
+                var finDia = InicioDiaUtc(dia.Value.AddDays(1));
                 query = query.Where(v => v.Fecha >= inicioDia && v.Fecha < finDia);
             }
             else
             {
                 if (fechaDesde.HasValue)
                 {
-                    var desde = fechaDesde.Value.Date;
+                    var desde = InicioDiaUtc(fechaDesde.Value);
                     query = query.Where(v => v.Fecha >= desde);
                 }
                 if (fechaHasta.HasValue)
                 {
-                    var hasta = fechaHasta.Value.Date.AddDays(1); // para incluir todo el día final
+                    var hasta = InicioDiaUtc(fechaHasta.Value.AddDays(1)); // para incluir todo el día final
                     query = query.Where(v => v.Fecha < hasta);
                 }
             }
@@ -100,117 +85,92 @@ namespace QpiqueApi.Controllers.Api
                 .OrderByDescending(v => v.Fecha)
                 .Skip((page - 1) * pageSize)
                 .Take(pageSize)
-                .Select(v => new
+                .Select(v => new VentaResumenDto
                 {
-                    v.Id,
-                    v.Fecha,
-                    ClienteNombre = v.Cliente.Nombre,
-                    v.Total,
-                    Detalles = v.Detalles.Select(d => new
+                    Id = v.Id,
+                    Fecha = v.Fecha,
+                    ClienteNombre = v.Cliente != null ? v.Cliente.Nombre : "",
+                    Total = v.Total,
+                    Detalles = v.Detalles.Select(d => new DetalleVentaDto
                     {
-                        d.ProductoId,
-                        ProductoNombre = d.Producto.Nombre,
-                        d.Cantidad,
-                        d.PrecioUnitario,
+                        ProductoId = d.ProductoId,
+                        ProductoNombre = d.Producto != null ? d.Producto.Nombre : "",
+                        Cantidad = d.Cantidad,
+                        PrecioUnitario = d.PrecioUnitario,
                         ImagenUrl = d.Producto.ImagenUrl
-                    })
+                    }).ToList()
                 })
                 .ToListAsync();
 
-            return Ok(new { ventas, total });
+            return Ok(new VentaPaginadaDto { Total = total, Ventas = ventas });
         }
 
-        // // Trae las ganancias por Dia
-        // [HttpGet("GananciasPorDia")]
-        // public IActionResult GetGananciasPorDia()
-        // {
-        //     var inicioDia = DateTime.Today;
-        //     var finDia = inicioDia.AddDays(1);
-
-        //     var ganancias = _context.Ventas
-        //         .Where(v => v.Fecha >= inicioDia && v.Fecha < finDia)
-        //         .Sum(v => (decimal?)v.Total) ?? 0;
-
-        //     return Ok(ganancias);
-        // }
-
-        // // Trae las ganancias por Semana
-        // [HttpGet("GananciasPorSemana")]
-        // public IActionResult GetGananciasPorSemana()
-        // {
-        //     var hoy = DateTime.Today;
-        //     int diferencia = (int)hoy.DayOfWeek == 0 ? 6 : (int)hoy.DayOfWeek - 1; // lunes = 0
-        //     var inicioSemana = hoy.AddDays(-diferencia).Date;
-        //     var finSemana = inicioSemana.AddDays(7);
-
-        //     var ganancias = _context.Ventas
-        //         .Where(v => v.Fecha >= inicioSemana && v.Fecha < finSemana)
-        //         .Sum(v => (decimal?)v.Total) ?? 0;
-
-        //     return Ok(ganancias);
-        // }
-
-        // // Trae las ganancias por Mes
-        // [HttpGet("GananciasPorMes")]
-        // public IActionResult GetGananciasPorMes()
-        // {
-        //     var hoy = DateTime.Today;
-        //     var inicioMes = new DateTime(hoy.Year, hoy.Month, 1);
-        //     var finMes = inicioMes.AddMonths(1);
-
-        //     var ganancias = _context.Ventas
-        //         .Where(v => v.Fecha >= inicioMes && v.Fecha < finMes)
-        //         .Sum(v => (decimal?)v.Total) ?? 0;
-
-        //     return Ok(ganancias);
-        // }
-
-        // Trae las ganancias
-        [HttpGet("Resumen")]
+        /// <summary>Devuelve las ganancias de hoy, de la semana y del mes en curso.</summary>
+        /// <response code="200">Totales calculados en la zona horaria de Argentina.</response>
+        [HttpGet("Resumen", Name = "GetResumenGanancias")]
+        [ProducesResponseType(typeof(ResumenGananciasDto), StatusCodes.Status200OK)]
         public async Task<IActionResult> GetResumenGanancias()
         {
-            var hoy = DateTime.Today;
-            var inicioMes = new DateTime(hoy.Year, hoy.Month, 1);
-            var inicioSemana = hoy.AddDays(-(int)hoy.DayOfWeek + 1); // lunes
+            var hoy = TimeZoneInfo.ConvertTime(DateTime.UtcNow, ZonaLocal).Date;
+            var diaSemana = (int)hoy.DayOfWeek;
+            var inicioSemanaLocal = hoy.AddDays(diaSemana == 0 ? -6 : 1 - diaSemana); // lunes
+            var inicioMesLocal = new DateTime(hoy.Year, hoy.Month, 1);
 
-            decimal totalHoy = await _context.Ventas.Where(v => v.Fecha.Date == hoy).SumAsync(v => v.Total);
-            decimal totalSemana = await _context.Ventas.Where(v => v.Fecha >= inicioSemana && v.Fecha < inicioSemana.AddDays(7)).SumAsync(v => v.Total);
-            decimal totalMes = await _context.Ventas.Where(v => v.Fecha >= inicioMes && v.Fecha < inicioMes.AddMonths(1)).SumAsync(v => v.Total);
+            var inicioHoy = InicioDiaUtc(hoy);
+            var finHoy = InicioDiaUtc(hoy.AddDays(1));
+            var inicioSemana = InicioDiaUtc(inicioSemanaLocal);
+            var finSemana = InicioDiaUtc(inicioSemanaLocal.AddDays(7));
+            var inicioMes = InicioDiaUtc(inicioMesLocal);
+            var finMes = InicioDiaUtc(inicioMesLocal.AddMonths(1));
 
-            return Ok(new { totalHoy, totalSemana, totalMes });
+            decimal totalHoy = await _context.Ventas.Where(v => v.Fecha >= inicioHoy && v.Fecha < finHoy).SumAsync(v => v.Total);
+            decimal totalSemana = await _context.Ventas.Where(v => v.Fecha >= inicioSemana && v.Fecha < finSemana).SumAsync(v => v.Total);
+            decimal totalMes = await _context.Ventas.Where(v => v.Fecha >= inicioMes && v.Fecha < finMes).SumAsync(v => v.Total);
+
+            return Ok(new ResumenGananciasDto
+            {
+                TotalHoy = totalHoy,
+                TotalSemana = totalSemana,
+                TotalMes = totalMes
+            });
         }
 
-        // Crea las Ventas
-        // POST: api/VentasApi
-        [HttpPost]
-        public async Task<IActionResult> PostVenta([FromBody] VentaCrearDTO dto)
+        /// <summary>Crea una venta, descuenta el stock y calcula el total desde el catálogo.</summary>
+        /// <remarks>El precio unitario NO se recibe del cliente: se toma de <c>Producto.Precio</c>.</remarks>
+        /// <response code="200">Venta creada con su total.</response>
+        /// <response code="400">Sin productos, productos inexistentes o stock insuficiente.</response>
+        [HttpPost(Name = "PostVenta")]
+        [ProducesResponseType(typeof(VentaCreadaDto), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status400BadRequest)]
+        public async Task<IActionResult> PostVenta([FromBody] VentaCrearDto dto)
         {
             if (dto.Detalles == null || !dto.Detalles.Any())
-                return BadRequest("Debe enviar al menos un producto.");
+                return BadRequest(new ErrorDto { Message = "Debe enviar al menos un producto." });
 
-            var productoIds = dto.Detalles.Select(d => d.ProductoId).ToList();
+            var productoIds = dto.Detalles.Select(d => d.ProductoId).Distinct().ToList();
             var productos = await _context.Productos
                 .Where(p => productoIds.Contains(p.Id))
                 .ToListAsync();
 
             if (productos.Count != productoIds.Count)
-                return BadRequest("Uno o más productos no existen.");
+                return BadRequest(new ErrorDto { Message = "Uno o más productos no existen." });
 
-            // Validar stock
-            foreach (var det in dto.Detalles)
+            // Validar stock sumando cantidades repetidas del mismo producto.
+            foreach (var item in dto.Detalles.GroupBy(d => d.ProductoId)
+                         .Select(g => new { ProductoId = g.Key, Cantidad = g.Sum(d => d.Cantidad) }))
             {
-                var producto = productos.First(p => p.Id == det.ProductoId);
-                if (det.Cantidad < 1)
-                    return BadRequest("Cantidad debe ser mayor a cero.");
-                if (det.Cantidad > producto.Stock)
-                    return BadRequest($"Stock insuficiente para el producto {producto.Nombre}.");
+                var producto = productos.First(p => p.Id == item.ProductoId);
+                if (item.Cantidad < 1)
+                    return BadRequest(new ErrorDto { Message = "La cantidad debe ser mayor a cero." });
+                if (item.Cantidad > producto.Stock)
+                    return BadRequest(new ErrorDto { Message = $"Stock insuficiente para el producto {producto.Nombre}." });
             }
 
             // Crear venta
             var venta = new Venta
             {
                 ClienteId = dto.ClienteId,
-                Fecha = DateTime.Now,
+                Fecha = DateTime.UtcNow,
                 Total = 0,
                 UsuarioId = User.FindFirstValue(ClaimTypes.NameIdentifier),
                 Detalles = new List<DetalleVenta>()
@@ -236,23 +196,26 @@ namespace QpiqueApi.Controllers.Api
             _context.Ventas.Add(venta);
             await _context.SaveChangesAsync();
 
-            return Ok(new { venta.Id, venta.Total });
+            return Ok(new VentaCreadaDto { Id = venta.Id, Total = venta.Total });
         }
 
-        // Modifica Venta
-        // PUT : api/VentasApi/id
-        [HttpPut("{id}")]
-        public async Task<IActionResult> PutVenta(int id, [FromBody] VentaActualizarDTO dto)
+        /// <summary>Modifica los productos de una venta, recalculando el total y ajustando el stock.</summary>
+        /// <remarks>El precio unitario de cada detalle sí se recibe del cliente en este endpoint.</remarks>
+        [HttpPut("{id}", Name = "PutVenta")]
+        [ProducesResponseType(typeof(VentaActualizadaDto), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> PutVenta(int id, [FromBody] VentaActualizarDto dto)
         {
             var venta = await _context.Ventas
                 .Include(v => v.Detalles)
                 .FirstOrDefaultAsync(v => v.Id == id);
 
             if (venta == null)
-                return NotFound();
+                return NotFound(new ErrorDto { Message = "Venta no encontrada." });
 
             if (dto.Detalles == null || !dto.Detalles.Any())
-                return BadRequest("Debe proporcionar detalles de venta.");
+                return BadRequest(new ErrorDto { Message = "Debe proporcionar detalles de venta." });
 
             // IDs de productos involucrados (viejos y nuevos)
             var productoIds = dto.Detalles.Select(d => d.ProductoId)
@@ -265,7 +228,7 @@ namespace QpiqueApi.Controllers.Api
                 .ToListAsync();
 
             if (productos.Count != productoIds.Count)
-                return BadRequest("Uno o más productos no existen.");
+                return BadRequest(new ErrorDto { Message = "Uno o más productos no existen." });
 
             // Revertir stock de la venta original (devolver stock viejo)
             foreach (var detViejo in venta.Detalles)
@@ -277,17 +240,19 @@ namespace QpiqueApi.Controllers.Api
                 }
             }
 
-            // Validar stock con los nuevos valores
-            foreach (var detNuevo in dto.Detalles)
+            // Validar stock con los nuevos valores (sumando productos repetidos).
+            foreach (var item in dto.Detalles.GroupBy(d => d.ProductoId)
+                         .Select(g => new { ProductoId = g.Key, Cantidad = g.Sum(d => d.Cantidad) }))
             {
-                if (detNuevo.Cantidad < 1)
-                    return BadRequest("La cantidad debe ser mayor a cero.");
+                if (item.Cantidad < 1)
+                    return BadRequest(new ErrorDto { Message = "La cantidad debe ser mayor a cero." });
 
-                var producto = productos.First(p => p.Id == detNuevo.ProductoId);
-                if (detNuevo.Cantidad > producto.Stock)
-                {
-                    return BadRequest($"Stock insuficiente para el producto {producto.Nombre}. Disponible: {producto.Stock}");
-                }
+                var producto = productos.First(p => p.Id == item.ProductoId);
+                if (item.Cantidad > producto.Stock)
+                    return BadRequest(new ErrorDto
+                    {
+                        Message = $"Stock insuficiente para el producto {producto.Nombre}. Disponible: {producto.Stock}"
+                    });
             }
 
             // Limpiar detalles anteriores
@@ -312,12 +277,13 @@ namespace QpiqueApi.Controllers.Api
 
             await _context.SaveChangesAsync();
 
-            return Ok(new { venta.Total });
+            return Ok(new VentaActualizadaDto { Total = venta.Total });
         }
 
-        // Borrar Ventas
-        // DELETE : api/VentasApi/id
-        [HttpDelete("{id}")]
+        /// <summary>Elimina una venta y devuelve el stock de sus productos.</summary>
+        [HttpDelete("{id}", Name = "DeleteVenta")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> DeleteVenta(int id)
         {
             using var transaction = await _context.Database.BeginTransactionAsync();
@@ -326,7 +292,7 @@ namespace QpiqueApi.Controllers.Api
                 .Include(v => v.Detalles)
                 .FirstOrDefaultAsync(v => v.Id == id);
 
-            if (venta == null) return NotFound();
+            if (venta == null) return NotFound(new ErrorDto { Message = "Venta no encontrada." });
 
             foreach (var detalle in venta.Detalles)
             {

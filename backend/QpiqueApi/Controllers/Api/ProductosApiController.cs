@@ -1,246 +1,288 @@
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using QpiqueApi.Data;
+using QpiqueApi.DTOs;
 using QpiqueApi.Models;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
 
-namespace QpiqueApi.Controllers.Api
+namespace QpiqueApi.Controllers.Api;
+
+/// <summary>Catálogo de productos y categorías.</summary>
+[Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
+[Route("api/[controller]")]
+[ApiController]
+[Produces("application/json")]
+public class ProductosApiController : ControllerBase
 {
-    // Controla que se use JWT en vez de Cookies
-    [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
-    [Route("api/[controller]")]
-    [ApiController]
-    public class ProductosApiController : ControllerBase
+    private readonly ApplicationDbContext _context;
+
+    public ProductosApiController(ApplicationDbContext context)
     {
-        private readonly ApplicationDbContext _context; // Usa Entity para conectarse a la base de datos
+        _context = context;
+    }
 
-        public ProductosApiController(ApplicationDbContext context)
-        {
-            _context = context;
-        }
+    /// <summary>Lista productos activos con filtros y paginado. Endpoint público.</summary>
+    /// <param name="categoriaId">Filtra por categoría.</param>
+    /// <param name="nombre">Búsqueda parcial por nombre.</param>
+    /// <param name="page">Página (empieza en 1).</param>
+    /// <param name="pageSize">Cantidad de elementos por página.</param>
+    /// <response code="200">Objeto con <c>total</c> y <c>productos</c>.</response>
+    [AllowAnonymous]
+    [HttpGet("Filtrados")]
+    [ProducesResponseType(typeof(ProductoPaginadoDto), StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetFiltrados(
+        [FromQuery] int? categoriaId,
+        [FromQuery] string? nombre,
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 6)
+    {
+        var query = _context.Productos
+            .Include(p => p.Categoria)
+            .Where(p => !p.Estado) // Filtro borrado lógico
+            .AsQueryable();
 
-        // Trae todos los productos con Paginado
-        // GET: api/ProductosApi/Filtrados?categoriaId=1&nombre=producto&page=1&pageSize=6
-        [AllowAnonymous]
-        [HttpGet("Filtrados")]
-        public async Task<IActionResult> GetFiltrados(
-            [FromQuery] int? categoriaId,
-            [FromQuery] string? nombre,
-            [FromQuery] int page = 1,
-            [FromQuery] int pageSize = 6)
-        {
-            var query = _context.Productos
-                .Include(p => p.Categoria)
-                .Where(p => !p.Estado) // Filtro borrado lógico
-                .AsQueryable();
+        if (categoriaId.HasValue)
+            query = query.Where(p => p.CategoriaId == categoriaId.Value);
 
-            if (categoriaId.HasValue)
-                query = query.Where(p => p.CategoriaId == categoriaId.Value);
+        if (!string.IsNullOrWhiteSpace(nombre))
+            query = query.Where(p => EF.Functions.Like(p.Nombre.ToLower(), $"%{nombre.ToLower()}%"));
 
-            if (!string.IsNullOrWhiteSpace(nombre))
-                query = query.Where(p => EF.Functions.Like(p.Nombre.ToLower(), $"%{nombre.ToLower()}%"));
+        var total = await query.CountAsync();
 
-            var total = await query.CountAsync();
-
-            var productos = await query
-                .OrderBy(p => p.Nombre)
-                .Skip((page - 1) * pageSize)
-                .Take(pageSize)
-                .Select(p => new ProductoDto
-                {
-                    Id = p.Id,
-                    Nombre = p.Nombre,
-                    Descripcion = p.Descripcion,
-                    ImagenUrl = string.IsNullOrEmpty(p.ImagenUrl) ? "/img/sinimagen.jpg" : p.ImagenUrl,
-                    Precio = p.Precio,
-                    Stock = p.Stock,
-                    CategoriaNombre = p.Categoria != null ? p.Categoria.Nombre : "",
-                    CategoriaId = p.CategoriaId
-                })
-                .ToListAsync();
-
-            return Ok(new { total, productos });
-        }
-
-        // Trae todos los productos por categoria
-        // GET: api/ProductosApi/Categorias
-        [AllowAnonymous]
-        [HttpGet("Categorias")]
-        public async Task<IActionResult> GetCategorias()
-        {
-            var categorias = await _context.Categorias.ToListAsync();
-            return Ok(categorias);
-        }
-
-        // GET: api/ProductosApi/Ids?ids=1,2,3
-        [HttpGet("Ids")]
-        public async Task<ActionResult<IEnumerable<Producto>>> GetProductosPorIds([FromQuery] string ids)
-        {
-            if (string.IsNullOrWhiteSpace(ids))
-                return BadRequest();
-
-            var idList = ids.Split(',').Select(int.Parse).ToList();
-
-            var productos = await _context.Productos
-                .Where(p => idList.Contains(p.Id) && !p.Estado) // Filtro borrado lógico
-                .ToListAsync();
-
-            return Ok(productos);
-        }
-
-        // Todos los Productos por id
-        // GET: api/ProductosApi/5
-        [HttpGet("{id}")]
-        public async Task<ActionResult<Producto>> GetProductoPorId(int id)
-        {
-            var producto = await _context.Productos.FirstOrDefaultAsync(p => p.Id == id && !p.Estado); // Filtro lógico
-
-            if (producto == null)
-                return NotFound();
-
-            return Ok(producto);
-        }
-
-        // Actualizar Productos
-        // PUT: api/ProductosApi/5
-        [HttpPut("{id}")]
-        [Authorize(Roles = "Administrador, Empleado")]
-        public async Task<IActionResult> PutProducto(int id, [FromForm] ProductoDto productoDto, IFormFile? nuevaImagen)
-        {
-            if (id != productoDto.Id)
-                return BadRequest("El ID del producto no coincide con el de la URL.");
-
-            var productoExistente = await _context.Productos.FirstOrDefaultAsync(p => p.Id == id && !p.Estado);
-            if (productoExistente == null)
-                return NotFound();
-
-            // Si hay una nueva imagen, borrar la anterior y guardar la nueva
-            if (nuevaImagen != null && nuevaImagen.Length > 0)
+        var productos = await query
+            .OrderBy(p => p.Nombre)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .Select(p => new ProductoDto
             {
-                // Borrar imagen anterior si existe y no es la por defecto
-                if (!string.IsNullOrEmpty(productoExistente.ImagenUrl) && productoExistente.ImagenUrl != "/img/sinimagen.jpg")
-                {
-                    var rutaFisica = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", productoExistente.ImagenUrl.TrimStart('/'));
-                    if (System.IO.File.Exists(rutaFisica))
-                        System.IO.File.Delete(rutaFisica);
-                }
+                Id = p.Id,
+                Nombre = p.Nombre,
+                Descripcion = p.Descripcion,
+                ImagenUrl = string.IsNullOrEmpty(p.ImagenUrl) ? "/img/sinimagen.jpg" : p.ImagenUrl,
+                Precio = p.Precio,
+                Stock = p.Stock,
+                CategoriaNombre = p.Categoria != null ? p.Categoria.Nombre : "",
+                CategoriaId = p.CategoriaId
+            })
+            .ToListAsync();
 
-                var extension = Path.GetExtension(nuevaImagen.FileName);
-                var nombreArchivo = $"{Guid.NewGuid()}{extension}";
-                var rutaCarpeta = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/img/productos");
+        return Ok(new ProductoPaginadoDto { Total = total, Productos = productos });
+    }
 
-                if (!Directory.Exists(rutaCarpeta))
-                    Directory.CreateDirectory(rutaCarpeta);
+    /// <summary>Devuelve todas las categorías. Endpoint público.</summary>
+    [AllowAnonymous]
+    [HttpGet("Categorias")]
+    [ProducesResponseType(typeof(List<CategoriaDto>), StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetCategorias()
+    {
+        var categorias = await _context.Categorias
+            .Select(c => new CategoriaDto
+            {
+                Id = c.Id,
+                Nombre = c.Nombre,
+                ImagenUrl = c.ImagenUrl,
+                Estado = c.Estado
+            })
+            .ToListAsync();
 
-                var rutaCompleta = Path.Combine(rutaCarpeta, nombreArchivo);
-                using (var stream = new FileStream(rutaCompleta, FileMode.Create))
-                {
-                    await nuevaImagen.CopyToAsync(stream);
-                }
+        return Ok(categorias);
+    }
 
-                productoExistente.ImagenUrl = $"/img/productos/{nombreArchivo}";
+    /// <summary>Devuelve los productos correspondientes a una lista de ids separados por coma.</summary>
+    /// <param name="ids">Ejemplo: <c>1,2,3</c>.</param>
+    /// <response code="200">Lista de productos activos.</response>
+    /// <response code="400">La lista de ids está vacía o contiene valores no numéricos.</response>
+    [HttpGet("Ids")]
+    [ProducesResponseType(typeof(List<ProductoDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> GetProductosPorIds([FromQuery] string ids)
+    {
+        if (string.IsNullOrWhiteSpace(ids))
+            return BadRequest(new ErrorDto { Message = "Debe enviar al menos un id." });
+
+        var idList = new List<int>();
+        foreach (var valor in ids.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        {
+            if (!int.TryParse(valor, out var id))
+                return BadRequest(new ErrorDto { Message = $"El id '{valor}' no es válido." });
+            idList.Add(id);
+        }
+
+        var productos = await _context.Productos
+            .Where(p => idList.Contains(p.Id) && !p.Estado) // Filtro borrado lógico
+            .Select(p => new ProductoDto
+            {
+                Id = p.Id,
+                Nombre = p.Nombre,
+                Descripcion = p.Descripcion,
+                ImagenUrl = string.IsNullOrEmpty(p.ImagenUrl) ? "/img/sinimagen.jpg" : p.ImagenUrl,
+                Precio = p.Precio,
+                Stock = p.Stock,
+                CategoriaId = p.CategoriaId,
+                CategoriaNombre = p.Categoria != null ? p.Categoria.Nombre : ""
+            })
+            .ToListAsync();
+
+        return Ok(productos);
+    }
+
+    /// <summary>Devuelve un producto activo por su id.</summary>
+    [HttpGet("{id}")]
+    [ProducesResponseType(typeof(ProductoDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetProductoPorId(int id)
+    {
+        var producto = await _context.Productos
+            .Where(p => p.Id == id && !p.Estado)
+            .Select(p => new ProductoDto
+            {
+                Id = p.Id,
+                Nombre = p.Nombre,
+                Descripcion = p.Descripcion,
+                ImagenUrl = string.IsNullOrEmpty(p.ImagenUrl) ? "/img/sinimagen.jpg" : p.ImagenUrl,
+                Precio = p.Precio,
+                Stock = p.Stock,
+                CategoriaId = p.CategoriaId,
+                CategoriaNombre = p.Categoria != null ? p.Categoria.Nombre : ""
+            })
+            .FirstOrDefaultAsync();
+
+        if (producto == null)
+            return NotFound(new ErrorDto { Message = "Producto no encontrado." });
+
+        return Ok(producto);
+    }
+
+    /// <summary>Modifica un producto. Los campos viajan como multipart/form-data.</summary>
+    /// <remarks>Partes: <c>Id</c>, <c>Nombre</c>, <c>Descripcion</c>, <c>Precio</c>, <c>Stock</c>, <c>CategoriaId</c> y opcionalmente <c>nuevaImagen</c>.</remarks>
+    [HttpPut("{id}")]
+    [Authorize(Roles = "Administrador, Empleado")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> PutProducto(int id, [FromForm] ProductoDto productoDto, IFormFile? nuevaImagen)
+    {
+        if (id != productoDto.Id)
+            return BadRequest(new ErrorDto { Message = "El ID del producto no coincide con el de la URL." });
+
+        var productoExistente = await _context.Productos.FirstOrDefaultAsync(p => p.Id == id && !p.Estado);
+        if (productoExistente == null)
+            return NotFound(new ErrorDto { Message = "Producto no encontrado." });
+
+        // Si hay una nueva imagen, borrar la anterior y guardar la nueva
+        if (nuevaImagen != null && nuevaImagen.Length > 0)
+        {
+            if (!nuevaImagen.ContentType.StartsWith("image/"))
+                return BadRequest(new ErrorDto { Message = "El archivo debe ser una imagen válida." });
+
+            if (!string.IsNullOrEmpty(productoExistente.ImagenUrl) && productoExistente.ImagenUrl != "/img/sinimagen.jpg")
+            {
+                var rutaFisica = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", productoExistente.ImagenUrl.TrimStart('/'));
+                if (System.IO.File.Exists(rutaFisica))
+                    System.IO.File.Delete(rutaFisica);
             }
 
-            // Actualizar otros campos
-            productoExistente.Nombre = productoDto.Nombre;
-            productoExistente.Descripcion = productoDto.Descripcion;
-            productoExistente.Precio = productoDto.Precio;
-            productoExistente.Stock = productoDto.Stock;
-            productoExistente.CategoriaId = productoDto.CategoriaId;
+            var extension = Path.GetExtension(nuevaImagen.FileName);
+            var nombreArchivo = $"{Guid.NewGuid()}{extension}";
+            var rutaCarpeta = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/img/productos");
 
-            try
+            Directory.CreateDirectory(rutaCarpeta);
+
+            var rutaCompleta = Path.Combine(rutaCarpeta, nombreArchivo);
+            using (var stream = new FileStream(rutaCompleta, FileMode.Create))
             {
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!ProductoExiste(id))
-                    return NotFound();
-                else
-                    throw;
+                await nuevaImagen.CopyToAsync(stream);
             }
 
-            return NoContent();
+            productoExistente.ImagenUrl = $"/img/productos/{nombreArchivo}";
         }
 
-        // Crear Producto (antes lo hacía el controlador MVC)
-        // POST: api/ProductosApi
-        [HttpPost]
-        [Authorize(Roles = "Administrador")]
-        public async Task<IActionResult> PostProducto([FromForm] ProductoDto productoDto, IFormFile? imagen)
+        productoExistente.Nombre = productoDto.Nombre;
+        productoExistente.Descripcion = productoDto.Descripcion ?? "";
+        productoExistente.Precio = productoDto.Precio;
+        productoExistente.Stock = productoDto.Stock;
+        productoExistente.CategoriaId = productoDto.CategoriaId;
+
+        try
         {
-            if (string.IsNullOrWhiteSpace(productoDto.Nombre))
-                return BadRequest("El nombre del producto es obligatorio.");
-
-            if (imagen != null && imagen.Length > 0)
-            {
-                if (!imagen.ContentType.StartsWith("image/"))
-                    return BadRequest("El archivo debe ser una imagen válida.");
-
-                var rutaCarpeta = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "img", "productos");
-                Directory.CreateDirectory(rutaCarpeta);
-
-                var nombreArchivo = $"{Guid.NewGuid()}{Path.GetExtension(imagen.FileName)}";
-                using var stream = new FileStream(Path.Combine(rutaCarpeta, nombreArchivo), FileMode.Create);
-                await imagen.CopyToAsync(stream);
-
-                productoDto.ImagenUrl = $"/img/productos/{nombreArchivo}";
-            }
-
-            var producto = new Producto
-            {
-                Nombre = productoDto.Nombre,
-                Descripcion = productoDto.Descripcion ?? "",
-                ImagenUrl = string.IsNullOrEmpty(productoDto.ImagenUrl) ? "/img/sinimagen.jpg" : productoDto.ImagenUrl,
-                Precio = productoDto.Precio,
-                Stock = productoDto.Stock,
-                CategoriaId = productoDto.CategoriaId,
-                Estado = false
-            };
-
-            _context.Productos.Add(producto);
             await _context.SaveChangesAsync();
-
-            return CreatedAtAction(nameof(GetProductoPorId), new { id = producto.Id }, new { producto.Id, producto.Nombre });
         }
-
-        // Borrar Producto
-        // DELETE: api/ProductosApi/5
-        [Authorize(Roles = "Administrador")]
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> BorrarProducto(int id)
+        catch (DbUpdateConcurrencyException)
         {
-            var producto = await _context.Productos.FindAsync(id);
-            if (producto == null || producto.Estado) // Ya eliminado
-                return NotFound();
-
-            producto.Estado = true; // Borrado lógico
-            await _context.SaveChangesAsync();
-
-            return NoContent();
+            if (!ProductoExiste(id))
+                return NotFound(new ErrorDto { Message = "Producto no encontrado." });
+            throw;
         }
 
-        // Verifica si un producto existe
-        private bool ProductoExiste(int id)
+        return NoContent();
+    }
+
+    /// <summary>Crea un producto. Los campos viajan como multipart/form-data.</summary>
+    /// <remarks>Partes: <c>Nombre</c>, <c>Descripcion</c>, <c>Precio</c>, <c>Stock</c>, <c>CategoriaId</c> y opcionalmente <c>imagen</c>.</remarks>
+    /// <response code="201">Producto creado.</response>
+    /// <response code="400">Nombre vacío o archivo que no es una imagen.</response>
+    [HttpPost]
+    [Authorize(Roles = "Administrador")]
+    [ProducesResponseType(typeof(ProductoCreadoDto), StatusCodes.Status201Created)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> PostProducto([FromForm] ProductoDto productoDto, IFormFile? imagen)
+    {
+        if (string.IsNullOrWhiteSpace(productoDto.Nombre))
+            return BadRequest(new ErrorDto { Message = "El nombre del producto es obligatorio." });
+
+        if (imagen != null && imagen.Length > 0)
         {
-            return _context.Productos.Any(e => e.Id == id && !e.Estado); // Filtro lógico
+            if (!imagen.ContentType.StartsWith("image/"))
+                return BadRequest(new ErrorDto { Message = "El archivo debe ser una imagen válida." });
+
+            var rutaCarpeta = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "img", "productos");
+            Directory.CreateDirectory(rutaCarpeta);
+
+            var nombreArchivo = $"{Guid.NewGuid()}{Path.GetExtension(imagen.FileName)}";
+            using var stream = new FileStream(Path.Combine(rutaCarpeta, nombreArchivo), FileMode.Create);
+            await imagen.CopyToAsync(stream);
+
+            productoDto.ImagenUrl = $"/img/productos/{nombreArchivo}";
         }
 
-
-        // DTO para Producto(Evita exponer mas campos del modelo real)
-        public class ProductoDto
+        var producto = new Producto
         {
-            public int Id { get; set; }
-            public string Nombre { get; set; } = "";
-            public string? Descripcion { get; set; }
-            public string ImagenUrl { get; set; } = "/img/sinimagen.jpg";
-            public decimal Precio { get; set; }
-            public int Stock { get; set; }
-            public bool Estado { get; set; } = false;
-            public string CategoriaNombre { get; set; } = "";
-            public int CategoriaId { get; set; }
-        }
+            Nombre = productoDto.Nombre,
+            Descripcion = productoDto.Descripcion ?? "",
+            ImagenUrl = string.IsNullOrEmpty(productoDto.ImagenUrl) ? "/img/sinimagen.jpg" : productoDto.ImagenUrl,
+            Precio = productoDto.Precio,
+            Stock = productoDto.Stock,
+            CategoriaId = productoDto.CategoriaId,
+            Estado = false
+        };
 
+        _context.Productos.Add(producto);
+        await _context.SaveChangesAsync();
+
+        return CreatedAtAction(nameof(GetProductoPorId), new { id = producto.Id },
+            new ProductoCreadoDto { Id = producto.Id, Nombre = producto.Nombre });
+    }
+
+    /// <summary>Elimina un producto (borrado lógico).</summary>
+    [HttpDelete("{id}")]
+    [Authorize(Roles = "Administrador")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> BorrarProducto(int id)
+    {
+        var producto = await _context.Productos.FindAsync(id);
+        if (producto == null || producto.Estado)
+            return NotFound(new ErrorDto { Message = "Producto no encontrado." });
+
+        producto.Estado = true;
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
+
+    private bool ProductoExiste(int id)
+    {
+        return _context.Productos.Any(e => e.Id == id && !e.Estado);
     }
 }

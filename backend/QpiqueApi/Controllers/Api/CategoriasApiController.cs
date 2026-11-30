@@ -3,151 +3,182 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using QpiqueApi.Data;
+using QpiqueApi.DTOs;
 using QpiqueApi.Models;
 
-namespace QpiqueApi.Controllers.Api
+namespace QpiqueApi.Controllers.Api;
+
+/// <summary>ABM de categorías (solo administradores).</summary>
+[Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
+[Route("api/[controller]")]
+[ApiController]
+[Authorize(Roles = "Administrador")]
+[Produces("application/json")]
+public class CategoriasApiController : ControllerBase
 {
-    // Controla que se use JWT en vez de Cookies
-    [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
-    [Route("api/[controller]")]
-    [ApiController]
-    [Authorize(Roles = "Administrador")]
-    public class CategoriasApiController : ControllerBase
+    private readonly ApplicationDbContext _context;
+    private readonly IWebHostEnvironment _env;
+
+    public CategoriasApiController(ApplicationDbContext context, IWebHostEnvironment env)
     {
-        private readonly ApplicationDbContext _context; // Usa Entity para conectarse a la base de datos
-        private readonly IWebHostEnvironment _env; // Manejo de imagenes
+        _context = context;
+        _env = env;
+    }
 
-        public CategoriasApiController(ApplicationDbContext context, IWebHostEnvironment env)
-        {
-            _context = context;
-            _env = env;
-        }
-
-        // Trae todas las Categorias
-        // GET: api/Categorias
-        [HttpGet]
-        public async Task<ActionResult<IEnumerable<Categoria>>> GetCategorias()
-        {
-            return await _context.Categorias.ToListAsync(); //Lista todas las categorias
-        }
-
-        // Trae las Categorias por id
-        // GET: api/Categorias/id
-        [HttpGet("{id}")]
-        public async Task<ActionResult<Categoria>> GetCategoria(int id)
-        {
-            var categoria = await _context.Categorias.FindAsync(id); //Busca por id
-            if (categoria == null)
-                return NotFound();
-
-            return categoria;
-        }
-
-        // Crea la Categoria
-        // POST: api/Categorias
-        [HttpPost]
-        public async Task<ActionResult<Categoria>> PostCategoria([FromForm] Categoria categoria, IFormFile imagen)
-        {
-            if (!ModelState.IsValid)
-                return BadRequest(ModelState);
-
-            // Verifica la imagen
-            if (imagen != null && imagen.Length > 0)
+    /// <summary>Devuelve todas las categorías.</summary>
+    [HttpGet]
+    [ProducesResponseType(typeof(List<CategoriaDto>), StatusCodes.Status200OK)]
+    public async Task<ActionResult<IEnumerable<CategoriaDto>>> GetCategorias()
+    {
+        return await _context.Categorias
+            .Select(c => new CategoriaDto
             {
-                if (!imagen.ContentType.StartsWith("image/"))
-                    return BadRequest("El archivo debe ser una imagen válida.");
+                Id = c.Id,
+                Nombre = c.Nombre,
+                ImagenUrl = c.ImagenUrl,
+                Estado = c.Estado
+            })
+            .ToListAsync();
+    }
 
-                categoria.ImagenUrl = await GuardarImagen(imagen);
-            }
+    /// <summary>Devuelve una categoría por su id.</summary>
+    [HttpGet("{id}")]
+    [ProducesResponseType(typeof(CategoriaDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetCategoria(int id)
+    {
+        var categoria = await _context.Categorias
+            .Where(c => c.Id == id)
+            .Select(c => new CategoriaDto
+            {
+                Id = c.Id,
+                Nombre = c.Nombre,
+                ImagenUrl = c.ImagenUrl,
+                Estado = c.Estado
+            })
+            .FirstOrDefaultAsync();
 
-            _context.Categorias.Add(categoria); //Agrega la Categoria
-            await _context.SaveChangesAsync();
+        if (categoria == null)
+            return NotFound(new ErrorDto { Message = "Categoría no encontrada." });
 
-            return CreatedAtAction(nameof(GetCategoria), new { id = categoria.Id }, categoria);
-        }
+        return Ok(categoria);
+    }
 
-        // Modifica las Categorias
-        // PUT: api/Categorias/id
-        [HttpPut("{id}")]
-        public async Task<IActionResult> PutCategoria(int id, [FromForm] CategoriaDto categoriaDto)
+    /// <summary>Crea una categoría enviando los datos como multipart/form-data.</summary>
+    /// <remarks>Partes: <c>Nombre</c> y opcionalmente <c>Imagen</c>.</remarks>
+    /// <response code="201">Categoría creada.</response>
+    /// <response code="400">Datos inválidos o archivo que no es una imagen.</response>
+    [HttpPost]
+    [ProducesResponseType(typeof(CategoriaDto), StatusCodes.Status201Created)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> PostCategoria([FromForm] CategoriaFormDto form)
+    {
+        if (!ModelState.IsValid)
+            return BadRequest(ModelState);
+
+        var categoria = new Categoria { Nombre = form.Nombre, Estado = false };
+
+        if (form.Imagen != null && form.Imagen.Length > 0)
         {
-            if (id != categoriaDto.Id)
-            {
-                return BadRequest("El ID no coincide");
-            }
+            if (!form.Imagen.ContentType.StartsWith("image/"))
+                return BadRequest(new ErrorDto { Message = "El archivo debe ser una imagen válida." });
 
-            var categoria = await _context.Categorias.FindAsync(id); //Busca por id
-            if (categoria == null)
-            {
-                return NotFound();
-            }
-
-            categoria.Nombre = categoriaDto.Nombre;
-
-            // Procesar imagen si viene
-            if (categoriaDto.Imagen != null)
-            {
-                // Guardar nueva imagen y asignar ruta (ejemplo)
-                var fileName = Guid.NewGuid() + Path.GetExtension(categoriaDto.Imagen.FileName);
-                var path = Path.Combine("wwwroot/img/categorias", fileName);
-                using (var stream = System.IO.File.Create(path))
-                {
-                    await categoriaDto.Imagen.CopyToAsync(stream);
-                }
-                categoria.ImagenUrl = "/img/categorias/" + fileName;
-            }
-
-            _context.Entry(categoria).State = EntityState.Modified; //Modifica
-            await _context.SaveChangesAsync();
-
-            return Ok(categoria);
+            categoria.ImagenUrl = await GuardarImagen(form.Imagen);
         }
 
-        // Metodo para ingresar Imagenes
-        private async Task<string> GuardarImagen(IFormFile imagen)
+        _context.Categorias.Add(categoria);
+        await _context.SaveChangesAsync();
+
+        var dto = new CategoriaDto
         {
-            var fileName = $"{Guid.NewGuid()}{Path.GetExtension(imagen.FileName)}";
-            var folderPath = Path.Combine(_env.WebRootPath, "img", "categorias");
-            Directory.CreateDirectory(folderPath);
-            var filePath = Path.Combine(folderPath, fileName);
+            Id = categoria.Id,
+            Nombre = categoria.Nombre,
+            ImagenUrl = categoria.ImagenUrl,
+            Estado = categoria.Estado
+        };
 
-            using (var stream = new FileStream(filePath, FileMode.Create))
-            {
-                await imagen.CopyToAsync(stream);
-            }
+        return CreatedAtAction(nameof(GetCategoria), new { id = categoria.Id }, dto);
+    }
 
-            return $"/img/categorias/{fileName}";
-        }
+    /// <summary>Modifica una categoría. El archivo de imagen es opcional.</summary>
+    /// <remarks>Partes: <c>Id</c>, <c>Nombre</c> y opcionalmente <c>Imagen</c>.</remarks>
+    [HttpPut("{id}")]
+    [ProducesResponseType(typeof(CategoriaDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> PutCategoria(int id, [FromForm] CategoriaFormDto form)
+    {
+        if (id != form.Id)
+            return BadRequest(new ErrorDto { Message = "El ID no coincide." });
 
-        // Borrar categoria
-        // DELETE: api/Categorias/id
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteCategoria(int id)
+        var categoria = await _context.Categorias.FindAsync(id);
+        if (categoria == null)
+            return NotFound(new ErrorDto { Message = "Categoría no encontrada." });
+
+        categoria.Nombre = form.Nombre;
+
+        if (form.Imagen != null && form.Imagen.Length > 0)
         {
-            var categoria = await _context.Categorias.FindAsync(id);
-            if (categoria == null)
-                return NotFound();
+            if (!form.Imagen.ContentType.StartsWith("image/"))
+                return BadRequest(new ErrorDto { Message = "El archivo debe ser una imagen válida." });
 
-            if (!string.IsNullOrEmpty(categoria.ImagenUrl))
-            {
-                var rutaImagen = Path.Combine(_env.WebRootPath, categoria.ImagenUrl.TrimStart('/').Replace('/', Path.DirectorySeparatorChar));
-                if (System.IO.File.Exists(rutaImagen))
-                    System.IO.File.Delete(rutaImagen);
-            }
-
-            categoria.Estado = true; // Marcar como eliminada
-            _context.Categorias.Update(categoria); //Borrado logico
-            await _context.SaveChangesAsync();
-
-            return NoContent();
+            BorrarImagen(categoria.ImagenUrl);
+            categoria.ImagenUrl = await GuardarImagen(form.Imagen);
         }
 
-        // CategoriaDto(Evita exponer mas campos del modelo real)
-        public class CategoriaDto
+        await _context.SaveChangesAsync();
+
+        return Ok(new CategoriaDto
         {
-            public int Id { get; set; }
-            public string Nombre { get; set; }
-            public IFormFile? Imagen { get; set; }
-        }
+            Id = categoria.Id,
+            Nombre = categoria.Nombre,
+            ImagenUrl = categoria.ImagenUrl,
+            Estado = categoria.Estado
+        });
+    }
+
+    /// <summary>Elimina una categoría (borrado lógico).</summary>
+    [HttpDelete("{id}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> DeleteCategoria(int id)
+    {
+        var categoria = await _context.Categorias.FindAsync(id);
+        if (categoria == null)
+            return NotFound(new ErrorDto { Message = "Categoría no encontrada." });
+
+        BorrarImagen(categoria.ImagenUrl);
+
+        categoria.Estado = true;
+        _context.Categorias.Update(categoria);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
+
+    private async Task<string> GuardarImagen(IFormFile imagen)
+    {
+        var fileName = $"{Guid.NewGuid()}{Path.GetExtension(imagen.FileName)}";
+        var folderPath = Path.Combine(_env.WebRootPath ?? Path.Combine(Directory.GetCurrentDirectory(), "wwwroot"),
+            "img", "categorias");
+        Directory.CreateDirectory(folderPath);
+
+        using var stream = new FileStream(Path.Combine(folderPath, fileName), FileMode.Create);
+        await imagen.CopyToAsync(stream);
+
+        return $"/img/categorias/{fileName}";
+    }
+
+    private void BorrarImagen(string? imagenUrl)
+    {
+        if (string.IsNullOrEmpty(imagenUrl))
+            return;
+
+        var rutaImagen = Path.Combine(
+            _env.WebRootPath ?? Path.Combine(Directory.GetCurrentDirectory(), "wwwroot"),
+            imagenUrl.TrimStart('/').Replace('/', Path.DirectorySeparatorChar));
+
+        if (System.IO.File.Exists(rutaImagen))
+            System.IO.File.Delete(rutaImagen);
     }
 }
