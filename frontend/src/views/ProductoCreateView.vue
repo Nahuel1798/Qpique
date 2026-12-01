@@ -1,45 +1,36 @@
 <script setup>
-import { onMounted, onUnmounted, reactive, ref } from 'vue'
-import { useRouter } from 'vue-router'
-import { api, errorMessage, assetUrl } from '../api/http'
+import { nextTick, onMounted, onUnmounted, reactive, ref } from 'vue'
+import { api, errorMessage } from '../api/http'
+import { useToasts } from '../composables/useToasts'
+import PageHeader from '../components/PageHeader.vue'
+import { codigoBarraProducto, dibujarCodigoBarra, descargarCodigoBarraProducto } from '../utils/barcode'
 
-const router = useRouter()
+const toast = useToasts()
 
-const producto = reactive({
-  CategoriaId: '',
-  Nombre: '',
-  Descripcion: '',
-  Precio: '',
-  Stock: ''
-})
-
+const producto = reactive({ CategoriaId: '', Nombre: '', Descripcion: '', Precio: '', Stock: '' })
 const categorias = ref([])
 const cargandoCategorias = ref(false)
 const guardando = ref(false)
 const imagen = ref(null)
 const preview = ref(null)
+const inputImagen = ref(null)
 const errores = ref({})
-const errorGeneral = ref('')
+const productoCreado = ref(null)
+const codigoCreado = ref('')
+const canvasCodigoBarra = ref(null)
 
 function validar() {
   const nuevosErrores = {}
-
-  if (!producto.CategoriaId) nuevosErrores.CategoriaId = 'Seleccione una categoría.'
-  if (!producto.Nombre || !producto.Nombre.trim()) {
-    nuevosErrores.Nombre = 'El nombre del producto es obligatorio.'
-  } else if (producto.Nombre.trim().length > 20) {
-    nuevosErrores.Nombre = 'El nombre no puede superar los 20 caracteres.'
-  }
-  if ((producto.Descripcion || '').length > 500) {
-    nuevosErrores.Descripcion = 'La descripción no puede superar los 500 caracteres.'
-  }
+  if (!producto.CategoriaId) nuevosErrores.CategoriaId = 'Seleccioná una categoría.'
+  if (!producto.Nombre?.trim()) nuevosErrores.Nombre = 'El nombre del producto es obligatorio.'
+  else if (producto.Nombre.trim().length > 20) nuevosErrores.Nombre = 'El nombre no puede superar los 20 caracteres.'
+  if ((producto.Descripcion || '').length > 500) nuevosErrores.Descripcion = 'La descripción no puede superar los 500 caracteres.'
   if (producto.Precio === '' || Number(producto.Precio) <= 0 || Number.isNaN(Number(producto.Precio))) {
     nuevosErrores.Precio = 'El precio debe ser mayor que cero.'
   }
   if (producto.Stock === '' || !Number.isInteger(Number(producto.Stock)) || Number(producto.Stock) < 0) {
-    nuevosErrores.Stock = 'El stock debe ser un número positivo.'
+    nuevosErrores.Stock = 'El stock debe ser un número entero positivo.'
   }
-
   errores.value = nuevosErrores
   return Object.keys(nuevosErrores).length === 0
 }
@@ -50,7 +41,7 @@ async function cargarCategorias() {
     const { data } = await api.get('/api/ProductosApi/Categorias')
     categorias.value = data || []
   } catch (err) {
-    errorGeneral.value = errorMessage(err)
+    toast.error(errorMessage(err))
   } finally {
     cargandoCategorias.value = false
   }
@@ -64,7 +55,7 @@ function previewImage(event) {
 }
 
 async function guardar() {
-  errorGeneral.value = ''
+  errores.value = {}
   if (!validar()) return
 
   const datos = new FormData()
@@ -77,177 +68,155 @@ async function guardar() {
 
   guardando.value = true
   try {
-    await api.post('/api/ProductosApi', datos)
-    await router.push('/productos')
+    const { data } = await api.post('/api/ProductosApi', datos)
+    productoCreado.value = data
+    codigoCreado.value = codigoBarraProducto(data.id)
+    toast.success('Producto creado correctamente.')
+    await nextTick()
+    dibujarCodigoBarra(canvasCodigoBarra.value, codigoCreado.value)
   } catch (err) {
-    errorGeneral.value = errorMessage(err)
+    toast.error(errorMessage(err))
   } finally {
     guardando.value = false
   }
 }
 
-onMounted(cargarCategorias)
+function descargarCodigo() {
+  if (descargarCodigoBarraProducto(productoCreado.value)) {
+    toast.success('Código de barras descargado.')
+  } else {
+    toast.error('No se pudo generar el código de barras.')
+  }
+}
 
+function crearOtroProducto() {
+  productoCreado.value = null
+  codigoCreado.value = ''
+  Object.assign(producto, { CategoriaId: '', Nombre: '', Descripcion: '', Precio: '', Stock: '' })
+  imagen.value = null
+  if (preview.value) URL.revokeObjectURL(preview.value)
+  preview.value = null
+  if (inputImagen.value) inputImagen.value.value = ''
+  errores.value = {}
+}
+
+onMounted(cargarCategorias)
 onUnmounted(() => {
   if (preview.value) URL.revokeObjectURL(preview.value)
 })
 </script>
 
 <template>
-  <div class="container-fluid py-5">
-    <div class="row justify-content-center">
-      <div class="col-md-8">
-        <div class="card shadow rounded-4 border-0">
-          <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center rounded-top-4">
-            <h4 class="mb-0"><i class="bi bi-box-seam me-2"></i> Crear Producto</h4>
+  <div class="stack-lg">
+    <PageHeader eyebrow="Catálogo" title="Nuevo producto" icon="bi bi-box-seam"
+      subtitle="Completá los datos y agregá una imagen para el catálogo.">
+      <template #actions>
+        <RouterLink to="/productos" class="btn btn-outline-secondary">
+          <i class="bi bi-arrow-left me-1"></i> Volver
+        </RouterLink>
+      </template>
+    </PageHeader>
+
+    <section v-if="productoCreado" class="panel text-center">
+      <div class="barcode-result-icon mx-auto mb-3">
+        <i class="bi bi-check2-circle"></i>
+      </div>
+      <h2 class="h4 mb-1">Producto creado correctamente</h2>
+      <p class="text-muted mb-4">{{ productoCreado.nombre }}</p>
+
+      <div class="barcode-result mb-3">
+        <canvas ref="canvasCodigoBarra" class="img-fluid" aria-label="Código de barras del producto"></canvas>
+      </div>
+      <p class="text-muted small mb-4">
+        Código Code 128: <strong class="font-monospace">{{ codigoCreado }}</strong>
+      </p>
+
+      <div class="d-flex flex-wrap justify-content-center gap-2">
+        <button type="button" class="btn btn-primary" @click="descargarCodigo">
+          <i class="bi bi-download me-1"></i> Descargar código de barras
+        </button>
+        <button type="button" class="btn btn-outline-primary" @click="crearOtroProducto">
+          <i class="bi bi-plus-lg me-1"></i> Crear otro producto
+        </button>
+        <RouterLink to="/productos" class="btn btn-outline-secondary">
+          <i class="bi bi-box-seam me-1"></i> Ir al catálogo
+        </RouterLink>
+      </div>
+    </section>
+
+    <section v-else class="panel">
+      <form enctype="multipart/form-data" novalidate @submit.prevent="guardar">
+        <p class="form-section-title">Información del producto</p>
+        <div class="row g-3">
+          <div class="col-md-7">
+            <label class="form-label" for="categoriaId">Categoría</label>
+            <div class="input-group">
+              <select id="categoriaId" v-model="producto.CategoriaId" class="form-select"
+                :class="{ 'is-invalid': errores.CategoriaId }">
+                <option value="">Seleccioná una categoría</option>
+                <option v-for="cat in categorias" :key="cat.id" :value="cat.id">{{ cat.nombre }}</option>
+              </select>
+              <RouterLink to="/categorias" class="btn btn-outline-primary" title="Gestionar categorías">
+                <i class="bi bi-tags"></i>
+              </RouterLink>
+            </div>
+            <div v-if="errores.CategoriaId" class="invalid-feedback d-block">{{ errores.CategoriaId }}</div>
+            <div v-if="cargandoCategorias" class="form-text">Cargando categorías...</div>
           </div>
-          <div class="card-body p-4">
-            <form enctype="multipart/form-data" novalidate @submit.prevent="guardar">
-              <div v-if="errorGeneral" class="alert alert-danger mb-3">{{ errorGeneral }}</div>
-
-              <!-- Categoría -->
-              <div class="mb-3">
-                <label for="categoriaId" class="form-label fw-semibold">Categoría</label>
-                <div class="input-group">
-                  <select id="categoriaId" v-model="producto.CategoriaId" class="form-select"
-                    :class="{ 'is-invalid': errores.CategoriaId }">
-                    <option value="">-- Seleccione una categoría --</option>
-                    <option v-for="cat in categorias" :key="cat.id" :value="cat.id">{{ cat.nombre }}</option>
-                  </select>
-                  <RouterLink to="/categorias" class="btn btn-outline-info">
-                    <i class="bi bi-tags"></i> Ver Categorías
-                  </RouterLink>
-                  <div v-if="errores.CategoriaId" class="invalid-feedback">{{ errores.CategoriaId }}</div>
-                </div>
-                <small v-if="cargandoCategorias" class="text-muted">Cargando categorías...</small>
-              </div>
-
-              <!-- Nombre -->
-              <div class="mb-3">
-                <label for="nombre" class="form-label fw-semibold">Nombre</label>
-                <input id="nombre" v-model="producto.Nombre" class="form-control"
-                  :class="{ 'is-invalid': errores.Nombre }" maxlength="20" placeholder="Ej: Caña telescópica" />
-                <div v-if="errores.Nombre" class="invalid-feedback">{{ errores.Nombre }}</div>
-              </div>
-
-              <!-- Descripción -->
-              <div class="mb-3">
-                <label for="descripcion" class="form-label fw-semibold">Descripción</label>
-                <textarea id="descripcion" v-model="producto.Descripcion" class="form-control"
-                  :class="{ 'is-invalid': errores.Descripcion }" rows="3" maxlength="500"
-                  placeholder="Breve descripción del producto"></textarea>
-                <div v-if="errores.Descripcion" class="invalid-feedback">{{ errores.Descripcion }}</div>
-              </div>
-
-              <!-- Precio -->
-              <div class="mb-3">
-                <label for="precio" class="form-label fw-semibold">Precio</label>
-                <input id="precio" v-model="producto.Precio" class="form-control"
-                  :class="{ 'is-invalid': errores.Precio }" type="number" step="0.01" min="0.01"
-                  placeholder="Ej: 1999.99" />
-                <div v-if="errores.Precio" class="invalid-feedback">{{ errores.Precio }}</div>
-              </div>
-
-              <!-- Stock -->
-              <div class="mb-3">
-                <label for="stock" class="form-label fw-semibold">Stock</label>
-                <input id="stock" v-model="producto.Stock" class="form-control"
-                  :class="{ 'is-invalid': errores.Stock }" type="number" min="0" step="1"
-                  placeholder="Cantidad disponible" />
-                <div v-if="errores.Stock" class="invalid-feedback">{{ errores.Stock }}</div>
-              </div>
-
-              <!-- Imagen -->
-              <div class="mb-3">
-                <label for="imagen" class="form-label fw-semibold">Imagen</label>
-                <input id="imagen" type="file" name="imagen" accept="image/*" class="form-control"
-                  @change="previewImage" />
-                <div v-if="preview" class="mt-3 text-center">
-                  <img :src="preview" alt="Vista previa" class="img-thumbnail rounded shadow"
-                    style="max-height: 200px;" />
-                </div>
-              </div>
-
-              <!-- Botones -->
-              <div class="d-flex justify-content-end gap-2 mt-4">
-                <RouterLink to="/productos" class="btn btn-outline-secondary">
-                  <i class="bi bi-x-circle"></i> Cancelar
-                </RouterLink>
-                <button type="submit" class="btn btn-success" :disabled="guardando">
-                  <i class="bi bi-save2"></i> {{ guardando ? 'Guardando...' : 'Guardar' }}
-                </button>
-              </div>
-            </form>
+          <div class="col-md-5">
+            <label class="form-label" for="nombre">Nombre</label>
+            <input id="nombre" v-model="producto.Nombre" class="form-control" :class="{ 'is-invalid': errores.Nombre }"
+              maxlength="20" placeholder="Ej: Caña telescópica" />
+            <div v-if="errores.Nombre" class="invalid-feedback d-block">{{ errores.Nombre }}</div>
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="descripcion">Descripción</label>
+            <textarea id="descripcion" v-model="producto.Descripcion" class="form-control"
+              :class="{ 'is-invalid': errores.Descripcion }" rows="3" maxlength="500"
+              placeholder="Breve descripción del producto"></textarea>
+            <div v-if="errores.Descripcion" class="invalid-feedback d-block">{{ errores.Descripcion }}</div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="precio">Precio</label>
+            <div class="input-group">
+              <span class="input-group-text">$</span>
+              <input id="precio" v-model="producto.Precio" class="form-control no-spinners"
+                :class="{ 'is-invalid': errores.Precio }" type="number" step="0.01" min="0.01" placeholder="0.00" />
+            </div>
+            <div v-if="errores.Precio" class="invalid-feedback d-block">{{ errores.Precio }}</div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="stock">Stock inicial</label>
+            <input id="stock" v-model="producto.Stock" class="form-control no-spinners"
+              :class="{ 'is-invalid': errores.Stock }" type="number" min="0" step="1" placeholder="0" />
+            <div v-if="errores.Stock" class="invalid-feedback d-block">{{ errores.Stock }}</div>
           </div>
         </div>
-      </div>
-    </div>
+
+        <p class="form-section-title mt-4">Imagen</p>
+        <div class="row g-3 align-items-center">
+          <div class="col-md-5">
+            <input id="imagen" ref="inputImagen" type="file" accept="image/*" class="form-control" @change="previewImage" />
+            <div class="form-text">Formatos de imagen admitidos. Tamaño máximo según configuración del servidor.</div>
+          </div>
+          <div class="col-md-7">
+            <div class="image-preview">
+              <img v-if="preview" :src="preview" alt="Vista previa de la imagen" />
+              <span v-else class="text-muted small"><i class="bi bi-image me-2"></i>Vista previa</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+        <div class="d-flex flex-wrap justify-content-end gap-2">
+          <RouterLink to="/productos" class="btn btn-outline-secondary">Cancelar</RouterLink>
+          <button type="submit" class="btn btn-primary" :disabled="guardando">
+            <span v-if="guardando" class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+            <i v-else class="bi bi-check-lg me-1"></i>
+            Guardar producto
+          </button>
+        </div>
+      </form>
+    </section>
   </div>
 </template>
-
-<style scoped>
-.card {
-  border-radius: 1.5rem;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-}
-
-.card-header {
-  background: linear-gradient(90deg, #003f88, #007bff);
-  color: white;
-  border-top-left-radius: 1.5rem;
-  border-top-right-radius: 1.5rem;
-}
-
-.form-label {
-  color: #003f88;
-}
-
-.form-control:focus,
-.form-select:focus {
-  border-color: #007bff;
-  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
-}
-
-.btn-outline-info {
-  border-color: #007bff;
-  color: #007bff;
-}
-
-.btn-outline-info:hover {
-  background-color: #007bff;
-  color: white;
-}
-
-.btn-success {
-  background-color: #00c851;
-  border-color: #00c851;
-}
-
-.btn-success:hover {
-  background-color: #007e33;
-  border-color: #007e33;
-}
-
-.btn-outline-secondary:hover {
-  background-color: #dee2e6;
-}
-
-.img-thumbnail {
-  border: 2px solid #007bff;
-  padding: 4px;
-}
-
-.bi {
-  vertical-align: middle;
-}
-
-@media (max-width: 576px) {
-  .card {
-    margin: 1rem;
-  }
-
-  .img-thumbnail {
-    max-width: 100%;
-  }
-}
-</style>

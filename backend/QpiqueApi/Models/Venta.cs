@@ -16,6 +16,11 @@ public class Venta
 
     [Required]
     public decimal Total { get; set; }
+
+    [Required(ErrorMessage = "Debe seleccionar un método de pago.")]
+    [MaxLength(30)]
+    public string MetodoPago { get; set; } = "Efectivo";
+
     [Required(ErrorMessage = "Debe seleccionar un cliente.")]
     public int ClienteId { get; set; }
 

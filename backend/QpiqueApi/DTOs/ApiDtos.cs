@@ -115,6 +115,7 @@ public class VentaResumenDto
     public DateTime Fecha { get; set; }
     public string ClienteNombre { get; set; } = "";
     public decimal Total { get; set; }
+    public string MetodoPago { get; set; } = "";
     public List<DetalleVentaDto> Detalles { get; set; } = new();
 }
 
@@ -162,6 +163,10 @@ public class VentaCrearDto
     [Required]
     public int ClienteId { get; set; }
 
+    /// <summary>Método de pago: Efectivo, MercadoPago o Tarjeta.</summary>
+    [Required]
+    public string MetodoPago { get; set; } = "Efectivo";
+
     [Required]
     [MinLength(1)]
     public List<DetalleCrearDto> Detalles { get; set; } = new();
@@ -183,6 +188,10 @@ public class DetalleActualizarDto
 /// <summary>Cuerpo para modificar una venta.</summary>
 public class VentaActualizarDto
 {
+    /// <summary>Método de pago: Efectivo, MercadoPago o Tarjeta.</summary>
+    [Required]
+    public string MetodoPago { get; set; } = "Efectivo";
+
     [Required]
     [MinLength(1)]
     public List<DetalleActualizarDto> Detalles { get; set; } = new();

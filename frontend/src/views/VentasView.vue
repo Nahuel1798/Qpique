@@ -2,20 +2,18 @@
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { api, assetUrl, errorMessage } from '../api/http'
+import { useToasts } from '../composables/useToasts'
+import PageHeader from '../components/PageHeader.vue'
+import EmptyState from '../components/EmptyState.vue'
 
 const route = useRoute()
+const toast = useToasts()
 
 const ventas = ref([])
 const totalVentas = ref(0)
 const cargando = ref(true)
 const filtros = reactive({
-  dia: '',
-  fechaDesde: '',
-  fechaHasta: '',
-  cliente: '',
-  producto: '',
-  page: 1,
-  pageSize: 6
+  dia: '', fechaDesde: '', fechaHasta: '', cliente: '', producto: '', page: 1, pageSize: 6
 })
 
 const categorias = ref([])
@@ -30,8 +28,6 @@ const ventaSeleccionada = ref(null)
 const ventaAEliminar = ref(null)
 const cargandoGuardar = ref(false)
 const cargandoEliminar = ref(false)
-const exitoMensaje = ref('')
-const errorMensaje = ref('')
 
 const modalEditarVenta = ref(null)
 const modalProductos = ref(null)
@@ -39,77 +35,58 @@ const modalDetalles = ref(null)
 const modalEliminarVenta = ref(null)
 
 let debounceTimer = null
-let exitoTimer = null
-let errorTimer = null
+
+function mostrarExito(msg) { toast.success(msg) }
+function mostrarError(msg) { toast.error(msg) }
 
 const totalPaginas = computed(() => Math.ceil(totalVentas.value / filtros.pageSize) || 1)
 
-const totalEditando = computed(
-  () =>
-    ventaEditando.value?.detalles.reduce(
-      (sum, d) => sum + Number(d.precioUnitario || 0) * Number(d.cantidad || 0),
-      0
-    ) || 0
+const totalEditando = computed(() =>
+  ventaEditando.value?.detalles.reduce(
+    (sum, d) => sum + Number(d.precioUnitario || 0) * Number(d.cantidad || 0), 0
+  ) || 0
 )
 
 const productosFiltrados = computed(() => {
   let filtrados = productosDisponibles.value
   const term = busquedaProducto.value.trim().toLowerCase()
-
   if (categoriaSeleccionada.value) {
-    filtrados = filtrados.filter((p) => p.categoriaId == categoriaSeleccionada.value)
+    filtrados = filtrados.filter(p => p.categoriaId == categoriaSeleccionada.value)
   }
-  if (term) {
-    filtrados = filtrados.filter((p) => (p.nombre || '').toLowerCase().includes(term))
-  }
+  if (term) filtrados = filtrados.filter(p => (p.nombre || '').toLowerCase().includes(term))
   return filtrados
 })
 
-const totalPaginasProductos = computed(
-  () => Math.ceil(productosFiltrados.value.length / pageSizeProductos.value) || 1
-)
+const totalPaginasProductos = computed(() => Math.ceil(productosFiltrados.value.length / pageSizeProductos.value) || 1)
 
 const productosFiltradosPaginados = computed(() => {
   const start = (paginaProductos.value - 1) * pageSizeProductos.value
   return productosFiltrados.value.slice(start, start + pageSizeProductos.value)
 })
 
-function money(valor) {
-  return Number(valor || 0).toFixed(2)
+const metodosPago = [
+  { value: 'Efectivo', label: 'Efectivo' },
+  { value: 'MercadoPago', label: 'Mercado Pago' },
+  { value: 'Tarjeta', label: 'Tarjeta' }
+]
+
+function money(valor) { return Number(valor || 0).toFixed(2) }
+
+function metodoPagoLabel(metodo) {
+  return metodosPago.find(m => m.value === metodo)?.label || metodo || 'Sin especificar'
 }
 
 function formatFecha(fecha) {
   const f = new Date(fecha)
   if (Number.isNaN(f.getTime())) return ''
-  const fechaTexto = new Intl.DateTimeFormat('es-AR', {
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit'
-  }).format(f)
-  const horaTexto = new Intl.DateTimeFormat('es-AR', {
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false
-  }).format(f)
+  const fechaTexto = new Intl.DateTimeFormat('es-AR', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(f)
+  const horaTexto = new Intl.DateTimeFormat('es-AR', { hour: '2-digit', minute: '2-digit', hour12: false }).format(f)
   return `${fechaTexto} ${horaTexto}`
-}
-
-function mostrarExito(msg) {
-  exitoMensaje.value = msg
-  clearTimeout(exitoTimer)
-  exitoTimer = setTimeout(() => (exitoMensaje.value = ''), 4000)
-}
-
-function mostrarError(msg) {
-  errorMensaje.value = msg
-  clearTimeout(errorTimer)
-  errorTimer = setTimeout(() => (errorMensaje.value = ''), 5000)
 }
 
 function showModal(el) {
   if (el && window.bootstrap) window.bootstrap.Modal.getOrCreateInstance(el).show()
 }
-
 function hideModal(el) {
   if (el && window.bootstrap) window.bootstrap.Modal.getInstance(el)?.hide()
 }
@@ -142,10 +119,8 @@ async function cargarVentas() {
       page: filtros.page,
       pageSize: filtros.pageSize
     }
-
-    if (filtros.dia) {
-      params.dia = filtros.dia
-    } else {
+    if (filtros.dia) params.dia = filtros.dia
+    else {
       if (filtros.fechaDesde) params.fechaDesde = filtros.fechaDesde
       if (filtros.fechaHasta) params.fechaHasta = filtros.fechaHasta
     }
@@ -155,7 +130,7 @@ async function cargarVentas() {
     totalVentas.value = data.total || 0
   } catch (err) {
     console.error(err)
-    mostrarError(`❌ No se pudieron cargar las ventas. ${errorMessage(err)}`)
+    mostrarError(`No se pudieron cargar las ventas. ${errorMessage(err)}`)
     ventas.value = []
     totalVentas.value = 0
   } finally {
@@ -181,13 +156,7 @@ function debounceCargar() {
 
 function resetFiltros() {
   Object.assign(filtros, {
-    dia: '',
-    fechaDesde: '',
-    fechaHasta: '',
-    cliente: '',
-    producto: '',
-    page: 1,
-    pageSize: 6
+    dia: '', fechaDesde: '', fechaHasta: '', cliente: '', producto: '', page: 1, pageSize: 6
   })
   cargarVentas()
 }
@@ -204,9 +173,9 @@ function cerrarModalDetalles() {
 
 function abrirModalEditar(venta) {
   ventaEditando.value = JSON.parse(JSON.stringify(venta))
-  ventaEditando.value.detalles.forEach((d) => {
+  ventaEditando.value.detalles.forEach(d => {
     if (!d.productoId) {
-      const prod = productosDisponibles.value.find((p) => p.nombre === d.productoNombre)
+      const prod = productosDisponibles.value.find(p => p.nombre === d.productoNombre)
       d.productoId = prod?.id || null
     }
   })
@@ -228,7 +197,7 @@ async function cargarProductosDisponibles() {
     categorias.value = catRes.data || []
   } catch (err) {
     console.error(err)
-    mostrarError(`❌ No se pudieron cargar los productos. ${errorMessage(err)}`)
+    mostrarError(`No se pudieron cargar los productos. ${errorMessage(err)}`)
   }
 }
 
@@ -248,11 +217,9 @@ function cerrarModalProductos() {
 
 function agregarProductoDesdeModal(prod) {
   if (!ventaEditando.value) return
-
-  const existente = ventaEditando.value.detalles.find((d) => d.productoId === prod.id)
-  if (existente) {
-    existente.cantidad++
-  } else {
+  const existente = ventaEditando.value.detalles.find(d => d.productoId === prod.id)
+  if (existente) existente.cantidad++
+  else {
     ventaEditando.value.detalles.push({
       productoId: prod.id,
       productoNombre: prod.nombre,
@@ -264,44 +231,40 @@ function agregarProductoDesdeModal(prod) {
   cerrarModalProductos()
 }
 
-function quitarProducto(idx) {
-  ventaEditando.value.detalles.splice(idx, 1)
-}
+function quitarProducto(idx) { ventaEditando.value.detalles.splice(idx, 1) }
 
 async function guardarCambios() {
   if (!ventaEditando.value) return
-
-  const errores = ventaEditando.value.detalles.filter(
-    (d) => !d.productoId || !d.cantidad || d.cantidad < 1
-  )
+  const errores = ventaEditando.value.detalles.filter(d => !d.productoId || !d.cantidad || d.cantidad < 1)
   if (errores.length > 0) {
-    mostrarError('⚠️ La cantidad mínima para cada producto debe ser 1.')
+    mostrarError('La cantidad mínima para cada producto debe ser 1.')
     return
   }
 
   cargandoGuardar.value = true
   try {
     const dto = {
-      detalles: ventaEditando.value.detalles.map((d) => ({
+      metodoPago: ventaEditando.value.metodoPago,
+      detalles: ventaEditando.value.detalles.map(d => ({
         productoId: d.productoId,
         cantidad: d.cantidad,
         precioUnitario: d.precioUnitario
       }))
     }
     const { data } = await api.put(`/api/VentasApi/${ventaEditando.value.id}`, dto)
-    mostrarExito(`✅ Venta actualizada. Total nuevo: $${money(data?.total ?? totalEditando.value)}`)
+    mostrarExito(`Venta actualizada. Nuevo total: $${money(data?.total ?? totalEditando.value)}`)
     cerrarModalEditar()
     await cargarVentas()
   } catch (err) {
     console.error(err)
-    mostrarError(`❌ Error al actualizar la venta. ${errorMessage(err)}`)
+    mostrarError(`Error al actualizar la venta. ${errorMessage(err)}`)
   } finally {
     cargandoGuardar.value = false
   }
 }
 
 function borrarVenta(ventaId) {
-  const venta = ventas.value.find((v) => v.id === ventaId)
+  const venta = ventas.value.find(v => v.id === ventaId)
   ventaAEliminar.value = venta ? { ...venta } : { id: ventaId }
   showModal(modalEliminarVenta.value)
 }
@@ -314,15 +277,14 @@ function cerrarModalEliminar() {
 async function confirmarEliminarVenta() {
   if (!ventaAEliminar.value) return
   cargandoEliminar.value = true
-
   try {
     await api.delete(`/api/VentasApi/${ventaAEliminar.value.id}`)
-    mostrarExito('✅ Venta eliminada correctamente.')
+    mostrarExito('Venta eliminada correctamente.')
     cerrarModalEliminar()
     await cargarVentas()
   } catch (err) {
     console.error(err)
-    mostrarError(`❌ Error al eliminar la venta. ${errorMessage(err)}`)
+    mostrarError(`Error al eliminar la venta. ${errorMessage(err)}`)
   } finally {
     cargandoEliminar.value = false
   }
@@ -334,347 +296,348 @@ onMounted(() => {
   cargarVentas()
 })
 
-watch(
-  () => route.fullPath,
-  () => {
-    aplicarFiltrosDeUrl()
-    cargarVentas()
-  }
-)
-
-onBeforeUnmount(() => {
-  clearTimeout(debounceTimer)
-  clearTimeout(exitoTimer)
-  clearTimeout(errorTimer)
+watch(() => route.fullPath, () => {
+  aplicarFiltrosDeUrl()
+  cargarVentas()
 })
+
+onBeforeUnmount(() => clearTimeout(debounceTimer))
 </script>
 
 <template>
-  <div class="container-fluid py-4">
-    <!-- Notificaciones -->
-    <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1080;">
-      <div class="toast align-items-center text-bg-danger border-0 show" role="alert" v-if="errorMensaje">
-        <div class="d-flex">
-          <div class="toast-body">{{ errorMensaje }}</div>
-          <button type="button" class="btn-close btn-close-white me-2 m-auto" @click="errorMensaje = ''"></button>
-        </div>
-      </div>
-      <div class="toast align-items-center text-bg-success border-0 show" role="alert" v-if="exitoMensaje">
-        <div class="d-flex">
-          <div class="toast-body">{{ exitoMensaje }}</div>
-          <button type="button" class="btn-close btn-close-white me-2 m-auto" @click="exitoMensaje = ''"></button>
-        </div>
-      </div>
-    </div>
-
-    <div class="contenido-glass">
-      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-        <h2 class="mb-0"><i class="bi bi-cart-check me-2"></i> Administrar Ventas</h2>
-        <RouterLink to="/ventas/nueva" class="btn btn-success">
-          <i class="bi bi-plus-circle me-1"></i> Nueva Venta
+  <div class="stack-lg">
+    <PageHeader eyebrow="Operaciones" title="Ventas" icon="bi bi-cart-check"
+      subtitle="Registrá, consultá y mantené las ventas del negocio.">
+      <template #actions>
+        <RouterLink to="/ventas/nueva" class="btn btn-primary">
+          <i class="bi bi-plus-lg me-1"></i> Nueva venta
         </RouterLink>
-      </div>
+      </template>
+    </PageHeader>
 
-      <!-- Filtros -->
+    <section class="panel">
+      <h2 class="section-title">Filtros</h2>
       <div class="row g-3 mb-4">
-        <div class="col-md-3">
-          <label for="filtroFechaDesde" class="form-label">Fecha Desde</label>
-          <input id="filtroFechaDesde" type="date" v-model="filtros.fechaDesde"
-            @input="filtros.dia = ''; debounceCargar()" class="form-control" />
+        <div class="col-md-6 col-xl-3">
+          <label class="form-label" for="filtroFechaDesde">Desde</label>
+          <input id="filtroFechaDesde" v-model="filtros.fechaDesde" type="date" class="form-control"
+            @input="filtros.dia = ''; debounceCargar()" />
         </div>
-        <div class="col-md-3">
-          <label for="filtroFechaHasta" class="form-label">Fecha Hasta</label>
-          <input id="filtroFechaHasta" type="date" v-model="filtros.fechaHasta"
-            @input="filtros.dia = ''; debounceCargar()" class="form-control" />
+        <div class="col-md-6 col-xl-3">
+          <label class="form-label" for="filtroFechaHasta">Hasta</label>
+          <input id="filtroFechaHasta" v-model="filtros.fechaHasta" type="date" class="form-control"
+            @input="filtros.dia = ''; debounceCargar()" />
         </div>
-        <div class="col-md-3">
-          <label for="filtroCliente" class="form-label">Cliente</label>
-          <input id="filtroCliente" type="text" v-model="filtros.cliente" @input="debounceCargar" placeholder="Nombre cliente"
-            class="form-control" />
-        </div>
-        <div class="col-md-3">
-          <label for="filtroProducto" class="form-label">Producto</label>
-          <input id="filtroProducto" type="text" v-model="filtros.producto" @input="debounceCargar" placeholder="Nombre producto"
-            class="form-control" />
-        </div>
-        <div class="col-md-3 d-flex align-items-end">
-          <button class="btn btn-secondary w-100" @click="resetFiltros">Limpiar filtros</button>
-        </div>
-      </div>
-
-      <div v-if="cargando" class="text-center my-5">
-        <div class="spinner-border text-primary" role="status">
-          <span class="visually-hidden">Cargando...</span>
-        </div>
-      </div>
-
-      <!-- Lista ventas -->
-      <div v-else-if="ventas.length === 0" class="text-center my-5">
-        <p>No se encontraron ventas.</p>
-      </div>
-
-      <div class="row row-cols-1 row-cols-md-2 g-4" v-else>
-        <div class="col" v-for="venta in ventas" :key="venta.id">
-          <div class="card shadow-sm card-venta">
-            <div class="card-header d-flex justify-content-between align-items-center">
-              <div>
-                <strong>Venta: {{ venta.id }}</strong><br />
-                <small>{{ formatFecha(venta.fecha) }}</small><br />
-                <small>Cliente: {{ venta.clienteNombre }}</small>
-              </div>
-              <div class="text-end d-flex flex-column align-items-end gap-2">
-                <h5 class="text-primary mb-2">${{ money(venta.total) }}</h5>
-                <div class="d-flex flex-wrap gap-2 mt-2">
-                  <button class="btn btn-sm btn-outline-primary" @click="abrirModalEditar(venta)" aria-label="Editar venta">
-                    <i class="bi bi-pencil"></i> Editar
-                  </button>
-                  <button class="btn btn-sm btn-outline-danger" @click="borrarVenta(venta.id)" aria-label="Eliminar venta">
-                    <i class="bi bi-trash"></i> Eliminar
-                  </button>
-                </div>
-              </div>
-            </div>
-            <div class="card-body p-3">
-              <h6>Detalles:</h6>
-              <table class="table table-sm table-bordered mb-0 tabla-productos">
-                <thead>
-                  <tr>
-                    <th>Imagen</th>
-                    <th>Producto</th>
-                    <th class="text-center" style="width: 70px;">Cantidad</th>
-                    <th class="text-end" style="width: 100px;">Precio Unit.</th>
-                    <th class="text-end" style="width: 100px;">Subtotal</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr v-for="detalle in venta.detalles.slice(0, 4)" :key="detalle.productoId">
-                    <td class="text-center">
-                      <img :src="assetUrl(detalle.imagenUrl)" alt="Imagen"
-                        style="width: 60px; height: 60px; object-fit: cover; border-radius: 0.25rem; border: 1px solid #ccc;" />
-                    </td>
-                    <td>{{ detalle.productoNombre }}</td>
-                    <td class="text-center">{{ detalle.cantidad }}</td>
-                    <td class="text-end">${{ money(detalle.precioUnitario) }}</td>
-                    <td class="text-end">${{ money(detalle.precioUnitario * detalle.cantidad) }}</td>
-                  </tr>
-                </tbody>
-              </table>
-              <div v-if="venta.detalles.length > 4" class="text-center mt-2">
-                <button class="btn btn-link btn-sm" @click="abrirModalDetalles(venta)">Ver más productos</button>
-              </div>
-            </div>
+        <div class="col-md-6 col-xl-3">
+          <label class="form-label" for="filtroCliente">Cliente</label>
+          <div class="search-field">
+            <i class="bi bi-search"></i>
+            <input id="filtroCliente" v-model="filtros.cliente" type="search" class="form-control"
+              placeholder="Nombre del cliente" @input="debounceCargar" />
           </div>
         </div>
+        <div class="col-md-6 col-xl-3">
+          <label class="form-label" for="filtroProducto">Producto</label>
+          <div class="search-field">
+            <i class="bi bi-search"></i>
+            <input id="filtroProducto" v-model="filtros.producto" type="search" class="form-control"
+              placeholder="Nombre del producto" @input="debounceCargar" />
+          </div>
+        </div>
+        <div class="col-12 d-flex justify-content-end">
+          <button type="button" class="btn btn-sm btn-outline-secondary" @click="resetFiltros">
+            <i class="bi bi-arrow-counterclockwise me-1"></i> Limpiar filtros
+          </button>
+        </div>
       </div>
 
-      <!-- Paginacion -->
-      <nav aria-label="Paginación" class="mt-4">
-        <ul class="pagination justify-content-center">
+      <div v-if="cargando" class="text-center py-5" role="status">
+        <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Cargando...</span></div>
+        <p class="text-muted mt-3 mb-0">Cargando ventas...</p>
+      </div>
+
+      <EmptyState v-else-if="!ventas.length" icon="bi-cart-x" title="No hay ventas"
+        text="No encontramos ventas con los filtros seleccionados." />
+
+      <div v-else class="row g-4">
+        <div v-for="venta in ventas" :key="venta.id" class="col-12">
+          <article class="card card-hover">
+            <div class="card-body p-3 p-md-4">
+              <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
+                <div>
+                  <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                    <span class="badge-soft">Venta #{{ venta.id }}</span>
+                    <span class="text-muted small">{{ formatFecha(venta.fecha) }}</span>
+                    <span class="badge-soft"><i class="bi bi-credit-card me-1"></i>{{ metodoPagoLabel(venta.metodoPago) }}</span>
+                  </div>
+                  <div class="fw-semibold"><i class="bi bi-person me-1 text-muted"></i>{{ venta.clienteNombre }}</div>
+                </div>
+                <div class="text-md-end">
+                  <div class="amount fs-4">${{ money(venta.total) }}</div>
+                  <div class="d-flex gap-2 justify-content-md-end mt-2">
+                    <button type="button" class="btn btn-sm btn-outline-primary" @click="abrirModalEditar(venta)">
+                      <i class="bi bi-pencil me-1"></i> Editar
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-danger" @click="borrarVenta(venta.id)">
+                      <i class="bi bi-trash me-1"></i> Eliminar
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="table-responsive rounded-3 border">
+                <table class="table table-sm mb-0 align-middle">
+                  <thead>
+                    <tr>
+                      <th>Producto</th>
+                      <th class="text-center">Cantidad</th>
+                      <th class="text-end">Precio unit.</th>
+                      <th class="text-end">Subtotal</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr v-for="detalle in venta.detalles.slice(0, 4)" :key="detalle.productoId">
+                      <td>
+                        <div class="d-flex align-items-center gap-2">
+                          <img :src="assetUrl(detalle.imagenUrl)" alt="" class="thumb-sm" />
+                          <span>{{ detalle.productoNombre }}</span>
+                        </div>
+                      </td>
+                      <td class="text-center">{{ detalle.cantidad }}</td>
+                      <td class="text-end">${{ money(detalle.precioUnitario) }}</td>
+                      <td class="text-end amount">${{ money(detalle.precioUnitario * detalle.cantidad) }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <button v-if="venta.detalles.length > 4" type="button" class="btn btn-link btn-sm mt-2 p-0"
+                @click="abrirModalDetalles(venta)">
+                Ver los {{ venta.detalles.length }} productos
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <nav v-if="totalVentas > 0" aria-label="Paginación de ventas" class="mt-4 d-flex justify-content-center">
+        <ul class="pagination flex-wrap">
           <li class="page-item" :class="{ disabled: filtros.page === 1 }">
-            <a class="page-link" href="#" @click.prevent="cambiarPagina(filtros.page - 1)">Anterior</a>
+            <button class="page-link" type="button" @click="cambiarPagina(filtros.page - 1)">Anterior</button>
           </li>
-          <li class="page-item" v-for="p in totalPaginas" :key="p" :class="{ active: p === filtros.page }">
-            <a class="page-link" href="#" @click.prevent="cambiarPagina(p)">{{ p }}</a>
+          <li v-for="p in totalPaginas" :key="p" class="page-item" :class="{ active: p === filtros.page }">
+            <button class="page-link" type="button" @click="cambiarPagina(p)">{{ p }}</button>
           </li>
           <li class="page-item" :class="{ disabled: filtros.page === totalPaginas }">
-            <a class="page-link" href="#" @click.prevent="cambiarPagina(filtros.page + 1)">Siguiente</a>
+            <button class="page-link" type="button" @click="cambiarPagina(filtros.page + 1)">Siguiente</button>
           </li>
         </ul>
       </nav>
-    </div>
+    </section>
 
-    <!-- Modal Editar -->
-    <div class="modal fade" id="modalEditarVenta" tabindex="-1" aria-labelledby="modalEditarVentaLabel" aria-hidden="true"
-      ref="modalEditarVenta">
+    <!-- Editar venta -->
+    <div ref="modalEditarVenta" class="modal fade" tabindex="-1" aria-labelledby="modalEditarVentaLabel" aria-hidden="true">
       <div class="modal-dialog modal-lg modal-dialog-scrollable">
         <div class="modal-content">
           <div class="modal-header">
-            <h5 class="modal-title" id="modalEditarVentaLabel">Editar Venta #{{ ventaEditando?.id }}</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"
-              @click="ventaEditando = null"></button>
+            <h5 id="modalEditarVentaLabel" class="modal-title"><i class="bi bi-pencil me-2"></i>Editar venta #{{ ventaEditando?.id }}</h5>
+            <button type="button" class="btn-close" aria-label="Cerrar" @click="cerrarModalEditar"></button>
           </div>
-          <div class="modal-body" v-if="ventaEditando">
-            <p><strong>Cliente:</strong> {{ ventaEditando.clienteNombre }}</p>
-            <p><strong>Fecha:</strong> {{ formatFecha(ventaEditando.fecha) }}</p>
+          <div v-if="ventaEditando" class="modal-body">
+            <div class="d-flex flex-wrap gap-3 mb-3 text-muted small">
+              <span><i class="bi bi-person me-1"></i>{{ ventaEditando.clienteNombre }}</span>
+              <span><i class="bi bi-calendar3 me-1"></i>{{ formatFecha(ventaEditando.fecha) }}</span>
+            </div>
+            <div class="row g-3 align-items-end mb-3">
+              <div class="col-sm-6 col-md-4">
+                <label class="form-label" for="editarMetodoPago">Método de pago</label>
+                <select id="editarMetodoPago" v-model="ventaEditando.metodoPago" class="form-select">
+                  <option v-for="metodo in metodosPago" :key="metodo.value" :value="metodo.value">
+                    {{ metodo.label }}
+                  </option>
+                </select>
+              </div>
+              <div class="col-sm-6 col-md-auto">
+                <button type="button" class="btn btn-sm btn-outline-primary" @click="abrirModalProductos">
+                  <i class="bi bi-plus-lg me-1"></i> Agregar producto
+                </button>
+              </div>
+            </div>
 
-            <button class="btn btn-sm btn-primary mb-3" @click="abrirModalProductos">Agregar Producto</button>
-
-            <table class="table table-bordered align-middle">
-              <thead>
-                <tr>
-                  <th>Imagen</th>
-                  <th>Producto</th>
-                  <th style="width:120px;">Cantidad</th>
-                  <th>Precio Unitario</th>
-                  <th>Subtotal</th>
-                  <th style="width: 40px;"></th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="(detalle, idx) in ventaEditando.detalles" :key="detalle.productoId">
-                  <td>
-                    <img :src="assetUrl(detalle.imagenUrl)" alt="Imagen del producto" class="img-fluid"
-                      style="max-width: 80px; height: 60px; object-fit: cover; border-radius: 0.25rem; border: 1px solid #ccc;" />
-                  </td>
-                  <td>{{ detalle.productoNombre }}</td>
-                  <td>
-                    <div class="input-group">
-                      <button class="btn btn-outline-secondary btn-sm" type="button"
-                        @click="detalle.cantidad = Math.max(1, detalle.cantidad - 1)">−</button>
-                      <input type="number" v-model.number="detalle.cantidad" min="1" class="form-control text-center"
-                        style="max-width: 60px;" />
-                      <button class="btn btn-outline-secondary btn-sm" type="button" @click="detalle.cantidad++">+</button>
-                    </div>
-                  </td>
-                  <td>${{ money(detalle.precioUnitario) }}</td>
-                  <td>${{ money(detalle.precioUnitario * detalle.cantidad) }}</td>
-                  <td>
-                    <button class="btn btn-sm btn-danger" @click="quitarProducto(idx)">✖</button>
-                  </td>
-                </tr>
-              </tbody>
-              <tfoot>
-                <tr>
-                  <th colspan="3" class="text-end">Total</th>
-                  <th>${{ money(totalEditando) }}</th>
-                  <th></th>
-                </tr>
-              </tfoot>
-            </table>
+            <div class="table-responsive rounded-3 border">
+              <table class="table table-bordered align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Producto</th>
+                    <th class="col-qty">Cantidad</th>
+                    <th class="text-end">Precio unit.</th>
+                    <th class="text-end">Subtotal</th>
+                    <th class="col-action"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="(detalle, idx) in ventaEditando.detalles" :key="detalle.productoId">
+                    <td>{{ detalle.productoNombre }}</td>
+                    <td>
+                      <div class="input-group input-group-sm no-spinners">
+                        <button class="btn btn-outline-secondary" type="button" aria-label="Disminuir"
+                          @click="detalle.cantidad = Math.max(1, detalle.cantidad - 1)">−</button>
+                        <input v-model.number="detalle.cantidad" type="number" class="form-control text-center" min="1" />
+                        <button class="btn btn-outline-secondary" type="button" aria-label="Aumentar"
+                          @click="detalle.cantidad++">+</button>
+                      </div>
+                    </td>
+                    <td class="text-end">${{ money(detalle.precioUnitario) }}</td>
+                    <td class="text-end">${{ money(detalle.precioUnitario * detalle.cantidad) }}</td>
+                    <td>
+                      <button type="button" class="btn btn-sm btn-outline-danger" aria-label="Quitar producto"
+                        @click="quitarProducto(idx)"><i class="bi bi-x-lg"></i></button>
+                    </td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <th colspan="3" class="text-end">Total</th>
+                    <th class="text-end amount">${{ money(totalEditando) }}</th>
+                    <th></th>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
           </div>
           <div class="modal-footer">
-            <button class="btn btn-secondary" data-bs-dismiss="modal" @click="ventaEditando = null">Cancelar</button>
-            <button class="btn btn-primary" @click="guardarCambios" :disabled="cargandoGuardar">
-              {{ cargandoGuardar ? 'Guardando...' : 'Guardar Cambios' }}
+            <button type="button" class="btn btn-outline-secondary" @click="cerrarModalEditar">Cancelar</button>
+            <button type="button" class="btn btn-primary" :disabled="cargandoGuardar" @click="guardarCambios">
+              <span v-if="cargandoGuardar" class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+              Guardar cambios
             </button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Modal Productos -->
-    <div class="modal fade" id="modalProductos" tabindex="-1" aria-labelledby="modalProductosLabel" aria-hidden="true"
-      ref="modalProductos">
-      <div class="modal-dialog modal-dialog-scrollable modal-xl">
+    <!-- Productos disponibles -->
+    <div ref="modalProductos" class="modal fade" tabindex="-1" aria-labelledby="modalProductosLabel" aria-hidden="true">
+      <div class="modal-dialog modal-xl modal-dialog-scrollable">
         <div class="modal-content">
           <div class="modal-header">
-            <h5 class="modal-title" id="modalProductosLabel">Productos Disponibles</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"
-              @click="cerrarModalProductos"></button>
+            <h5 id="modalProductosLabel" class="modal-title"><i class="bi bi-box-seam me-2"></i>Productos disponibles</h5>
+            <button type="button" class="btn-close" aria-label="Cerrar" @click="cerrarModalProductos"></button>
           </div>
           <div class="modal-body">
             <div class="row g-2 mb-3">
               <div class="col-md-8">
-                <input type="text" v-model="busquedaProducto" placeholder="Buscar producto..." class="form-control" />
+                <div class="search-field">
+                  <i class="bi bi-search"></i>
+                  <input v-model="busquedaProducto" type="search" class="form-control" placeholder="Buscar producto..."
+                    aria-label="Buscar producto" />
+                </div>
               </div>
               <div class="col-md-4">
-                <select v-model="categoriaSeleccionada" class="form-select">
+                <select v-model="categoriaSeleccionada" class="form-select" aria-label="Filtrar por categoría">
                   <option value="">Todas las categorías</option>
                   <option v-for="cat in categorias" :key="cat.id" :value="cat.id">{{ cat.nombre }}</option>
                 </select>
               </div>
             </div>
 
-            <div class="row row-cols-1 row-cols-md-3 g-3">
-              <div class="col" v-for="prod in productosFiltradosPaginados" :key="prod.id">
-                <div class="card h-100 shadow-sm">
-                  <img :src="assetUrl(prod.imagenUrl)" class="card-img-top" alt="Imagen producto"
-                    style="object-fit: contain; max-height: 180px;" />
+            <div v-if="!productosFiltradosPaginados.length" class="py-4 text-center text-muted">No hay productos para mostrar.</div>
+            <div v-else class="row row-cols-1 row-cols-md-3 g-3">
+              <div v-for="prod in productosFiltradosPaginados" :key="prod.id" class="col">
+                <article class="card h-100">
+                  <img :src="assetUrl(prod.imagenUrl)" class="card-img-top product-image" alt="" />
                   <div class="card-body d-flex flex-column">
-                    <h6 class="card-title">{{ prod.nombre }}</h6>
-                    <p class="card-text mb-1">Precio: ${{ money(prod.precio) }}</p>
-                    <p class="card-text mb-2">Stock: {{ prod.stock }}</p>
-                    <button class="btn btn-sm btn-success mt-auto" @click="agregarProductoDesdeModal(prod)">Agregar</button>
+                    <h3 class="card-title h6">{{ prod.nombre }}</h3>
+                    <p class="card-text small mb-1">Precio: ${{ money(prod.precio) }}</p>
+                    <p class="text-muted small mb-2">Stock: {{ prod.stock }}</p>
+                    <button type="button" class="btn btn-sm btn-outline-primary mt-auto" @click="agregarProductoDesdeModal(prod)">
+                      Agregar
+                    </button>
                   </div>
-                </div>
+                </article>
               </div>
             </div>
 
-            <nav aria-label="Paginación productos" class="mt-3">
-              <ul class="pagination justify-content-center mb-0">
+            <nav v-if="totalPaginasProductos > 1" aria-label="Paginación de productos" class="mt-3">
+              <ul class="pagination justify-content-center flex-wrap mb-0">
                 <li class="page-item" :class="{ disabled: paginaProductos === 1 }">
-                  <a class="page-link" href="#" @click.prevent="paginaProductos--">Anterior</a>
+                  <button class="page-link" type="button" @click="paginaProductos = Math.max(1, paginaProductos - 1)">Anterior</button>
                 </li>
-                <li class="page-item" v-for="p in totalPaginasProductos" :key="p"
-                  :class="{ active: p === paginaProductos }">
-                  <a class="page-link" href="#" @click.prevent="paginaProductos = p">{{ p }}</a>
+                <li v-for="p in totalPaginasProductos" :key="p" class="page-item" :class="{ active: p === paginaProductos }">
+                  <button class="page-link" type="button" @click="paginaProductos = p">{{ p }}</button>
                 </li>
                 <li class="page-item" :class="{ disabled: paginaProductos === totalPaginasProductos }">
-                  <a class="page-link" href="#" @click.prevent="paginaProductos++">Siguiente</a>
+                  <button class="page-link" type="button" @click="paginaProductos = Math.min(totalPaginasProductos, paginaProductos + 1)">Siguiente</button>
                 </li>
               </ul>
             </nav>
           </div>
           <div class="modal-footer">
-            <button class="btn btn-secondary" data-bs-dismiss="modal" @click="cerrarModalProductos">Cerrar</button>
+            <button type="button" class="btn btn-outline-secondary" @click="cerrarModalProductos">Cerrar</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Modal de Detalles -->
-    <div class="modal fade" id="modalDetalles" tabindex="-1" aria-labelledby="modalDetallesLabel" aria-hidden="true"
-      ref="modalDetalles">
+    <!-- Detalles -->
+    <div ref="modalDetalles" class="modal fade" tabindex="-1" aria-labelledby="modalDetallesLabel" aria-hidden="true">
       <div class="modal-dialog modal-lg modal-dialog-scrollable">
         <div class="modal-content">
           <div class="modal-header">
-            <h5 class="modal-title">Productos de la Venta #{{ ventaSeleccionada?.id }}</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"
-              @click="ventaSeleccionada = null"></button>
+            <h5 id="modalDetallesLabel" class="modal-title"><i class="bi bi-list-check me-2"></i>Productos de la venta #{{ ventaSeleccionada?.id }}</h5>
+            <button type="button" class="btn-close" aria-label="Cerrar" @click="cerrarModalDetalles"></button>
           </div>
-          <div class="modal-body" v-if="ventaSeleccionada">
-            <p><strong>Cliente:</strong> {{ ventaSeleccionada.clienteNombre }}</p>
-            <p><strong>Fecha:</strong> {{ formatFecha(ventaSeleccionada.fecha) }}</p>
-
-            <table class="table table-sm table-bordered">
-              <thead>
-                <tr>
-                  <th>Imagen</th>
-                  <th>Producto</th>
-                  <th class="text-center" style="width: 70px;">Cantidad</th>
-                  <th class="text-end" style="width: 100px;">Precio Unit.</th>
-                  <th class="text-end" style="width: 100px;">Subtotal</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="detalle in ventaSeleccionada.detalles" :key="detalle.productoId">
-                  <td class="text-center">
-                    <img :src="assetUrl(detalle.imagenUrl)" alt="Imagen"
-                      style="width: 60px; height: 60px; object-fit: cover; border-radius: 0.25rem; border: 1px solid #ccc;" />
-                  </td>
-                  <td>{{ detalle.productoNombre }}</td>
-                  <td class="text-center">{{ detalle.cantidad }}</td>
-                  <td class="text-end">${{ money(detalle.precioUnitario) }}</td>
-                  <td class="text-end">${{ money(detalle.precioUnitario * detalle.cantidad) }}</td>
-                </tr>
-              </tbody>
-            </table>
+          <div v-if="ventaSeleccionada" class="modal-body">
+            <p class="text-muted small">
+              <i class="bi bi-person me-1"></i>{{ ventaSeleccionada.clienteNombre }} ·
+              <i class="bi bi-calendar3 ms-2 me-1"></i>{{ formatFecha(ventaSeleccionada.fecha) }} ·
+              <i class="bi bi-credit-card ms-2 me-1"></i>{{ metodoPagoLabel(ventaSeleccionada.metodoPago) }}
+            </p>
+            <div class="table-responsive rounded-3 border">
+              <table class="table table-sm mb-0 align-middle">
+                <thead>
+                  <tr>
+                    <th>Producto</th>
+                    <th class="text-center">Cantidad</th>
+                    <th class="text-end">Precio unit.</th>
+                    <th class="text-end">Subtotal</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="detalle in ventaSeleccionada.detalles" :key="detalle.productoId">
+                    <td>{{ detalle.productoNombre }}</td>
+                    <td class="text-center">{{ detalle.cantidad }}</td>
+                    <td class="text-end">${{ money(detalle.precioUnitario) }}</td>
+                    <td class="text-end amount">${{ money(detalle.precioUnitario * detalle.cantidad) }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
           <div class="modal-footer">
-            <button class="btn btn-secondary" data-bs-dismiss="modal" @click="ventaSeleccionada = null">Cerrar</button>
+            <button type="button" class="btn btn-outline-secondary" @click="cerrarModalDetalles">Cerrar</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Modal eliminacion -->
-    <div class="modal fade" id="modalEliminarVenta" tabindex="-1" aria-labelledby="modalEliminarVentaLabel" aria-hidden="true"
-      ref="modalEliminarVenta">
-      <div class="modal-dialog">
+    <!-- Eliminar -->
+    <div ref="modalEliminarVenta" class="modal fade" tabindex="-1" aria-labelledby="modalEliminarVentaLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
-          <div class="modal-header bg-danger text-white">
-            <h5 class="modal-title" id="modalEliminarVentaLabel">Confirmar eliminación</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"
-              @click="ventaAEliminar = null"></button>
+          <div class="modal-header">
+            <h5 id="modalEliminarVentaLabel" class="modal-title text-danger">
+              <i class="bi bi-exclamation-triangle me-2"></i> Confirmar eliminación
+            </h5>
+            <button type="button" class="btn-close" aria-label="Cerrar" @click="cerrarModalEliminar"></button>
           </div>
           <div class="modal-body">
-            <p>¿Estás seguro que deseas eliminar la venta <strong>#{{ ventaAEliminar?.id }}</strong>?</p>
-            <p class="mb-0"><small>Esta acción no se puede deshacer.</small></p>
+            <p class="mb-1">¿Estás seguro de eliminar la venta <strong>#{{ ventaAEliminar?.id }}</strong>?</p>
+            <p class="text-muted small mb-0">Esta acción no se puede deshacer y el stock de los productos volverá a sumarse.</p>
           </div>
           <div class="modal-footer">
-            <button class="btn btn-secondary" data-bs-dismiss="modal" @click="ventaAEliminar = null">Cancelar</button>
-            <button class="btn btn-danger" @click="confirmarEliminarVenta" :disabled="cargandoEliminar">
-              <span v-if="cargandoEliminar" class="spinner-border spinner-border-sm"></span>
+            <button type="button" class="btn btn-outline-secondary" @click="cerrarModalEliminar">Cancelar</button>
+            <button type="button" class="btn btn-danger" :disabled="cargandoEliminar" @click="confirmarEliminarVenta">
+              <span v-if="cargandoEliminar" class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
               Eliminar
             </button>
           </div>
@@ -683,27 +646,3 @@ onBeforeUnmount(() => {
     </div>
   </div>
 </template>
-
-<style scoped>
-/* Quitar flechas de los inputs type="number" en Chrome, Safari, Edge, Opera */
-input[type="number"]::-webkit-inner-spin-button,
-input[type="number"]::-webkit-outer-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-
-/* Quitar flechas en Firefox */
-input[type="number"] {
-  -moz-appearance: textfield;
-}
-
-.card-venta {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-}
-
-.card-venta .card-body {
-  flex-grow: 1;
-}
-</style>

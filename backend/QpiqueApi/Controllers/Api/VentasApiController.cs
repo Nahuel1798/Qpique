@@ -29,6 +29,12 @@ namespace QpiqueApi.Controllers.Api
             => TimeZoneInfo.ConvertTimeToUtc(
                 DateTime.SpecifyKind(fecha.Date, DateTimeKind.Unspecified), ZonaLocal);
 
+        private static readonly string[] MetodosPagoValidos = { "Efectivo", "MercadoPago", "Tarjeta" };
+
+        private static string? NormalizarMetodoPago(string? metodo)
+            => MetodosPagoValidos.FirstOrDefault(m =>
+                string.Equals(m, metodo?.Trim(), StringComparison.OrdinalIgnoreCase));
+
         public VentasApiController(ApplicationDbContext context)
         {
             _context = context;
@@ -91,6 +97,7 @@ namespace QpiqueApi.Controllers.Api
                     Fecha = v.Fecha,
                     ClienteNombre = v.Cliente != null ? v.Cliente.Nombre : "",
                     Total = v.Total,
+                    MetodoPago = v.MetodoPago,
                     Detalles = v.Detalles.Select(d => new DetalleVentaDto
                     {
                         ProductoId = d.ProductoId,
@@ -147,6 +154,10 @@ namespace QpiqueApi.Controllers.Api
             if (dto.Detalles == null || !dto.Detalles.Any())
                 return BadRequest(new ErrorDto { Message = "Debe enviar al menos un producto." });
 
+            var metodoPago = NormalizarMetodoPago(dto.MetodoPago);
+            if (metodoPago == null)
+                return BadRequest(new ErrorDto { Message = "El método de pago debe ser Efectivo, MercadoPago o Tarjeta." });
+
             var productoIds = dto.Detalles.Select(d => d.ProductoId).Distinct().ToList();
             var productos = await _context.Productos
                 .Where(p => productoIds.Contains(p.Id))
@@ -172,6 +183,7 @@ namespace QpiqueApi.Controllers.Api
                 ClienteId = dto.ClienteId,
                 Fecha = DateTime.UtcNow,
                 Total = 0,
+                MetodoPago = metodoPago,
                 UsuarioId = User.FindFirstValue(ClaimTypes.NameIdentifier),
                 Detalles = new List<DetalleVenta>()
             };
@@ -217,6 +229,10 @@ namespace QpiqueApi.Controllers.Api
             if (dto.Detalles == null || !dto.Detalles.Any())
                 return BadRequest(new ErrorDto { Message = "Debe proporcionar detalles de venta." });
 
+            var metodoPago = NormalizarMetodoPago(dto.MetodoPago);
+            if (metodoPago == null)
+                return BadRequest(new ErrorDto { Message = "El método de pago debe ser Efectivo, MercadoPago o Tarjeta." });
+
             // IDs de productos involucrados (viejos y nuevos)
             var productoIds = dto.Detalles.Select(d => d.ProductoId)
                 .Union(venta.Detalles.Select(vd => vd.ProductoId))
@@ -258,6 +274,7 @@ namespace QpiqueApi.Controllers.Api
             // Limpiar detalles anteriores
             venta.Detalles.Clear();
             venta.Total = 0;
+            venta.MetodoPago = metodoPago;
 
             // Agregar nuevos detalles y descontar stock
             foreach (var detNuevo in dto.Detalles)

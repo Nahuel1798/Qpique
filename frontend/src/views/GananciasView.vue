@@ -1,7 +1,8 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { api, assetUrl, errorMessage } from '../api/http'
+import { api, errorMessage } from '../api/http'
+import PageHeader from '../components/PageHeader.vue'
 
 const router = useRouter()
 
@@ -14,14 +15,10 @@ const cargandoGrafico = ref(false)
 const error = ref('')
 
 const formatoMoneda = new Intl.NumberFormat('es-AR', {
-  style: 'currency',
-  currency: 'ARS',
-  minimumFractionDigits: 2
+  style: 'currency', currency: 'ARS', minimumFractionDigits: 2
 })
 
-function formatearMoneda(valor) {
-  return formatoMoneda.format(Number(valor) || 0)
-}
+function formatearMoneda(valor) { return formatoMoneda.format(Number(valor) || 0) }
 
 function fechaLocal(fecha) {
   const anio = fecha.getFullYear()
@@ -32,11 +29,9 @@ function fechaLocal(fecha) {
 
 function claveFecha(valor) {
   if (typeof valor === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(valor)) return valor
-  const fecha = new Date(valor)
-  if (typeof valor === 'string' && /z$/i.test(valor.trim())) {
-    return `${fecha.getUTCFullYear()}-${String(fecha.getUTCMonth() + 1).padStart(2, '0')}-${String(fecha.getUTCDate()).padStart(2, '0')}`
-  }
-  return fechaLocal(fecha)
+  // Las fechas llegan en UTC (terminan en Z); agrupamos por día local para que
+  // coincida con los filtros y con la hora mostrada en el listado de ventas.
+  return fechaLocal(new Date(valor))
 }
 
 function obtenerFechas(desde, hasta) {
@@ -56,13 +51,11 @@ function etiquetaFecha(fecha) {
     .format(new Date(`${fecha}T00:00:00`))
 }
 
-const maxTotal = computed(() => Math.max(1, ...gananciasDiarias.value.map((dia) => dia.total)))
+const maxTotal = computed(() => Math.max(1, ...gananciasDiarias.value.map(dia => dia.total)))
 const totalRango = computed(() => gananciasDiarias.value.reduce((suma, dia) => suma + dia.total, 0))
-const diasConVentas = computed(() => gananciasDiarias.value.filter((dia) => dia.total > 0).length)
+const diasConVentas = computed(() => gananciasDiarias.value.filter(dia => dia.total > 0).length)
 
-function porcentaje(total) {
-  return `${Math.max(0, (total / maxTotal.value) * 100)}%`
-}
+function porcentaje(total) { return `${Math.max(0, (total / maxTotal.value) * 100)}%` }
 
 async function cargarResumen() {
   cargando.value = true
@@ -93,18 +86,14 @@ async function cargarGrafico() {
   cargandoGrafico.value = true
   try {
     const { data } = await api.get('/api/VentasApi/Filtradas', {
-      params: {
-        fechaDesde: fechaDesde.value,
-        fechaHasta: fechaHasta.value,
-        pageSize: 1000
-      }
+      params: { fechaDesde: fechaDesde.value, fechaHasta: fechaHasta.value, pageSize: 1000 }
     })
     const agrupado = {}
     for (const venta of data.ventas || []) {
       const clave = claveFecha(venta.fecha)
       agrupado[clave] = (agrupado[clave] || 0) + (Number(venta.total) || 0)
     }
-    gananciasDiarias.value = obtenerFechas(fechaDesde.value, fechaHasta.value).map((fecha) => ({
+    gananciasDiarias.value = obtenerFechas(fechaDesde.value, fechaHasta.value).map(fecha => ({
       fecha,
       total: agrupado[fecha] || 0
     }))
@@ -134,115 +123,119 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="container-fluid py-4">
-    <div class="contenido-glass">
-      <h2 class="mb-4"><i class="bi bi-graph-up-arrow me-2"></i> Reporte de Ganancias</h2>
+  <div class="stack-lg">
+    <PageHeader eyebrow="Reportes" title="Reporte de ganancias" icon="bi bi-graph-up-arrow"
+      subtitle="Visualizá el rendimiento de las ventas por día, semana y mes.">
+      <template #actions>
+        <button type="button" class="btn btn-outline-secondary" @click="cargarGanancias">
+          <i class="bi bi-arrow-clockwise me-1"></i> Actualizar
+        </button>
+      </template>
+    </PageHeader>
 
-      <div v-if="error" class="alert alert-danger" role="alert">
-        {{ error }}
-      </div>
+    <div v-if="error" class="alert alert-danger d-flex align-items-start gap-2" role="alert">
+      <i class="bi bi-exclamation-circle-fill mt-1"></i><span>{{ error }}</span>
+    </div>
 
-      <!-- Filtro Fecha -->
-      <div class="row mb-4 g-3 align-items-end">
-        <div class="col-md-3">
-          <label for="fechaDesde" class="form-label">Fecha Desde:</label>
+    <section class="panel">
+      <h2 class="section-title">Período a analizar</h2>
+      <div class="row g-3 align-items-end">
+        <div class="col-md-4 col-xl-3">
+          <label class="form-label" for="fechaDesde">Desde</label>
           <input id="fechaDesde" v-model="fechaDesde" type="date" class="form-control" />
         </div>
-        <div class="col-md-3">
-          <label for="fechaHasta" class="form-label">Fecha Hasta:</label>
+        <div class="col-md-4 col-xl-3">
+          <label class="form-label" for="fechaHasta">Hasta</label>
           <input id="fechaHasta" v-model="fechaHasta" type="date" class="form-control" />
         </div>
-        <div class="col-md-3 d-flex align-items-end">
-          <button class="btn btn-primary" type="button" :disabled="cargandoGrafico" @click="cargarGanancias">
-            <span v-if="cargandoGrafico" class="spinner-border spinner-border-sm me-2" role="status"></span>
+        <div class="col-md-4 col-xl-3">
+          <button type="button" class="btn btn-primary w-100" :disabled="cargandoGrafico" @click="cargarGanancias">
+            <span v-if="cargandoGrafico" class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
             Buscar
           </button>
         </div>
       </div>
+    </section>
 
-      <!-- Ganancias -->
-      <div v-if="cargando" class="text-center py-5" role="status">
-        <div class="spinner-border text-primary" role="status"></div>
-        <p class="text-muted mt-2 mb-0">Cargando resumen de ganancias...</p>
-      </div>
-
-      <div v-else class="row mb-4 g-3">
-        <div class="col-md-4">
-          <div class="bg-light p-3 rounded shadow-sm text-center h-100">
-            <h6 class="text-muted">Ganancia del Día</h6>
-            <h4>{{ formatearMoneda(resumen.totalHoy) }}</h4>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="bg-light p-3 rounded shadow-sm text-center h-100">
-            <h6 class="text-muted">Ganancia de la Semana</h6>
-            <h4>{{ formatearMoneda(resumen.totalSemana) }}</h4>
-            <button class="btn btn-sm btn-outline-primary mt-2" type="button" @click="verVentas('semana')">
-              Ver ventas
-            </button>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="bg-light p-3 rounded shadow-sm text-center h-100">
-            <h6 class="text-muted">Ganancia del Mes</h6>
-            <h4>{{ formatearMoneda(resumen.totalMes) }}</h4>
-            <button class="btn btn-sm btn-outline-primary mt-2" type="button" @click="verVentas('mes')">
-              Ver ventas
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Gráfico de ganancias diarias del rango (barras con CSS, sin dependencias extra) -->
-      <div class="card shadow-sm">
-        <div class="card-body">
-          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-            <h5 class="card-title mb-0">Ganancias Diarias del Rango</h5>
-            <span class="badge bg-primary rounded-pill">{{ diasConVentas }} día(s) con ventas</span>
-          </div>
-
-          <div v-if="cargandoGrafico" class="text-center py-5" role="status">
-            <div class="spinner-border text-primary" role="status"></div>
-            <p class="text-muted mt-2 mb-0">Cargando ganancias diarias...</p>
-          </div>
-
-          <div v-else-if="!gananciasDiarias.length" class="text-center py-5 text-muted">
-            <i class="bi bi-bar-chart fs-1 d-block mb-2"></i>
-            <p class="mb-0">No hay datos para el rango seleccionado.</p>
-          </div>
-
-          <template v-else>
-            <p class="ganancia-total-rango">
-              Total del rango: <strong>{{ formatearMoneda(totalRango) }}</strong>
-            </p>
-            <div class="ganancia-barras">
-              <div v-for="dia in gananciasDiarias" :key="dia.fecha" class="ganancia-barra-fila">
-                <span class="ganancia-barra-fecha">{{ etiquetaFecha(dia.fecha) }}</span>
-                <div class="ganancia-barra-pista">
-                  <div class="ganancia-barra" :style="{ width: porcentaje(dia.total) }"
-                    :title="`${etiquetaFecha(dia.fecha)}: ${formatearMoneda(dia.total)}`"></div>
-                </div>
-                <span class="ganancia-barra-valor">{{ formatearMoneda(dia.total) }}</span>
-              </div>
-            </div>
-            <small class="text-muted d-block mt-2">
-              Mostrando {{ gananciasDiarias.length }} día(s) entre {{ fechaDesde }} y {{ fechaHasta }}.
-            </small>
-          </template>
-        </div>
-      </div>
+    <div v-if="cargando" class="panel text-center py-5" role="status">
+      <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Cargando...</span></div>
+      <p class="text-muted mt-3 mb-0">Cargando resumen de ganancias...</p>
     </div>
+
+    <template v-else>
+      <section class="row g-3" aria-label="Resumen de ganancias">
+        <div class="col-md-4">
+          <article class="card stat-card">
+            <span class="stat-card__icon"><i class="bi bi-calendar-day"></i></span>
+            <div class="stat-card__label">Ganancia del día</div>
+            <div class="stat-card__value">{{ formatearMoneda(resumen.totalHoy) }}</div>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="card stat-card">
+            <span class="stat-card__icon"><i class="bi bi-calendar-week"></i></span>
+            <div class="stat-card__label">Ganancia de la semana</div>
+            <div class="stat-card__value">{{ formatearMoneda(resumen.totalSemana) }}</div>
+            <button type="button" class="btn btn-sm btn-outline-primary mt-3" @click="verVentas('semana')">
+              Ver ventas <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="card stat-card">
+            <span class="stat-card__icon"><i class="bi bi-calendar-month"></i></span>
+            <div class="stat-card__label">Ganancia del mes</div>
+            <div class="stat-card__value">{{ formatearMoneda(resumen.totalMes) }}</div>
+            <button type="button" class="btn btn-sm btn-outline-primary mt-3" @click="verVentas('mes')">
+              Ver ventas <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+          <h2 class="section-title mb-0">Ganancias diarias del rango</h2>
+          <span class="badge-soft">{{ diasConVentas }} día(s) con ventas</span>
+        </div>
+
+        <div v-if="cargandoGrafico" class="text-center py-5" role="status">
+          <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Cargando...</span></div>
+          <p class="text-muted mt-3 mb-0">Cargando ganancias diarias...</p>
+        </div>
+
+        <div v-else-if="!gananciasDiarias.length" class="empty-state">
+          <span class="empty-state__icon"><i class="bi bi-bar-chart"></i></span>
+          <h3>Sin datos para el rango</h3>
+          <p>Probá con otro período.</p>
+        </div>
+
+        <template v-else>
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <p class="text-muted small mb-0">
+              Total del rango: <strong class="amount">{{ formatearMoneda(totalRango) }}</strong>
+            </p>
+            <small class="text-muted">{{ gananciasDiarias.length }} día(s) entre {{ fechaDesde }} y {{ fechaHasta }}</small>
+          </div>
+          <div class="ganancia-barras">
+            <div v-for="dia in gananciasDiarias" :key="dia.fecha" class="ganancia-barra-fila">
+              <span class="ganancia-barra-fecha">{{ etiquetaFecha(dia.fecha) }}</span>
+              <div class="ganancia-barra-pista">
+                <div class="ganancia-barra" :style="{ width: porcentaje(dia.total) }"
+                  :title="`${etiquetaFecha(dia.fecha)}: ${formatearMoneda(dia.total)}`"></div>
+              </div>
+              <span class="ganancia-barra-valor">{{ formatearMoneda(dia.total) }}</span>
+            </div>
+          </div>
+        </template>
+      </section>
+    </template>
   </div>
 </template>
 
 <style scoped>
-.ganancia-total-rango {
-  font-size: 0.95rem;
-  margin-bottom: 0.75rem;
-}
-
 .ganancia-barras {
-  max-height: 24rem;
+  max-height: 26rem;
   overflow-y: auto;
   padding-right: 0.5rem;
 }
@@ -257,14 +250,14 @@ onMounted(() => {
 .ganancia-barra-fecha {
   flex: 0 0 4.5rem;
   font-size: 0.8rem;
-  color: #6c757d;
+  color: var(--qp-muted);
   text-align: right;
 }
 
 .ganancia-barra-pista {
   flex: 1 1 auto;
   height: 1.1rem;
-  background-color: rgba(13, 110, 253, 0.1);
+  background: var(--qp-brand-soft);
   border-radius: 0.35rem;
   overflow: hidden;
 }
@@ -272,7 +265,7 @@ onMounted(() => {
 .ganancia-barra {
   height: 100%;
   min-width: 0;
-  background-color: #0d6efd;
+  background: linear-gradient(90deg, var(--qp-brand), #3b82f6);
   border-radius: 0.35rem;
   transition: width 0.3s ease;
 }
@@ -281,15 +274,12 @@ onMounted(() => {
   flex: 0 0 7.5rem;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #123f8d;
+  color: var(--qp-navy);
   text-align: right;
   white-space: nowrap;
 }
 
 @media (max-width: 576px) {
-  .ganancia-barra-valor {
-    flex-basis: 6rem;
-    font-size: 0.75rem;
-  }
+  .ganancia-barra-valor { flex-basis: 6rem; font-size: 0.75rem; }
 }
 </style>

@@ -1,41 +1,25 @@
 <script setup>
 import { onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { api, assetUrl, errorMessage } from '../api/http'
+import { useToasts } from '../composables/useToasts'
+import PageHeader from '../components/PageHeader.vue'
+import EmptyState from '../components/EmptyState.vue'
+
+const toast = useToasts()
 
 const categorias = ref([])
 const cargando = ref(true)
-
 const esEdicion = ref(false)
 const form = reactive({ id: 0, nombre: '' })
 const imagenArchivo = ref(null)
 const previewImagen = ref(null)
-
 const modalCategoriaRef = ref(null)
 const modalEliminarRef = ref(null)
+const categoriaEliminar = reactive({ id: 0, nombre: '' })
 let modalCategoria, modalEliminar
 
-const categoriaEliminar = reactive({ id: 0, nombre: '' })
-
-const errorMensaje = ref('')
-const exitoMensaje = ref('')
-let errorTimer, exitoTimer
-
-function mostrarError(mensaje) {
-  clearTimeout(errorTimer)
-  errorMensaje.value = mensaje
-  errorTimer = setTimeout(() => (errorMensaje.value = ''), 5000)
-}
-
-function mostrarExito(mensaje) {
-  clearTimeout(exitoTimer)
-  exitoMensaje.value = mensaje
-  exitoTimer = setTimeout(() => (exitoMensaje.value = ''), 4000)
-}
-
 function limpiarPreview() {
-  if (previewImagen.value && previewImagen.value.startsWith('blob:')) {
-    URL.revokeObjectURL(previewImagen.value)
-  }
+  if (previewImagen.value?.startsWith('blob:')) URL.revokeObjectURL(previewImagen.value)
   previewImagen.value = null
 }
 
@@ -45,7 +29,7 @@ async function cargarCategorias() {
     const { data } = await api.get('/api/CategoriasApi')
     categorias.value = Array.isArray(data) ? data : []
   } catch (err) {
-    mostrarError('Error al cargar categorías: ' + errorMessage(err))
+    toast.error('Error al cargar categorías: ' + errorMessage(err))
   } finally {
     cargando.value = false
   }
@@ -72,12 +56,10 @@ function abrirModalEditar(categoria) {
 
 function cerrarModal() {
   modalCategoria?.hide()
-
   form.id = 0
   form.nombre = ''
   imagenArchivo.value = null
   limpiarPreview()
-
   const inputFile = modalCategoriaRef.value?.querySelector('#imagen')
   if (inputFile) inputFile.value = ''
 }
@@ -85,35 +67,32 @@ function cerrarModal() {
 function cambiarImagen(event) {
   limpiarPreview()
   const file = event.target.files?.[0] || null
-  if (file) {
-    imagenArchivo.value = file
-    previewImagen.value = URL.createObjectURL(file)
-  } else {
-    imagenArchivo.value = null
-  }
+  imagenArchivo.value = file
+  if (file) previewImagen.value = URL.createObjectURL(file)
 }
 
 async function guardarCategoria() {
+  if (!form.nombre.trim()) {
+    toast.error('El nombre de la categoría es obligatorio.')
+    return
+  }
   try {
     const data = new FormData()
     data.append('Id', form.id.toString())
-    data.append('Nombre', form.nombre)
-    if (imagenArchivo.value) {
-      data.append(esEdicion.value ? 'Imagen' : 'imagen', imagenArchivo.value)
-    }
+    data.append('Nombre', form.nombre.trim())
+    if (imagenArchivo.value) data.append(esEdicion.value ? 'Imagen' : 'imagen', imagenArchivo.value)
 
     if (esEdicion.value) {
       await api.put(`/api/CategoriasApi/${form.id}`, data)
-      mostrarExito('✅ Categoría actualizada correctamente.')
+      toast.success('Categoría actualizada correctamente.')
     } else {
       await api.post('/api/CategoriasApi', data)
-      mostrarExito('✅ Categoría creada exitosamente.')
+      toast.success('Categoría creada correctamente.')
     }
-
     await cargarCategorias()
     cerrarModal()
   } catch (err) {
-    mostrarError('❌ Error al guardar categoría: ' + errorMessage(err))
+    toast.error('Error al guardar la categoría: ' + errorMessage(err))
   }
 }
 
@@ -134,9 +113,9 @@ async function confirmarEliminarCategoria() {
     await api.delete(`/api/CategoriasApi/${categoriaEliminar.id}`)
     await cargarCategorias()
     cerrarModalEliminar()
-    mostrarExito('🗑️ Categoría eliminada exitosamente.')
+    toast.success('Categoría eliminada correctamente.')
   } catch (err) {
-    mostrarError(errorMessage(err) || '❌ Error al eliminar categoría.')
+    toast.error(errorMessage(err) || 'Error al eliminar la categoría.')
   }
 }
 
@@ -149,8 +128,6 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
-  clearTimeout(errorTimer)
-  clearTimeout(exitoTimer)
   limpiarPreview()
   modalCategoria?.dispose()
   modalEliminar?.dispose()
@@ -158,124 +135,103 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="container-fluid py-4">
-    <!-- Notificaciones -->
-    <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1080;">
-      <div class="toast align-items-center text-bg-danger border-0 show" role="alert" v-if="errorMensaje">
-        <div class="d-flex">
-          <div class="toast-body">{{ errorMensaje }}</div>
-          <button type="button" class="btn-close btn-close-white me-2 m-auto" aria-label="Cerrar"
-            @click="errorMensaje = ''"></button>
-        </div>
-      </div>
-      <div class="toast align-items-center text-bg-success border-0 show" role="alert" v-if="exitoMensaje">
-        <div class="d-flex">
-          <div class="toast-body">{{ exitoMensaje }}</div>
-          <button type="button" class="btn-close btn-close-white me-2 m-auto" aria-label="Cerrar"
-            @click="exitoMensaje = ''"></button>
-        </div>
-      </div>
-    </div>
-
-    <div class="contenido-glass">
-      <!-- Encabezado -->
-      <div class="mb-3 d-flex justify-content-between align-items-center">
-        <h2 class="mb-0 d-flex align-items-center">
-          <i class="bi bi-box-seam me-2"></i> Categorías
-        </h2>
-        <button class="btn btn-outline-success d-flex align-items-center gap-2" @click="abrirModalCrear">
-          <i class="bi bi-plus-circle"></i> Nueva Categoría
+  <div class="stack-lg">
+    <PageHeader eyebrow="Catálogo" title="Categorías" icon="bi bi-tags"
+      subtitle="Organizá los productos del catálogo por categoría.">
+      <template #actions>
+        <button type="button" class="btn btn-primary" @click="abrirModalCrear">
+          <i class="bi bi-plus-lg me-1"></i> Nueva categoría
         </button>
+      </template>
+    </PageHeader>
+
+    <section class="panel">
+      <div v-if="cargando" class="text-center py-5" role="status">
+        <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Cargando...</span></div>
       </div>
 
-      <div v-if="cargando" class="text-center my-5">
-        <div class="spinner-border text-primary" role="status">
-          <span class="visually-hidden">Cargando...</span>
-        </div>
-      </div>
+      <EmptyState v-else-if="!categorias.length" icon="bi-tags" title="No hay categorías"
+        text="Creá la primera categoría para organizar tu catálogo.">
+        <button type="button" class="btn btn-primary btn-sm" @click="abrirModalCrear">Nueva categoría</button>
+      </EmptyState>
 
-      <!-- Lista de Categorias -->
-      <div v-else class="row">
-        <div v-if="!categorias.length" class="col-12">
-          <div class="alert alert-info text-center">No hay categorías cargadas.</div>
-        </div>
-        <div v-for="categoria in categorias" :key="categoria.id" class="col-md-4 mb-4">
-          <div class="card shadow-sm h-100 border-0 rounded-4">
-            <img v-if="categoria.imagenUrl" :src="assetUrl(categoria.imagenUrl)" class="card-img-top rounded-top-4"
-              alt="Imagen categoría" style="height:180px; object-fit:cover;" />
+      <div v-else class="row g-4">
+        <div v-for="categoria in categorias" :key="categoria.id" class="col-md-6 col-xl-4">
+          <article class="card card-hover h-100 overflow-hidden">
+            <img v-if="categoria.imagenUrl" :src="assetUrl(categoria.imagenUrl)" alt="" class="card-img-top cover-image" />
+            <div v-else class="cover-image d-flex align-items-center justify-content-center bg-light">
+              <i class="bi bi-tag fs-2 text-secondary"></i>
+            </div>
             <div class="card-body d-flex flex-column">
-              <h5 class="card-title text-truncate">{{ categoria.nombre }}</h5>
-              <span class="badge bg-secondary align-self-start mb-3">
+              <h3 class="card-title text-truncate">{{ categoria.nombre }}</h3>
+              <span class="badge-soft mb-3 align-self-start"
+                :class="categoria.estado ? 'badge-soft--muted' : 'badge-soft--success'">
                 {{ categoria.estado ? 'Inactiva' : 'Activa' }}
               </span>
-              <div class="mt-auto d-flex justify-content-between">
-                <button class="btn btn-outline-primary btn-sm" @click="abrirModalEditar(categoria)">
-                  <i class="bi bi-pencil"></i> Editar
+              <div class="d-flex gap-2 mt-auto">
+                <button type="button" class="btn btn-sm btn-outline-primary flex-fill" @click="abrirModalEditar(categoria)">
+                  <i class="bi bi-pencil me-1"></i> Editar
                 </button>
-                <button class="btn btn-outline-danger btn-sm" @click="abrirModalEliminar(categoria)">
-                  <i class="bi bi-trash"></i> Eliminar
+                <button type="button" class="btn btn-sm btn-outline-danger flex-fill" @click="abrirModalEliminar(categoria)">
+                  <i class="bi bi-trash me-1"></i> Eliminar
                 </button>
               </div>
             </div>
-          </div>
+          </article>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Modal Crear/Editar -->
-    <div class="modal fade" id="modalCategoria" tabindex="-1" aria-hidden="true" ref="modalCategoriaRef">
+    <!-- Crear / editar -->
+    <div ref="modalCategoriaRef" class="modal fade" tabindex="-1" aria-labelledby="modalCategoriaLabel" aria-hidden="true">
       <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content border-0 rounded-4 shadow">
+        <div class="modal-content">
           <form @submit.prevent="guardarCategoria" enctype="multipart/form-data">
-            <div class="modal-header border-bottom-0 bg-light rounded-top-4">
-              <h5 class="modal-title fw-semibold">
-                {{ esEdicion ? '✏️ Editar Categoría' : '➕ Nueva Categoría' }}
+            <div class="modal-header">
+              <h5 id="modalCategoriaLabel" class="modal-title">
+                <i class="bi me-2" :class="esEdicion ? 'bi-pencil' : 'bi-plus-lg'"></i>
+                {{ esEdicion ? 'Editar categoría' : 'Nueva categoría' }}
               </h5>
-              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"
-                @click="cerrarModal"></button>
+              <button type="button" class="btn-close" aria-label="Cerrar" @click="cerrarModal"></button>
             </div>
             <div class="modal-body">
               <div class="mb-3">
-                <label for="nombre" class="form-label">Nombre</label>
-                <input type="text" id="nombre" v-model="form.nombre" class="form-control" required maxlength="30" />
+                <label class="form-label" for="nombre">Nombre</label>
+                <input id="nombre" v-model="form.nombre" type="text" class="form-control" required maxlength="30"
+                  placeholder="Nombre de la categoría" />
               </div>
               <div class="mb-3">
-                <label for="imagen" class="form-label">Imagen</label>
-                <input type="file" id="imagen" @change="cambiarImagen" accept="image/*" class="form-control" />
+                <label class="form-label" for="imagen">Imagen</label>
+                <input id="imagen" type="file" class="form-control" accept="image/*" @change="cambiarImagen" />
               </div>
-              <div v-if="previewImagen" class="mb-3 text-center">
-                <label class="form-label d-block">Previsualización</label>
-                <img :src="previewImagen" alt="Previsualización" class="img-fluid rounded shadow-sm border"
-                  style="max-height: 200px;" />
+              <div v-if="previewImagen" class="image-preview">
+                <img :src="previewImagen" alt="Vista previa de la categoría" />
               </div>
             </div>
-            <div class="modal-footer border-top-0">
-              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"
-                @click="cerrarModal">Cancelar</button>
-              <button type="submit" class="btn btn-primary">
-                {{ esEdicion ? '💾 Guardar cambios' : '✅ Crear' }}
-              </button>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-outline-secondary" @click="cerrarModal">Cancelar</button>
+              <button type="submit" class="btn btn-primary">{{ esEdicion ? 'Guardar cambios' : 'Crear categoría' }}</button>
             </div>
           </form>
         </div>
       </div>
     </div>
 
-    <!-- Modal Confirmar Eliminación -->
-    <div class="modal fade" id="modalEliminar" tabindex="-1" aria-hidden="true" ref="modalEliminarRef">
+    <!-- Eliminar -->
+    <div ref="modalEliminarRef" class="modal fade" tabindex="-1" aria-labelledby="modalEliminarCatLabel" aria-hidden="true">
       <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content border-0 rounded-4 shadow">
-          <div class="modal-header bg-danger text-white rounded-top-4">
-            <h5 class="modal-title">Confirmar Eliminación</h5>
-            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"
-              @click="cerrarModalEliminar"></button>
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 id="modalEliminarCatLabel" class="modal-title text-danger">
+              <i class="bi bi-exclamation-triangle me-2"></i> Confirmar eliminación
+            </h5>
+            <button type="button" class="btn-close" aria-label="Cerrar" @click="cerrarModalEliminar"></button>
           </div>
           <div class="modal-body">
-            <p>¿Seguro que desea eliminar la categoría <strong>{{ categoriaEliminar.nombre }}</strong>?</p>
+            <p class="mb-0">¿Eliminar la categoría <strong>{{ categoriaEliminar.nombre }}</strong>?</p>
           </div>
           <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"
-              @click="cerrarModalEliminar">Cancelar</button>
+            <button type="button" class="btn btn-outline-secondary" @click="cerrarModalEliminar">Cancelar</button>
             <button type="button" class="btn btn-danger" @click="confirmarEliminarCategoria">Eliminar</button>
           </div>
         </div>

@@ -3,6 +3,8 @@ import { useRouter } from 'vue-router'
 import { auth } from '../stores/auth'
 import { assetUrl } from '../api/http'
 
+defineEmits(['toggle-sidebar'])
+
 const router = useRouter()
 
 function logout() {
@@ -12,56 +14,66 @@ function logout() {
 </script>
 
 <template>
-  <header>
-    <nav class="navbar navbar-expand-lg fixed-top py-3">
-      <div class="container-fluid">
-        <RouterLink class="navbar-brand d-flex align-items-center gap-2" to="/">
-          <img src="/img/QpiqueLogo.jpeg" alt="Logo Qpique" class="rounded-circle shadow-sm"
-            style="height: 40px; width: 40px; object-fit: cover;" />
-          <span class="fw-bold fs-4 text-primary">Qpique</span>
-        </RouterLink>
+  <header class="app-header">
+    <div class="container-fluid app-header__inner">
+      <button v-if="auth.state.token" type="button" class="icon-btn d-lg-none" aria-label="Abrir menú de gestión"
+        @click="$emit('toggle-sidebar')">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
 
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-          aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
+      <RouterLink class="brand" to="/" aria-label="Qpique - Inicio">
+        <img src="/img/QpiqueLogo.jpeg" alt="" class="brand__logo" />
+        <span>
+          <span class="brand__name">Qpique</span>
+          <span class="brand__tagline">Casa de pesca</span>
+        </span>
+      </RouterLink>
 
-        <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
-          <ul class="navbar-nav me-auto">
-            <li class="nav-item"><RouterLink class="nav-link fw-semibold" to="/">Inicio</RouterLink></li>
-            <li class="nav-item"><RouterLink class="nav-link fw-semibold" to="/nosotros">Nosotros</RouterLink></li>
-            <li class="nav-item"><RouterLink class="nav-link fw-semibold" to="/productos">Productos</RouterLink></li>
-          </ul>
+      <div id="publicNav" class="collapse d-lg-flex flex-grow-1">
+        <ul class="navbar-nav app-nav flex-lg-row ms-lg-4 me-auto">
+          <li class="nav-item"><RouterLink class="nav-link" to="/">Inicio</RouterLink></li>
+          <li class="nav-item"><RouterLink class="nav-link" to="/productos">Productos</RouterLink></li>
+          <li class="nav-item"><RouterLink class="nav-link" to="/nosotros">Nosotros</RouterLink></li>
+          <li class="nav-item"><RouterLink class="nav-link" to="/contacto">Contacto</RouterLink></li>
+        </ul>
 
-          <ul class="navbar-nav ms-auto">
-            <template v-if="auth.state.token && auth.state.user">
-              <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button"
-                  data-bs-toggle="dropdown" aria-expanded="false">
-                  <img :src="assetUrl(auth.state.user.avatar)" class="rounded-circle me-2 border shadow-sm" width="36"
-                    height="36" alt="Avatar" />
-                  <span class="fw-semibold">{{ auth.state.user.nombre }} {{ auth.state.user.apellido }}</span>
-                </a>
-                <ul class="dropdown-menu dropdown-menu-end shadow-sm animate__animated animate__fadeIn">
-                  <li>
-                    <RouterLink class="dropdown-item" to="/perfil"><i class="bi bi-person-circle me-2"></i>Perfil</RouterLink>
-                  </li>
-                  <li><hr class="dropdown-divider" /></li>
-                  <li>
-                    <button type="button" class="dropdown-item" @click="logout">
-                      <i class="bi bi-box-arrow-right me-2"></i>Cerrar sesión
-                    </button>
-                  </li>
-                </ul>
-              </li>
-            </template>
-            <template v-else>
-              <li class="nav-item"><RouterLink class="nav-link fw-semibold" to="/login">Iniciar sesión</RouterLink></li>
-              <li class="nav-item"><RouterLink class="nav-link fw-semibold" to="/registro">Registrarse</RouterLink></li>
-            </template>
-          </ul>
-        </div>
+        <ul class="navbar-nav app-nav flex-lg-row align-items-lg-center gap-lg-2">
+          <template v-if="auth.state.token && auth.state.user">
+            <li class="nav-item dropdown">
+              <a class="nav-link header-account dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                aria-expanded="false" aria-label="Menú de cuenta">
+                <img :src="assetUrl(auth.state.user.avatar)" alt="" class="header-account__avatar" />
+                <span class="header-account__name">{{ auth.state.user.nombre }}</span>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li class="px-3 py-2 border-bottom mb-2">
+                  <div class="fw-semibold small">{{ auth.state.user.nombre }} {{ auth.state.user.apellido }}</div>
+                  <div class="text-muted small">{{ auth.state.user.roles?.[0] || 'Empleado' }}</div>
+                </li>
+                <li>
+                  <RouterLink class="dropdown-item" to="/perfil"><i class="bi bi-person me-2"></i>Mi perfil</RouterLink>
+                </li>
+                <li>
+                  <button type="button" class="dropdown-item" @click="logout">
+                    <i class="bi bi-box-arrow-right me-2"></i>Cerrar sesión
+                  </button>
+                </li>
+              </ul>
+            </li>
+          </template>
+          <template v-else>
+            <li class="nav-item"><RouterLink class="nav-link" to="/login">Ingresar</RouterLink></li>
+            <li class="nav-item mt-2 mt-lg-0">
+              <RouterLink class="btn btn-primary btn-sm" to="/registro">Crear cuenta</RouterLink>
+            </li>
+          </template>
+        </ul>
       </div>
-    </nav>
+
+      <button type="button" class="icon-btn d-lg-none" data-bs-toggle="collapse" data-bs-target="#publicNav"
+        aria-controls="publicNav" aria-expanded="false" aria-label="Mostrar navegación">
+        <i class="bi bi-three-dots" aria-hidden="true"></i>
+      </button>
+    </div>
   </header>
 </template>

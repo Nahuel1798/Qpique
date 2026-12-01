@@ -1,19 +1,30 @@
 <script setup>
+import { ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import { auth } from './stores/auth'
 import AppHeader from './components/AppHeader.vue'
 import AppSidebar from './components/AppSidebar.vue'
 import AppFooter from './components/AppFooter.vue'
+import AppToaster from './components/AppToaster.vue'
+
+const route = useRoute()
+const sidebarOpen = ref(false)
+
+watch(() => route.fullPath, () => { sidebarOpen.value = false })
 </script>
 
 <template>
-  <AppHeader />
+  <a class="skip-link" href="#contenido-principal">Ir al contenido principal</a>
 
-  <div class="d-flex flex-grow-1 container-fluid pt-5 mt-4 gap-4">
-    <AppSidebar v-if="auth.state.token" />
-    <main role="main" class="flex-grow-1 mt-1">
+  <AppHeader @toggle-sidebar="sidebarOpen = !sidebarOpen" />
+
+  <div class="app-shell">
+    <AppSidebar v-if="auth.state.token" :open="sidebarOpen" @close="sidebarOpen = false" />
+    <main id="contenido-principal" role="main" class="app-main" tabindex="-1">
       <RouterView />
     </main>
   </div>
 
   <AppFooter />
+  <AppToaster />
 </template>

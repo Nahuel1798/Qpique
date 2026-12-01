@@ -1,40 +1,50 @@
+<script setup>
+const year = new Date().getFullYear()
+</script>
+
 <template>
-  <footer class="text-light pt-5 pb-3 mt-auto">
-    <div class="container-fluid">
-      <div class="row gy-4">
-        <div class="col-md-4">
-          <RouterLink to="/" class="d-flex align-items-center mb-3 text-decoration-none text-light">
-            <img src="/img/QpiqueLogo.jpeg" alt="Logo Qpique"
-              style="height:48px; width:48px; border-radius:50%; object-fit:cover;" class="me-2" />
-            <span class="fs-4 fw-bold">Qpique</span>
+  <footer class="app-footer mt-auto">
+    <div class="container">
+      <div class="row gy-4 py-5">
+        <div class="col-md-5">
+          <RouterLink class="brand" to="/" aria-label="Qpique - Inicio">
+            <img src="/img/QpiqueLogo.jpeg" alt="" class="brand__logo" />
+            <span>
+              <span class="brand__name">Qpique</span>
+              <span class="brand__tagline">Casa de pesca</span>
+            </span>
           </RouterLink>
-          <p class="small text-muted">
-            Qpique es tu casa de pesca online, ofreciendo los mejores productos y asesoramiento para que
-            disfrutes de la pesca como nunca.
+          <p class="text-muted small mt-3 mb-0 max-w-380">
+            Productos, asesoramiento y todo lo que necesitás para disfrutar de la pesca. Tu próxima salida empieza acá.
           </p>
         </div>
-        <div class="col-md-4">
-          <h5 class="mb-3">Links útiles</h5>
-          <ul class="list-unstyled">
-            <li><RouterLink to="/" class="text-light text-decoration-none hover-opacity">Inicio</RouterLink></li>
-            <li><RouterLink to="/nosotros" class="text-light text-decoration-none hover-opacity">Nosotros</RouterLink></li>
-            <li><RouterLink to="/productos" class="text-light text-decoration-none hover-opacity">Productos</RouterLink></li>
-            <li><RouterLink to="/contacto" class="text-light text-decoration-none hover-opacity">Contacto</RouterLink></li>
+
+        <div class="col-6 col-md-3">
+          <h2 class="footer-title">Explorar</h2>
+          <ul class="list-unstyled footer-links">
+            <li><RouterLink to="/">Inicio</RouterLink></li>
+            <li><RouterLink to="/productos">Productos</RouterLink></li>
+            <li><RouterLink to="/nosotros">Nosotros</RouterLink></li>
+            <li><RouterLink to="/contacto">Contacto</RouterLink></li>
           </ul>
         </div>
-        <div class="col-md-4">
-          <h5 class="mb-3">Redes Sociales</h5>
-          <div class="d-flex gap-3 fs-4">
-            <a href="https://facebook.com/Qpique" class="text-light" target="_blank" rel="noopener"><i class="bi bi-facebook"></i></a>
-            <a href="https://www.instagram.com/qpiquesanluis" class="text-light" target="_blank" rel="noopener"><i class="bi bi-instagram"></i></a>
-            <a href="https://twitter.com/Qpique" class="text-light" target="_blank" rel="noopener"><i class="bi bi-twitter"></i></a>
-            <a href="https://youtube.com/Qpique" class="text-light" target="_blank" rel="noopener"><i class="bi bi-youtube"></i></a>
+
+        <div class="col-6 col-md-4">
+          <h2 class="footer-title">Estamos donde nos necesitás</h2>
+          <p class="text-muted small mb-2"><i class="bi bi-geo-alt me-2"></i>San Luis, Argentina</p>
+          <p class="text-muted small mb-3"><i class="bi bi-chat-dots me-2"></i>Respuesta rápida por redes sociales</p>
+          <div class="d-flex gap-2">
+            <a class="icon-btn" href="https://www.instagram.com/qpiquesanluis" target="_blank" rel="noopener"
+              aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a class="icon-btn" href="https://facebook.com/Qpique" target="_blank" rel="noopener"
+              aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a class="icon-btn" href="https://youtube.com/Qpique" target="_blank" rel="noopener"
+              aria-label="YouTube"><i class="bi bi-youtube"></i></a>
           </div>
         </div>
       </div>
-      <hr class="border-light mt-4" />
-      <div class="text-center small text-muted">
-        &copy; 2025 Qpique. Todos los derechos reservados.
+      <div class="footer-bottom py-3 text-center text-muted small">
+        &copy; {{ year }} Qpique. Todos los derechos reservados.
       </div>
     </div>
   </footer>
