@@ -43,5 +43,21 @@ public class AuthResponse
 {
     public string Token { get; set; } = null!;
     public DateTime Expiration { get; set; }
+    public string RefreshToken { get; set; } = null!;
+    public DateTime RefreshTokenExpiration { get; set; }
     public UsuarioDto User { get; set; } = null!;
+}
+
+/// <summary>Solicitud para renovar el access token usando un refresh token.</summary>
+public class RefreshTokenRequestDto
+{
+    [Required]
+    public string RefreshToken { get; set; } = null!;
+}
+
+/// <summary>Solicitud para revocar un refresh token (logout).</summary>
+public class RevokeTokenRequestDto
+{
+    [Required]
+    public string RefreshToken { get; set; } = null!;
 }

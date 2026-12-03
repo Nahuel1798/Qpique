@@ -8,7 +8,7 @@ const year = new Date().getFullYear()
       <div class="row gy-4 py-5">
         <div class="col-md-5">
           <RouterLink class="brand" to="/" aria-label="Qpique - Inicio">
-            <img src="/img/QpiqueLogo.jpeg" alt="" class="brand__logo" />
+            <img src="/img/Qpiquelogo1.jpg" alt="" class="brand__logo" />
             <span>
               <span class="brand__name">Qpique</span>
               <span class="brand__tagline">Casa de pesca</span>

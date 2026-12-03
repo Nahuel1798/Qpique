@@ -144,6 +144,7 @@ a:hover {
   height: 38px;
   border-radius: 11px;
   object-fit: cover;
+  object-position: center 40%;
   box-shadow: var(--qp-shadow-sm);
 }
 

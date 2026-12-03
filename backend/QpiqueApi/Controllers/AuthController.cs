@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using QpiqueApi.Data;
 using QpiqueApi.DTOs;
 using QpiqueApi.Models;
 
@@ -15,17 +17,20 @@ public class AuthController : ControllerBase
     private readonly UserManager<Usuario> _userManager;
     private readonly SignInManager<Usuario> _signInManager;
     private readonly JwtTokenService _jwtTokenService;
+    private readonly ApplicationDbContext _db;
     private readonly IWebHostEnvironment _env;
 
     public AuthController(
         UserManager<Usuario> userManager,
         SignInManager<Usuario> signInManager,
         JwtTokenService jwtTokenService,
+        ApplicationDbContext db,
         IWebHostEnvironment env)
     {
         _userManager = userManager;
         _signInManager = signInManager;
         _jwtTokenService = jwtTokenService;
+        _db = db;
         _env = env;
     }
 
@@ -136,6 +141,46 @@ public class AuthController : ControllerBase
         return Ok(await ToDtoAsync(user));
     }
 
+    /// <summary>Renueva el access token usando un refresh token válido.</summary>
+    /// <response code="200">Nuevo token y refresh token rotado.</response>
+    /// <response code="400">Solicitud inválida.</response>
+    /// <response code="401">Refresh token inválido, vencido o revocado.</response>
+    [HttpPost("refresh")]
+    [AllowAnonymous]
+    [ProducesResponseType(typeof(AuthResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status401Unauthorized)]
+    public async Task<IActionResult> Refresh([FromBody] RefreshTokenRequestDto dto)
+    {
+        var hash = JwtTokenService.HashToken(dto.RefreshToken);
+        var stored = await _db.RefreshTokens
+            .Include(r => r.Usuario)
+            .FirstOrDefaultAsync(r => r.TokenHash == hash);
+
+        if (stored == null || !stored.IsActive)
+            return Unauthorized(new ErrorDto { Message = "Sesión inválida o vencida. Iniciá sesión nuevamente." });
+
+        return Ok(await BuildResponseAsync(stored.Usuario, stored.TokenHash));
+    }
+
+    /// <summary>Revoca un refresh token (logout).</summary>
+    /// <response code="200">Sesión cerrada.</response>
+    [HttpPost("logout")]
+    [AllowAnonymous]
+    [ProducesResponseType(typeof(MensajeDto), StatusCodes.Status200OK)]
+    public async Task<IActionResult> Logout([FromBody] RevokeTokenRequestDto dto)
+    {
+        var hash = JwtTokenService.HashToken(dto.RefreshToken);
+        var stored = await _db.RefreshTokens.FirstOrDefaultAsync(r => r.TokenHash == hash);
+        if (stored != null && stored.RevokedAt == null)
+        {
+            stored.RevokedAt = DateTime.UtcNow;
+            await _db.SaveChangesAsync();
+        }
+
+        return Ok(new MensajeDto { Message = "Sesión cerrada correctamente." });
+    }
+
     /// <summary>Cambia la contraseña del usuario autenticado.</summary>
     /// <response code="200">Contraseña actualizada.</response>
     /// <response code="400">Contraseña actual incorrecta o nueva contraseña inválida.</response>
@@ -155,16 +200,46 @@ public class AuthController : ControllerBase
         if (!result.Succeeded)
             return BadRequest(new ErrorDto { Message = string.Join(". ", result.Errors.Select(e => e.Description)) });
 
+        var tokens = await _db.RefreshTokens
+            .Where(r => r.UsuarioId == user.Id && r.RevokedAt == null)
+            .ToListAsync();
+        foreach (var t in tokens) t.RevokedAt = DateTime.UtcNow;
+        if (tokens.Count > 0) await _db.SaveChangesAsync();
+
         return Ok(new MensajeDto { Message = "Contraseña actualizada correctamente." });
     }
 
-    private async Task<AuthResponse> BuildResponseAsync(Usuario user)
+    private async Task<AuthResponse> BuildResponseAsync(Usuario user, string? replaceTokenHash = null)
     {
-        var expiration = DateTime.UtcNow.AddDays(1);
+        var (token, expiration) = await _jwtTokenService.GenerateAccessTokenAsync(user);
+        var (refreshToken, refreshHash, refreshExpiration) = _jwtTokenService.GenerateRefreshToken();
+
+        if (!string.IsNullOrEmpty(replaceTokenHash))
+        {
+            var oldToken = await _db.RefreshTokens.FirstOrDefaultAsync(r => r.TokenHash == replaceTokenHash && r.UsuarioId == user.Id);
+            if (oldToken != null)
+            {
+                oldToken.RevokedAt = DateTime.UtcNow;
+                oldToken.ReplacedByTokenHash = refreshHash;
+            }
+        }
+
+        _db.RefreshTokens.Add(new RefreshToken
+        {
+            UsuarioId = user.Id,
+            TokenHash = refreshHash,
+            CreatedAt = DateTime.UtcNow,
+            ExpiresAt = refreshExpiration
+        });
+
+        await _db.SaveChangesAsync();
+
         return new AuthResponse
         {
-            Token = await _jwtTokenService.GenerateTokenAsync(user),
+            Token = token,
             Expiration = expiration,
+            RefreshToken = refreshToken,
+            RefreshTokenExpiration = refreshExpiration,
             User = await ToDtoAsync(user)
         };
     }

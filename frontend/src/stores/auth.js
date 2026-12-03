@@ -11,14 +11,17 @@ const storedUser = (() => {
 
 const state = reactive({
   token: localStorage.getItem('qpique_token'),
+  refreshToken: localStorage.getItem('qpique_refresh_token'),
   user: storedUser,
   loading: false
 })
 
 function setSession(data) {
   state.token = data.token
+  state.refreshToken = data.refreshToken
   state.user = data.user
   localStorage.setItem('qpique_token', data.token)
+  localStorage.setItem('qpique_refresh_token', data.refreshToken)
   localStorage.setItem('qpique_user', JSON.stringify(data.user))
 }
 
@@ -57,11 +60,30 @@ function updateUser(user) {
   localStorage.setItem('qpique_user', JSON.stringify(user))
 }
 
-function logout() {
+function clearSession() {
   state.token = null
+  state.refreshToken = null
   state.user = null
   localStorage.removeItem('qpique_token')
+  localStorage.removeItem('qpique_refresh_token')
   localStorage.removeItem('qpique_user')
+}
+
+async function logout() {
+  const refreshToken = state.refreshToken
+  clearSession()
+  if (refreshToken) {
+    try { await api.post('/api/auth/logout', { refreshToken }) } catch {}
+  }
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('qpique:session', (e) => {
+    const data = e.detail
+    if (data?.token) state.token = data.token
+    if (data?.refreshToken) state.refreshToken = data.refreshToken
+    if (data?.user) state.user = data.user
+  })
 }
 
 export const auth = {
@@ -69,6 +91,8 @@ export const auth = {
   isAuthenticated: computed(() => !!state.token),
   roles: computed(() => state.user?.roles || []),
   hasRole: (...roles) => roles.some(role => (state.user?.roles || []).includes(role)),
+  getToken: () => state.token,
+  getRefreshToken: () => state.refreshToken,
   login,
   register,
   fetchMe,
