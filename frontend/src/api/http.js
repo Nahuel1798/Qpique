@@ -1,6 +1,11 @@
 import axios from 'axios'
 
-export const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5210'
+// En Docker la SPA se sirve detrás de nginx, que redirige /api y /img a la API.
+// Con `same-origin` no hace falta CORS ni fijar la IP del servidor en el build.
+const configuredApiUrl = import.meta.env.VITE_API_URL
+export const API_URL = configuredApiUrl === 'same-origin'
+  ? ''
+  : (configuredApiUrl || 'http://localhost:5210')
 
 export const api = axios.create({
   baseURL: API_URL,

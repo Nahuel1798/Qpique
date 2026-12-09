@@ -1,0 +1,84 @@
+name: qpique
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: qpique-db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-Qpique}
+      POSTGRES_USER: ${POSTGRES_USER:-qpique}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-qpique_local_change_me}
+      TZ: America/Argentina/Buenos_Aires
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    restart: unless-stopped
+    networks:
+      - qpique
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: qpique-api:latest
+    container_name: qpique-api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      TZ: America/Argentina/Buenos_Aires
+      ConnectionStrings__PostgreSQL: Host=db;Port=5432;Database=${POSTGRES_DB:-Qpique};Username=${POSTGRES_USER:-qpique};Password=${POSTGRES_PASSWORD:-qpique_local_change_me}
+      Jwt__Key: ${JWT_KEY:-CAMBIAR_ESTA_CLAVE_EN_EL_ARCHIVO_ENV_0123456789}
+      Jwt__Issuer: QpiqueApi
+      Jwt__Audience: QpiqueUsuarios
+      Database__AutoMigrate: "true"
+      Swagger__Enabled: ${SWAGGER_ENABLED:-true}
+      # Usuario administrador inicial (solo se crea si no existe).
+      AdminSeed__Email: ${ADMIN_EMAIL:-admin@qpique.com}
+      AdminSeed__Password: ${ADMIN_PASSWORD:-Admin1234!}
+      AdminSeed__Nombre: ${ADMIN_NOMBRE:-Admin}
+      AdminSeed__Apellido: ${ADMIN_APELLIDO:-Qpique}
+    volumes:
+      - productos:/app/wwwroot/img/productos
+      - categorias:/app/wwwroot/img/categorias
+      - avatars:/app/wwwroot/img/avatars
+    ports:
+      # Acceso directo a la API (Swagger, cliente Android, Postman).
+      - "${API_PORT:-5210}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - qpique
+
+  web:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: same-origin
+    image: qpique-web:latest
+    container_name: qpique-web
+    ports:
+      # Único puerto que necesita el navegador: http://IP-del-servidor:8080
+      - "${WEB_PORT:-8080}:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+    networks:
+      - qpique
+
+volumes:
+  pgdata:
+  productos:
+  categorias:
+  avatars:
+
+networks:
+  qpique:
+    driver: bridge

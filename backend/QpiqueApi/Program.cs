@@ -122,14 +122,53 @@ if (swaggerEnabled)
 
 var app = builder.Build();
 
-// Roles iniciales del sistema.
+// Preparación inicial de la base de datos.
 using (var scope = app.Services.CreateScope())
 {
+    // En un contenedor la base arranca vacía: aplicar migraciones automáticamente.
+    if (builder.Configuration.GetValue("Database:AutoMigrate", false))
+    {
+        var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+        await db.Database.MigrateAsync();
+    }
+
+    // Roles iniciales del sistema.
     var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
     foreach (var role in new[] { "Administrador", "Empleado" })
     {
         if (!await roleManager.RoleExistsAsync(role))
             await roleManager.CreateAsync(new IdentityRole(role));
+    }
+
+    // Usuario administrador inicial opcional (se crea solo si no existe).
+    var adminEmail = builder.Configuration["AdminSeed:Email"];
+    var adminPassword = builder.Configuration["AdminSeed:Password"];
+    if (!string.IsNullOrWhiteSpace(adminEmail) && !string.IsNullOrWhiteSpace(adminPassword))
+    {
+        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<Usuario>>();
+        var admin = await userManager.FindByEmailAsync(adminEmail);
+
+        if (admin == null)
+        {
+            admin = new Usuario
+            {
+                Nombre = builder.Configuration["AdminSeed:Nombre"] ?? "Admin",
+                Apellido = builder.Configuration["AdminSeed:Apellido"] ?? "Qpique",
+                UserName = adminEmail,
+                Email = adminEmail,
+                EmailConfirmed = true,
+                Avatar = "/img/avatar.png"
+            };
+
+            var result = await userManager.CreateAsync(admin, adminPassword);
+            if (!result.Succeeded)
+                throw new InvalidOperationException(
+                    "No se pudo crear el administrador inicial: " +
+                    string.Join(". ", result.Errors.Select(e => e.Description)));
+        }
+
+        if (!await userManager.IsInRoleAsync(admin, "Administrador"))
+            await userManager.AddToRoleAsync(admin, "Administrador");
     }
 }
 

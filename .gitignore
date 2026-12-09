@@ -16,6 +16,9 @@ frontend/dist/
 frontend/.vite/
 *.local
 
+# Configuración local de Docker (credenciales)
+/.env
+
 # IDE / SO
 .vs/
 .vscode/

@@ -209,6 +209,22 @@ cd frontend
 npm run build   # genera frontend/dist/
 ```
 
+### 5. Docker (servidor local)
+
+La forma más simple de dejar Qpique corriendo como servidor es Docker Compose:
+levanta PostgreSQL, la API y la SPA (servida por nginx) con un solo comando.
+
+```bash
+cp .env.docker.example .env    # editar claves y contraseñas
+docker compose up -d --build
+```
+
+La aplicación queda en <http://localhost:8080> y la API en
+<http://localhost:5210>. Las migraciones y el usuario administrador inicial se crean
+automáticamente. La guía completa (acceso desde la red local, firewall, arranque
+automático en Windows, backups y migración de datos) está en
+[`DOCKER.md`](DOCKER.md).
+
 ## Configuración
 
 ### Backend (`backend/QpiqueApi/appsettings.json`)
