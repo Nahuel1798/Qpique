@@ -7,7 +7,7 @@ services:
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-Qpique}
       POSTGRES_USER: ${POSTGRES_USER:-qpique}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-qpique_local_change_me}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Configurá POSTGRES_PASSWORD en el archivo .env}
       TZ: America/Argentina/Buenos_Aires
     volumes:
       - pgdata:/var/lib/postgresql/data
@@ -31,15 +31,19 @@ services:
       ASPNETCORE_ENVIRONMENT: Production
       ASPNETCORE_URLS: http://+:8080
       TZ: America/Argentina/Buenos_Aires
-      ConnectionStrings__PostgreSQL: Host=db;Port=5432;Database=${POSTGRES_DB:-Qpique};Username=${POSTGRES_USER:-qpique};Password=${POSTGRES_PASSWORD:-qpique_local_change_me}
-      Jwt__Key: ${JWT_KEY:-CAMBIAR_ESTA_CLAVE_EN_EL_ARCHIVO_ENV_0123456789}
+      ConnectionStrings__PostgreSQL: Host=db;Port=5432;Database=${POSTGRES_DB:-Qpique};Username=${POSTGRES_USER:-qpique};Password=${POSTGRES_PASSWORD:?Configurá POSTGRES_PASSWORD en el archivo .env}
+      # Obligatorias: el contenedor no arranca sin una clave propia en .env.
+      Jwt__Key: ${JWT_KEY:?Configurá JWT_KEY en el archivo .env}
       Jwt__Issuer: QpiqueApi
       Jwt__Audience: QpiqueUsuarios
       Database__AutoMigrate: "true"
-      Swagger__Enabled: ${SWAGGER_ENABLED:-true}
+      # La API está detrás de nginx: usar la IP real del cliente para los límites.
+      ReverseProxy__Enabled: "true"
+      # Swagger queda apagado por defecto en producción.
+      Swagger__Enabled: ${SWAGGER_ENABLED:-false}
       # Usuario administrador inicial (solo se crea si no existe).
       AdminSeed__Email: ${ADMIN_EMAIL:-admin@qpique.com}
-      AdminSeed__Password: ${ADMIN_PASSWORD:-Admin1234!}
+      AdminSeed__Password: ${ADMIN_PASSWORD:?Configurá ADMIN_PASSWORD en el archivo .env}
       AdminSeed__Nombre: ${ADMIN_NOMBRE:-Admin}
       AdminSeed__Apellido: ${ADMIN_APELLIDO:-Qpique}
     volumes:

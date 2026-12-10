@@ -54,6 +54,14 @@ namespace QpiqueApi.Controllers.Api
             [FromQuery] int page = 1,
             [FromQuery] int pageSize = 6)
         {
+            page = Math.Max(1, page);
+            pageSize = Math.Clamp(pageSize, 1, 100);
+
+            cliente = cliente?.Trim();
+            if (cliente?.Length > 100) cliente = cliente[..100];
+            producto = producto?.Trim();
+            if (producto?.Length > 100) producto = producto[..100];
+
             var query = _context.Ventas
                 .Include(v => v.Cliente)
                 .Include(v => v.Detalles).ThenInclude(d => d.Producto)
@@ -115,7 +123,9 @@ namespace QpiqueApi.Controllers.Api
         /// <summary>Devuelve las ganancias de hoy, de la semana y del mes en curso.</summary>
         /// <response code="200">Totales calculados en la zona horaria de Argentina.</response>
         [HttpGet("Resumen", Name = "GetResumenGanancias")]
+        [Authorize(Roles = "Administrador")]
         [ProducesResponseType(typeof(ResumenGananciasDto), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
         public async Task<IActionResult> GetResumenGanancias()
         {
             var hoy = TimeZoneInfo.ConvertTime(DateTime.UtcNow, ZonaLocal).Date;
@@ -157,6 +167,9 @@ namespace QpiqueApi.Controllers.Api
             var metodoPago = NormalizarMetodoPago(dto.MetodoPago);
             if (metodoPago == null)
                 return BadRequest(new ErrorDto { Message = "El método de pago debe ser Efectivo, MercadoPago o Tarjeta." });
+
+            if (!await _context.Clientes.AnyAsync(c => c.Id == dto.ClienteId))
+                return BadRequest(new ErrorDto { Message = "El cliente indicado no existe." });
 
             var productoIds = dto.Detalles.Select(d => d.ProductoId).Distinct().ToList();
             var productos = await _context.Productos
@@ -282,14 +295,15 @@ namespace QpiqueApi.Controllers.Api
                 var producto = productos.First(p => p.Id == detNuevo.ProductoId);
                 producto.Stock -= detNuevo.Cantidad;
 
+                // El precio se toma del catálogo: nunca se confía en el que envía el cliente.
                 venta.Detalles.Add(new DetalleVenta
                 {
                     ProductoId = detNuevo.ProductoId,
                     Cantidad = detNuevo.Cantidad,
-                    PrecioUnitario = detNuevo.PrecioUnitario
+                    PrecioUnitario = producto.Precio
                 });
 
-                venta.Total += detNuevo.Cantidad * detNuevo.PrecioUnitario;
+                venta.Total += detNuevo.Cantidad * producto.Precio;
             }
 
             await _context.SaveChangesAsync();

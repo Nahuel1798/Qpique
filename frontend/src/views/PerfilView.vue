@@ -125,7 +125,7 @@ onBeforeUnmount(() => {
             <div class="mb-3">
               <label class="form-label" for="claveNueva">Nueva contraseña</label>
               <input id="claveNueva" v-model="clave.newPassword" type="password" class="form-control"
-                placeholder="Mínimo 6 caracteres" minlength="6" required />
+                placeholder="Mínimo 8 caracteres" minlength="8" required />
             </div>
             <button type="submit" class="btn btn-outline-primary" :disabled="guardandoClave">
               <span v-if="guardandoClave" class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>

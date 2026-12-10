@@ -7,13 +7,13 @@ computadora y accesible desde otros dispositivos de la red local.
 
 | Servicio | Imagen / build | Puerto en el host | Para qué |
 | --- | --- | --- | --- |
-| `web` | `frontend/Dockerfile` (Vite + nginx) | `8080` (`WEB_PORT`) | Interfaz de Qpique |
+| `web` | `frontend/Dockerfile` (Vite + nginx) | `80` (`WEB_PORT`) | Interfaz de Qpique en `http://qpique.local` |
 | `api` | `backend/Dockerfile` (ASP.NET Core 8) | `5210` (`API_PORT`) | Swagger, cliente Android, Postman |
 | `db` | `postgres:16-alpine` | *no expuesto* | Base de datos |
 
 nginx sirve la SPA y redirige `/api`, `/swagger`, `/health` y las imágenes subidas
 (`/img/productos`, `/img/categorias`, `/img/avatars`) a la API. Por eso el navegador
-usa **un solo origen** (`http://IP:8080`) y no hay problemas de CORS ni de IP fija.
+usa **un solo origen** (`http://qpique.local`) y no hay problemas de CORS ni de IP fija.
 
 Los datos se guardan en volúmenes de Docker:
 
@@ -23,7 +23,7 @@ Los datos se guardan en volúmenes de Docker:
 ## Requisitos
 
 - Docker Desktop para Windows con backend WSL 2 (ya instalado en esta máquina).
-- Puertos `8080` y `5210` libres (se pueden cambiar en `.env`).
+- Puertos `80` y `5210` libres (se pueden cambiar en `.env`).
 
 ## Primer arranque
 
@@ -40,17 +40,30 @@ notepad .env
 docker compose up -d --build
 ```
 
-Abrir <http://localhost:8080> e iniciar sesión con el usuario administrador definido
+Abrir <http://qpique.local> e iniciar sesión con el usuario administrador definido
 en `.env` (`ADMIN_EMAIL` / `ADMIN_PASSWORD`). Ese usuario se crea automáticamente la
 primera vez, solo si el correo no existe. Las migraciones de EF Core se aplican solas
 al arrancar la API (`Database__AutoMigrate=true`).
+
+### Nombre `qpique.local`
+
+El nombre se resuelve con una entrada en el archivo `hosts` de Windows. En esta PC ya
+está configurado:
+
+```powershell
+# Ejecutar como Administrador (solo la primera vez)
+powershell -ExecutionPolicy Bypass -File .\scripts\setup-local-domain.ps1
+```
+
+El script agrega `127.0.0.1 qpique.local`, crea la regla de firewall para el puerto 80
+y es seguro ejecutarlo varias veces (no duplica entradas).
 
 ### URLs
 
 | Recurso | URL |
 | --- | --- |
-| Aplicación web | <http://localhost:8080> |
-| Swagger | <http://localhost:5210/swagger> |
+| Aplicación web | <http://qpique.local> (o <http://localhost>) |
+| Swagger | <http://localhost:5210/swagger> (solo con `SWAGGER_ENABLED=true`) |
 | Health check | <http://localhost:5210/health> |
 
 ## Acceso desde otros dispositivos de la red
@@ -61,20 +74,38 @@ al arrancar la API (`Database__AutoMigrate=true`).
    ipconfig
    ```
 
-   Usar la IPv4 de la interfaz activa (por ejemplo `192.168.0.25`).
+   Usar la IPv4 de la interfaz activa (por ejemplo `192.168.1.37`).
 
-2. Permitir el puerto en el Firewall de Windows (ejecutar PowerShell **como
-   administrador**):
+2. Permitir el puerto en el Firewall de Windows. El script
+   `setup-local-domain.ps1` ya crea la regla del puerto 80; si querés hacerlo a mano
+   (PowerShell **como administrador**):
 
    ```powershell
-   New-NetFirewallRule -DisplayName "Qpique Web" -Direction Inbound -Protocol TCP -LocalPort 8080 -Action Allow
+   New-NetFirewallRule -DisplayName "Qpique Web (HTTP)" -Direction Inbound -Protocol TCP -LocalPort 80 -Action Allow
    New-NetFirewallRule -DisplayName "Qpique API" -Direction Inbound -Protocol TCP -LocalPort 5210 -Action Allow
    ```
 
-3. Desde el celular u otra PC: `http://192.168.0.25:8080`.
+3. Desde el celular u otra PC:
+
+   - Por IP (funciona siempre): `http://192.168.1.37`.
+   - Con el nombre, en **otra PC Windows** ejecutá como administrador:
+
+     ```powershell
+     powershell -ExecutionPolicy Bypass -File .\scripts\setup-local-domain.ps1 -ServerIP 192.168.1.37
+     ```
+
+     y luego entrá a `http://qpique.local`.
+
+   - Android/iPhone no permiten editar el archivo `hosts` sin root o un perfil de
+     configuración, así que en esos casos conviene usar la IP.
+
+> Para que `qpique.local` funcione en **todos** los dispositivos sin configurar cada
+> uno, se puede montar un DNS local (por ejemplo AdGuard Home o dnsmasq) y apuntar el
+> router a esa DNS. Es opcional.
 
 > Para que la IP no cambie, conviene reservarle una IP fija en el router (DHCP
-> reservation) o configurarla manualmente en Windows.
+> reservation) o configurarla manualmente en Windows. Si cambia, actualizá las
+> entradas de `hosts` con el nuevo valor de `-ServerIP`.
 
 ## Arranque automático
 
@@ -145,7 +176,8 @@ docker compose down
 ### Backup de la base
 
 ```powershell
-docker compose exec -T db pg_dump -U qpique -d Qpique -Fc > backup_qpique.dump
+docker compose exec -T db pg_dump -U qpique -d Qpique -Fc -f /tmp/backup_qpique.dump
+docker compose cp db:/tmp/backup_qpique.dump .\backup_qpique.dump
 ```
 
 (Reemplazar usuario/base si los cambiaste en `.env`.)
@@ -153,7 +185,8 @@ docker compose exec -T db pg_dump -U qpique -d Qpique -Fc > backup_qpique.dump
 ### Restaurar un backup
 
 ```powershell
-docker compose exec -T db pg_restore -U qpique -d Qpique --clean --if-exists < backup_qpique.dump
+docker compose cp .\backup_qpique.dump db:/tmp/backup_qpique.dump
+docker compose exec -T db pg_restore -U qpique -d Qpique --clean --if-exists /tmp/backup_qpique.dump
 ```
 
 ### Backup de imágenes subidas
@@ -175,7 +208,8 @@ pg_dump -h localhost -U postgres -d Qpique -Fc -f qpique_local.dump
 
 # Levantar Qpique con Docker y restaurar
 docker compose up -d
-docker compose exec -T db pg_restore -U qpique -d Qpique --clean --if-exists < qpique_local.dump
+docker compose cp .\qpique_local.dump db:/tmp/qpique_local.dump
+docker compose exec -T db pg_restore -U qpique -d Qpique --clean --if-exists /tmp/qpique_local.dump
 ```
 
 Las imágenes que ya existían en `backend/QpiqueApi/wwwroot/img/...` se copian a los
@@ -184,17 +218,24 @@ al repositorio, hay que copiarlas al volumen o reconstruir desde cero.
 
 ## Seguridad
 
-- Cambiá `POSTGRES_PASSWORD`, `JWT_KEY` y `ADMIN_PASSWORD` en `.env`.
+- Creá el `.env` a partir de `.env.docker.example`. `JWT_KEY` y `ADMIN_PASSWORD`
+  son obligatorias: el contenedor no arranca si falta alguna, y la API rechaza las
+  claves de ejemplo. Cambiá también `POSTGRES_PASSWORD`.
+- El `.env` contiene secretos: no lo subas al repositorio ni lo compartas.
 - La base de datos no está expuesta fuera de Docker.
+- Swagger está apagado por defecto (`SWAGGER_ENABLED=false`). Activalo solo de
+  forma temporal.
+- El frontend (nginx) aplica cabeceras de seguridad y CSP, limita los intentos de
+  login/registro/refresh por IP y oculta la versión del servidor.
 - Pensado para **red local**. Si lo vas a publicar en Internet, poné un proxy con
-  HTTPS (Caddy, Traefik o nginx con certificados) y deshabilitá Swagger
-  (`SWAGGER_ENABLED=false`).
+  HTTPS (Caddy, Traefik o nginx con certificados) y mantené Swagger deshabilitado.
 
 ## Problemas frecuentes
 
 | Síntoma | Causa / solución |
 | --- | --- |
-| `port is already allocated` | Otro proceso usa 8080 o 5210. Cambiá `WEB_PORT` / `API_PORT` en `.env`. Si ves `QpiqueApi.exe` en 5210, es la API de desarrollo (`dotnet run`): detenela antes de levantar Docker o usá otro `API_PORT`. |
+| `port is already allocated` | Otro proceso usa 80 o 5210. Cambiá `WEB_PORT` / `API_PORT` en `.env`. Si ves `QpiqueApi.exe` en 5210, es la API de desarrollo (`dotnet run`): detenela antes de levantar Docker o usá otro `API_PORT`. |
+| `qpique.local` no resuelve | Falta la entrada en el archivo `hosts` de esa PC. Ejecutá `scripts/setup-local-domain.ps1` como administrador (en el servidor con `127.0.0.1`, en otras PCs con `-ServerIP <IP-del-servidor>`). |
 | La web carga pero la API falla | Ver `docker compose logs -f api`. Si la base tardó en arrancar, el contenedor reintenta por la política `restart`. |
 | No entra desde otro dispositivo | Revisar IP, firewall y que el celular esté en la misma red. |
 | Cambié `POSTGRES_PASSWORD` y la API no conecta | La contraseña queda fijada al crear el volumen. Volvé al valor anterior, o ejecutá `docker compose down -v` (borra los datos) y volvé a levantar. |

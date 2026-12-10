@@ -85,5 +85,10 @@ $apiPort = Get-EnvValue -Key 'API_PORT' -Default '5210'
 
 Write-Host ''
 Write-Host 'Qpique está en ejecución.'
-Write-Host "  Web:     http://localhost:$webPort"
-Write-Host "  Swagger: http://localhost:$apiPort/swagger"
+if ($webPort -eq '80') {
+    Write-Host '  Web:     http://qpique.local  (o http://localhost)'
+}
+else {
+    Write-Host "  Web:     http://qpique.local:$webPort  (o http://localhost:$webPort)"
+}
+Write-Host "  API:     http://localhost:$apiPort  (Swagger solo si SWAGGER_ENABLED=true)"

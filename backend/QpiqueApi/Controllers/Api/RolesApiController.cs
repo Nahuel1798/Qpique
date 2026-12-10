@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using QpiqueApi.DTOs;
 using QpiqueApi.Models;
+using QpiqueApi.Services;
 
 namespace QpiqueApi.Controllers.Api;
 
@@ -16,17 +17,21 @@ namespace QpiqueApi.Controllers.Api;
 [Produces("application/json")]
 public class RolesApiController : ControllerBase
 {
-    private readonly UserManager<Usuario> _userManager;
+    private static readonly string[] RolesPermitidos = { "Administrador", "Empleado" };
 
-    public RolesApiController(UserManager<Usuario> userManager)
+    private readonly UserManager<Usuario> _userManager;
+    private readonly IWebHostEnvironment _env;
+
+    public RolesApiController(UserManager<Usuario> userManager, IWebHostEnvironment env)
     {
         _userManager = userManager;
+        _env = env;
     }
 
     /// <summary>Roles disponibles para los formularios.</summary>
     [HttpGet("roles", Name = "GetRolesDisponibles")]
     [ProducesResponseType(typeof(List<string>), StatusCodes.Status200OK)]
-    public IActionResult GetRoles() => Ok(new[] { "Administrador", "Empleado" });
+    public IActionResult GetRoles() => Ok(RolesPermitidos);
 
     /// <summary>Devuelve todos los usuarios, con búsqueda opcional por nombre o apellido.</summary>
     [HttpGet(Name = "GetUsuarios")]
@@ -37,7 +42,8 @@ public class RolesApiController : ControllerBase
 
         if (!string.IsNullOrWhiteSpace(searchString))
         {
-            var lowerSearch = searchString.ToLower();
+            var lowerSearch = searchString.Trim().ToLowerInvariant();
+            if (lowerSearch.Length > 100) lowerSearch = lowerSearch[..100];
             query = query.Where(u =>
                 (!string.IsNullOrEmpty(u.Nombre) && u.Nombre.ToLower().Contains(lowerSearch)) ||
                 (!string.IsNullOrEmpty(u.Apellido) && u.Apellido.ToLower().Contains(lowerSearch))
@@ -78,11 +84,15 @@ public class RolesApiController : ControllerBase
         [FromQuery] int page = 1,
         [FromQuery] int pageSize = 10)
     {
+        page = Math.Max(1, page);
+        pageSize = Math.Clamp(pageSize, 1, 100);
+
         var query = _userManager.Users.AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(searchString))
         {
-            var lowerSearch = searchString.ToLower();
+            var lowerSearch = searchString.Trim().ToLowerInvariant();
+            if (lowerSearch.Length > 100) lowerSearch = lowerSearch[..100];
             query = query.Where(u =>
                 (!string.IsNullOrEmpty(u.Nombre) && u.Nombre.ToLower().Contains(lowerSearch)) ||
                 (!string.IsNullOrEmpty(u.Apellido) && u.Apellido.ToLower().Contains(lowerSearch))
@@ -118,16 +128,27 @@ public class RolesApiController : ControllerBase
         if (usuario == null)
             return NotFound(new ErrorDto { Message = "Usuario no encontrado." });
 
-        usuario.Nombre = dto.Nombre ?? usuario.Nombre;
-        usuario.Apellido = dto.Apellido ?? usuario.Apellido;
-        usuario.Email = dto.Email;
-        usuario.UserName = dto.Email;
+        if (!RolesPermitidos.Contains(dto.NuevoRol))
+            return BadRequest(new ErrorDto { Message = "El rol indicado no es válido." });
+
+        var rolActual = (await _userManager.GetRolesAsync(usuario)).FirstOrDefault();
+
+        // No permitir quedarse sin administradores.
+        if (rolActual == "Administrador" && dto.NuevoRol != "Administrador")
+        {
+            var administradores = await _userManager.GetUsersInRoleAsync("Administrador");
+            if (administradores.Count <= 1)
+                return BadRequest(new ErrorDto { Message = "No podés quitarle el rol al último administrador." });
+        }
+
+        usuario.Nombre = string.IsNullOrWhiteSpace(dto.Nombre) ? usuario.Nombre : dto.Nombre.Trim();
+        usuario.Apellido = string.IsNullOrWhiteSpace(dto.Apellido) ? usuario.Apellido : dto.Apellido.Trim();
+        usuario.Email = dto.Email.Trim().ToLowerInvariant();
+        usuario.UserName = usuario.Email;
 
         var resultUpdate = await _userManager.UpdateAsync(usuario);
         if (!resultUpdate.Succeeded)
             return BadRequest(new ErrorDto { Message = string.Join(". ", resultUpdate.Errors.Select(e => e.Description)) });
-
-        var rolActual = (await _userManager.GetRolesAsync(usuario)).FirstOrDefault();
 
         if (rolActual != dto.NuevoRol)
         {
@@ -188,17 +209,12 @@ public class RolesApiController : ControllerBase
         if (file == null || file.Length == 0)
             return BadRequest(new ErrorDto { Message = "Debe seleccionar un archivo válido." });
 
-        if (!file.ContentType.StartsWith("image/"))
-            return BadRequest(new ErrorDto { Message = "El archivo debe ser una imagen válida." });
+        var upload = await ImageStorage.SaveAsync(_env, file, "avatars");
+        if (!upload.Success)
+            return BadRequest(new ErrorDto { Message = upload.Error! });
 
-        var carpeta = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "img", "avatars");
-        Directory.CreateDirectory(carpeta);
-
-        var nombreArchivo = $"{Guid.NewGuid()}{Path.GetExtension(file.FileName)}";
-        using var stream = new FileStream(Path.Combine(carpeta, nombreArchivo), FileMode.Create);
-        await file.CopyToAsync(stream);
-
-        usuario.Avatar = "/img/avatars/" + nombreArchivo;
+        ImageStorage.Delete(_env, usuario.Avatar);
+        usuario.Avatar = upload.RelativeUrl!;
         await _userManager.UpdateAsync(usuario);
 
         return Ok(new AvatarDto

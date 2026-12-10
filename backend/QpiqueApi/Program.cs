@@ -2,8 +2,12 @@ using System.Reflection;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Http.Features;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
@@ -11,9 +15,13 @@ using QpiqueApi.Controllers;
 using QpiqueApi.Data;
 using QpiqueApi.DTOs;
 using QpiqueApi.Models;
+using QpiqueApi.Services;
 using QpiqueApi.Swagger;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Kestrel no anuncia su versión en la cabecera Server.
+builder.WebHost.ConfigureKestrel(options => options.AddServerHeader = false);
 
 var connection = builder.Configuration.GetConnectionString("PostgreSQL")
     ?? throw new InvalidOperationException("Connection string PostgreSQL no encontrada.");
@@ -25,6 +33,18 @@ builder.Services
     {
         options.SignIn.RequireConfirmedAccount = false;
         options.User.RequireUniqueEmail = true;
+
+        // Política de contraseñas más fuerte que la predeterminada.
+        options.Password.RequiredLength = 8;
+        options.Password.RequireDigit = true;
+        options.Password.RequireLowercase = true;
+        options.Password.RequireUppercase = true;
+        options.Password.RequireNonAlphanumeric = true;
+
+        // Bloqueo progresivo ante intentos de fuerza bruta.
+        options.Lockout.AllowedForNewUsers = true;
+        options.Lockout.MaxFailedAccessAttempts = 5;
+        options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
     })
     .AddRoles<IdentityRole>()
     .AddErrorDescriber<SpanishIdentityErrorDescriber>()
@@ -32,6 +52,23 @@ builder.Services
 
 var jwtKey = builder.Configuration["Jwt:Key"]
     ?? throw new InvalidOperationException("Jwt:Key no configurada.");
+
+if (Encoding.UTF8.GetByteCount(jwtKey) < 32)
+    throw new InvalidOperationException("Jwt:Key debe tener al menos 32 bytes (256 bits).");
+
+if (!builder.Environment.IsDevelopment())
+{
+    var insecureKeys = new[]
+    {
+        "EsteEsUnTokenMuyLargoYSeguro123456789!",
+        "CAMBIAR_ESTA_CLAVE_EN_EL_ARCHIVO_ENV_0123456789",
+        "cambiar-esta-clave-larga-y-secreta-para-los-tokens-0123456789"
+    };
+
+    if (insecureKeys.Contains(jwtKey, StringComparer.Ordinal))
+        throw new InvalidOperationException(
+            "Jwt:Key usa una clave de ejemplo. Configurá una clave propia y secreta antes de usar la aplicación en producción.");
+}
 
 builder.Services
     .AddAuthentication(options =>
@@ -65,8 +102,49 @@ builder.Services.AddCors(options =>
     options.AddPolicy("Frontend", policy => policy
         .WithOrigins(frontendOrigins)
         .AllowAnyHeader()
-        .AllowAnyMethod()
-        .AllowCredentials()));
+        .AllowAnyMethod()));
+    // Nota: no se habilita AllowCredentials porque la autenticación es por JWT
+    // en la cabecera Authorization, no por cookies.
+
+// Límite de intentos para login, registro y refresh (por IP).
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+
+    options.AddPolicy("auth", httpContext =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            partitionKey: httpContext.Connection.RemoteIpAddress?.ToString() ?? "desconocida",
+            factory: _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = 10,
+                Window = TimeSpan.FromMinutes(1),
+                QueueLimit = 0,
+                AutoReplenishment = true
+            }));
+
+});
+
+// Si la API corre detrás de nginx, hay que aceptar X-Forwarded-For/Proto para
+// que los límites de tasa y los logs usen la IP real del cliente.
+var useForwardedHeaders = builder.Configuration.GetValue("ReverseProxy:Enabled", false);
+if (useForwardedHeaders)
+{
+    builder.Services.Configure<ForwardedHeadersOptions>(options =>
+    {
+        options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+        options.KnownNetworks.Clear();
+        options.KnownProxies.Clear();
+        options.ForwardLimit = 1;
+    });
+}
+
+// Tope de tamaño para formularios con imagen (coherente con nginx).
+builder.Services.Configure<FormOptions>(options =>
+{
+    options.MultipartBodyLengthLimit = ImageStorage.MaxFileSizeBytes + 1024 * 1024;
+    options.ValueLengthLimit = 1024 * 1024;
+    options.MultipartHeadersLengthLimit = 16 * 1024;
+});
 
 builder.Services.AddScoped<JwtTokenService>();
 builder.Services.AddControllers()
@@ -82,7 +160,9 @@ builder.Services.ConfigureHttpJsonOptions(options =>
     options.SerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
 });
 
-var swaggerEnabled = builder.Configuration.GetValue("Swagger:Enabled", true);
+// Swagger queda deshabilitado por defecto fuera de Development para no exponer
+// el mapa completo de la API en producción.
+var swaggerEnabled = builder.Configuration.GetValue("Swagger:Enabled", builder.Environment.IsDevelopment());
 
 if (swaggerEnabled)
 {
@@ -191,6 +271,27 @@ else
     app.UseHsts();
 }
 
+if (useForwardedHeaders)
+    app.UseForwardedHeaders();
+
+// Cabeceras de seguridad comunes para todas las respuestas de la API.
+app.Use(async (context, next) =>
+{
+    var headers = context.Response.Headers;
+    headers["X-Content-Type-Options"] = "nosniff";
+    headers["X-Frame-Options"] = "DENY";
+    headers["Referrer-Policy"] = "no-referrer";
+    headers["Permissions-Policy"] = "accelerometer=(), camera=(), geolocation=(), microphone=(), payment=()";
+    headers["Cross-Origin-Opener-Policy"] = "same-origin";
+    headers["Cross-Origin-Resource-Policy"] = "same-site";
+
+    // Las respuestas de autenticación no deben quedar en caché.
+    if (context.Request.Path.StartsWithSegments("/api/auth"))
+        headers["Cache-Control"] = "no-store";
+
+    await next();
+});
+
 if (swaggerEnabled)
 {
     app.UseSwagger();
@@ -204,8 +305,17 @@ if (swaggerEnabled)
         .ExcludeFromDescription();
 }
 
-app.UseStaticFiles();
+app.UseStaticFiles(new StaticFileOptions
+{
+    OnPrepareResponse = ctx =>
+    {
+        // Evita que el navegador interprete una imagen subida como HTML/JS.
+        ctx.Context.Response.Headers["X-Content-Type-Options"] = "nosniff";
+        ctx.Context.Response.Headers["Content-Security-Policy"] = "default-src 'none'";
+    }
+});
 app.UseCors("Frontend");
+app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();

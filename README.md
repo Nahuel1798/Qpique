@@ -219,10 +219,11 @@ cp .env.docker.example .env    # editar claves y contraseñas
 docker compose up -d --build
 ```
 
-La aplicación queda en <http://localhost:8080> y la API en
-<http://localhost:5210>. Las migraciones y el usuario administrador inicial se crean
-automáticamente. La guía completa (acceso desde la red local, firewall, arranque
-automático en Windows, backups y migración de datos) está en
+La aplicación queda en <http://qpique.local> (o <http://localhost>) y la API en
+<http://localhost:5210>. El nombre se configura con
+`scripts/setup-local-domain.ps1`. Las migraciones y el usuario administrador inicial
+se crean automáticamente. La guía completa (acceso desde la red local, firewall,
+arranque automático en Windows, backups y migración de datos) está en
 [`DOCKER.md`](DOCKER.md).
 
 ## Configuración
@@ -235,7 +236,8 @@ automático en Windows, backups y migración de datos) está en
 | `Jwt:Key` | Clave de firma del token (mínimo 32 bytes). **Cambiarla en producción.** |
 | `Jwt:Issuer` / `Jwt:Audience` | Emisor y audiencia del JWT. |
 | `Frontend:Origins` | Orígenes web permitidos por CORS (array). |
-| `Swagger:Enabled` | Habilita `/swagger` y el documento OpenAPI. |
+| `ReverseProxy:Enabled` | Usa `X-Forwarded-For/Proto` cuando la API corre detrás de nginx (Docker). |
+| `Swagger:Enabled` | Habilita `/swagger` y el documento OpenAPI. Por defecto solo en Development. |
 
 Las claves se pueden sobrescribir con variables de entorno usando `__` como
 separador. Por ejemplo: `ConnectionStrings__PostgreSQL`, `Jwt__Key` o
@@ -250,6 +252,13 @@ separador. Por ejemplo: `ConnectionStrings__PostgreSQL`, `Jwt__Key` o
 > **Seguridad:** las credenciales incluidas en `appsettings.json` son de desarrollo.
 > No las uses en producción. Configurá secretos con variables de entorno o
 > `dotnet user-secrets`.
+>
+> Medidas incluidas: contraseñas de 8+ caracteres con mayúscula, minúscula, número
+> y símbolo; bloqueo temporal tras 5 intentos fallidos; límite de intentos por IP
+> en login/registro/refresh; validación real de imágenes subidas (tamaño, formato y
+> firma binaria); cabeceras de seguridad y CSP; Swagger apagado por defecto fuera
+> de Development. En Docker, `JWT_KEY` y `ADMIN_PASSWORD` son obligatorias y las
+> claves de ejemplo hacen fallar el arranque en producción.
 
 ## Roles y permisos
 
@@ -290,18 +299,23 @@ La respuesta tiene la forma:
 {
   "token": "eyJhbGciOiJIUzI1NiIs...",
   "expiration": "2026-12-01T12:00:00Z",
+  "refreshToken": "…",
+  "refreshTokenExpiration": "2026-12-08T12:00:00Z",
   "user": { "id": "...", "nombre": "...", "roles": ["Administrador"] }
 }
 ```
 
-El token dura **24 horas**. Enviarlo en las llamadas protegidas como
-`Authorization: Bearer <token>`.
+El access token dura **15 minutos**. Cuando vence, el frontend lo renueva con
+`POST /api/auth/refresh` (el refresh token dura 7 días y rota en cada uso). Enviar
+el access token en las llamadas protegidas como `Authorization: Bearer <token>`.
 
 ### Endpoints públicos
 
 | Método | Endpoint | Descripción |
 | --- | --- | --- |
-| `POST` | `/api/auth/login` | Inicia sesión y devuelve el JWT. |
+| `POST` | `/api/auth/login` | Inicia sesión y devuelve el access token y el refresh token. |
+| `POST` | `/api/auth/refresh` | Rota el refresh token y devuelve un nuevo access token. |
+| `POST` | `/api/auth/logout` | Revoca el refresh token (cierre de sesión). |
 | `POST` | `/api/auth/register` | Registra un usuario con rol `Empleado`. |
 | `GET` | `/api/ProductosApi/Filtrados` | Catálogo paginado (`categoriaId`, `nombre`, `page`, `pageSize`). |
 | `GET` | `/api/ProductosApi/Categorias` | Lista de categorías para el catálogo. |

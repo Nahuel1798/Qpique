@@ -15,7 +15,11 @@ async function submit() {
   loading.value = true
   try {
     await auth.login({ ...form.value })
-    router.push(route.query.redirect || '/')
+    // Solo rutas internas: evita redirecciones a dominios externos.
+    const redirect = typeof route.query.redirect === 'string' && route.query.redirect.startsWith('/')
+      ? route.query.redirect
+      : '/'
+    router.push(redirect)
   } catch (err) {
     error.value = auth.errorMessage(err)
   } finally {

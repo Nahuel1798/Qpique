@@ -53,11 +53,15 @@ public class ClientesApiController : ControllerBase
         [FromQuery] int pageSize = 10,
         [FromQuery] string search = "")
     {
+        page = Math.Max(1, page);
+        pageSize = Math.Clamp(pageSize, 1, 100);
+
         var query = _context.Clientes.AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(search))
         {
-            var lowered = search.ToLower();
+            var lowered = search.Trim().ToLowerInvariant();
+            if (lowered.Length > 100) lowered = lowered[..100];
             query = query.Where(c =>
                 c.Nombre.ToLower().Contains(lowered) ||
                 c.Apellido.ToLower().Contains(lowered));
@@ -88,7 +92,8 @@ public class ClientesApiController : ControllerBase
     [ProducesResponseType(typeof(List<ClienteDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> BuscarClientes([FromQuery] string nombre)
     {
-        var filtro = nombre?.Trim().ToLower() ?? "";
+        var filtro = nombre?.Trim().ToLowerInvariant() ?? "";
+        if (filtro.Length > 100) filtro = filtro[..100];
 
         var clientes = await _context.Clientes
             .Where(c => c.Nombre.ToLower().Contains(filtro) || c.Apellido.ToLower().Contains(filtro))

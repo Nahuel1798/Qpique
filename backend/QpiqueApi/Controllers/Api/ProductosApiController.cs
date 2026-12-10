@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using QpiqueApi.Data;
 using QpiqueApi.DTOs;
 using QpiqueApi.Models;
+using QpiqueApi.Services;
 
 namespace QpiqueApi.Controllers.Api;
 
@@ -16,10 +17,12 @@ namespace QpiqueApi.Controllers.Api;
 public class ProductosApiController : ControllerBase
 {
     private readonly ApplicationDbContext _context;
+    private readonly IWebHostEnvironment _env;
 
-    public ProductosApiController(ApplicationDbContext context)
+    public ProductosApiController(ApplicationDbContext context, IWebHostEnvironment env)
     {
         _context = context;
+        _env = env;
     }
 
     /// <summary>Lista productos activos con filtros y paginado. Endpoint público.</summary>
@@ -37,6 +40,9 @@ public class ProductosApiController : ControllerBase
         [FromQuery] int page = 1,
         [FromQuery] int pageSize = 6)
     {
+        page = Math.Max(1, page);
+        pageSize = Math.Clamp(pageSize, 1, 100);
+
         var query = _context.Productos
             .Include(p => p.Categoria)
             .Where(p => !p.Estado) // Filtro borrado lógico
@@ -44,6 +50,10 @@ public class ProductosApiController : ControllerBase
 
         if (categoriaId.HasValue)
             query = query.Where(p => p.CategoriaId == categoriaId.Value);
+
+        nombre = nombre?.Trim();
+        if (nombre?.Length > 100)
+            nombre = nombre[..100];
 
         if (!string.IsNullOrWhiteSpace(nombre))
             query = query.Where(p => EF.Functions.Like(p.Nombre.ToLower(), $"%{nombre.ToLower()}%"));
@@ -170,32 +180,17 @@ public class ProductosApiController : ControllerBase
         if (productoExistente == null)
             return NotFound(new ErrorDto { Message = "Producto no encontrado." });
 
-        // Si hay una nueva imagen, borrar la anterior y guardar la nueva
+        // Si hay una nueva imagen, validarla, guardarla y borrar la anterior.
         if (nuevaImagen != null && nuevaImagen.Length > 0)
         {
-            if (!nuevaImagen.ContentType.StartsWith("image/"))
-                return BadRequest(new ErrorDto { Message = "El archivo debe ser una imagen válida." });
+            var upload = await ImageStorage.SaveAsync(_env, nuevaImagen, "productos");
+            if (!upload.Success)
+                return BadRequest(new ErrorDto { Message = upload.Error! });
 
-            if (!string.IsNullOrEmpty(productoExistente.ImagenUrl) && productoExistente.ImagenUrl != "/img/sinimagen.jpg")
-            {
-                var rutaFisica = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", productoExistente.ImagenUrl.TrimStart('/'));
-                if (System.IO.File.Exists(rutaFisica))
-                    System.IO.File.Delete(rutaFisica);
-            }
+            if (productoExistente.ImagenUrl != "/img/sinimagen.jpg")
+                ImageStorage.Delete(_env, productoExistente.ImagenUrl);
 
-            var extension = Path.GetExtension(nuevaImagen.FileName);
-            var nombreArchivo = $"{Guid.NewGuid()}{extension}";
-            var rutaCarpeta = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/img/productos");
-
-            Directory.CreateDirectory(rutaCarpeta);
-
-            var rutaCompleta = Path.Combine(rutaCarpeta, nombreArchivo);
-            using (var stream = new FileStream(rutaCompleta, FileMode.Create))
-            {
-                await nuevaImagen.CopyToAsync(stream);
-            }
-
-            productoExistente.ImagenUrl = $"/img/productos/{nombreArchivo}";
+            productoExistente.ImagenUrl = upload.RelativeUrl!;
         }
 
         productoExistente.Nombre = productoDto.Nombre;
@@ -233,17 +228,11 @@ public class ProductosApiController : ControllerBase
 
         if (imagen != null && imagen.Length > 0)
         {
-            if (!imagen.ContentType.StartsWith("image/"))
-                return BadRequest(new ErrorDto { Message = "El archivo debe ser una imagen válida." });
+            var upload = await ImageStorage.SaveAsync(_env, imagen, "productos");
+            if (!upload.Success)
+                return BadRequest(new ErrorDto { Message = upload.Error! });
 
-            var rutaCarpeta = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "img", "productos");
-            Directory.CreateDirectory(rutaCarpeta);
-
-            var nombreArchivo = $"{Guid.NewGuid()}{Path.GetExtension(imagen.FileName)}";
-            using var stream = new FileStream(Path.Combine(rutaCarpeta, nombreArchivo), FileMode.Create);
-            await imagen.CopyToAsync(stream);
-
-            productoDto.ImagenUrl = $"/img/productos/{nombreArchivo}";
+            productoDto.ImagenUrl = upload.RelativeUrl!;
         }
 
         var producto = new Producto

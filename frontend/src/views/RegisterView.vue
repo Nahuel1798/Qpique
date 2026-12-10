@@ -72,7 +72,7 @@ async function submit() {
               <label class="form-label" for="password">Contraseña</label>
               <div class="input-group">
                 <input id="password" v-model="form.password" :type="showPassword ? 'text' : 'password'"
-                  class="form-control" autocomplete="new-password" placeholder="Mínimo 6 caracteres" minlength="6" required />
+                  class="form-control" autocomplete="new-password" placeholder="Mínimo 8 caracteres" minlength="8" required />
                 <button class="btn btn-outline-secondary" type="button"
                   :aria-label="showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'"
                   @click="showPassword = !showPassword">

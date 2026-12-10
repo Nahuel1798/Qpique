@@ -5,36 +5,36 @@ namespace QpiqueApi.DTOs;
 /// <summary>Credenciales para iniciar sesión.</summary>
 public class LoginDto
 {
-    [Required, EmailAddress]
+    [Required, EmailAddress, StringLength(254)]
     public string Email { get; set; } = null!;
 
-    [Required]
+    [Required, StringLength(128)]
     public string Password { get; set; } = null!;
 }
 
 /// <summary>Datos para registrar un usuario (siempre se crea con el rol Empleado).</summary>
 public class RegisterDto
 {
-    [Required]
+    [Required, StringLength(20)]
     public string Nombre { get; set; } = null!;
 
-    [Required]
+    [Required, StringLength(20)]
     public string Apellido { get; set; } = null!;
 
-    [Required, EmailAddress]
+    [Required, EmailAddress, StringLength(254)]
     public string Email { get; set; } = null!;
 
-    [Required, MinLength(6)]
+    [Required, MinLength(8), MaxLength(128)]
     public string Password { get; set; } = null!;
 }
 
 /// <summary>Cambio de contraseña del usuario autenticado.</summary>
 public class ChangePasswordDto
 {
-    [Required]
+    [Required, StringLength(128)]
     public string CurrentPassword { get; set; } = null!;
 
-    [Required, MinLength(6)]
+    [Required, MinLength(8), MaxLength(128)]
     public string NewPassword { get; set; } = null!;
 }
 
@@ -51,13 +51,13 @@ public class AuthResponse
 /// <summary>Solicitud para renovar el access token usando un refresh token.</summary>
 public class RefreshTokenRequestDto
 {
-    [Required]
+    [Required, StringLength(256)]
     public string RefreshToken { get; set; } = null!;
 }
 
 /// <summary>Solicitud para revocar un refresh token (logout).</summary>
 public class RevokeTokenRequestDto
 {
-    [Required]
+    [Required, StringLength(256)]
     public string RefreshToken { get; set; } = null!;
 }

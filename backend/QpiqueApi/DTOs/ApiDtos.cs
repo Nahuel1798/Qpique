@@ -25,15 +25,27 @@ public class MensajeDto
 public class ProductoDto
 {
     public int Id { get; set; }
+
+    [Required, StringLength(20)]
     public string Nombre { get; set; } = "";
+
+    [StringLength(500)]
     public string? Descripcion { get; set; }
 
     /// <summary>Ruta relativa a la imagen (prefijarla con la URL base de la API).</summary>
+    [StringLength(300)]
     public string ImagenUrl { get; set; } = "/img/sinimagen.jpg";
+
+    [Range(0.01, 99_999_999.99)]
     public decimal Precio { get; set; }
+
+    [Range(0, 1_000_000)]
     public int Stock { get; set; }
+
     public bool Estado { get; set; }
     public string CategoriaNombre { get; set; } = "";
+
+    [Range(1, int.MaxValue)]
     public int CategoriaId { get; set; }
 }
 
@@ -58,7 +70,7 @@ public class CategoriaFormDto
 {
     public int Id { get; set; }
 
-    [Required]
+    [Required, StringLength(30)]
     public string Nombre { get; set; } = "";
 
     /// <summary>Archivo de imagen (parte "imagen" en POST, "Imagen" en PUT).</summary>
@@ -76,9 +88,17 @@ public class ProductoCreadoDto
 public class ClienteDto
 {
     public int Id { get; set; }
+
+    [Required, StringLength(30)]
     public string Nombre { get; set; } = "";
+
+    [Required, StringLength(30)]
     public string Apellido { get; set; } = "";
+
+    [StringLength(15)]
     public string? Telefono { get; set; }
+
+    [StringLength(30)]
     public string? Email { get; set; }
 }
 
@@ -160,11 +180,11 @@ public class DetalleCrearDto
 /// <summary>Cuerpo para crear una venta. El precio se toma del catálogo, no del cliente.</summary>
 public class VentaCrearDto
 {
-    [Required]
+    [Range(1, int.MaxValue)]
     public int ClienteId { get; set; }
 
     /// <summary>Método de pago: Efectivo, MercadoPago o Tarjeta.</summary>
-    [Required]
+    [Required, StringLength(30)]
     public string MetodoPago { get; set; } = "Efectivo";
 
     [Required]
@@ -189,7 +209,7 @@ public class DetalleActualizarDto
 public class VentaActualizarDto
 {
     /// <summary>Método de pago: Efectivo, MercadoPago o Tarjeta.</summary>
-    [Required]
+    [Required, StringLength(30)]
     public string MetodoPago { get; set; } = "Efectivo";
 
     [Required]
@@ -221,22 +241,32 @@ public class UsuarioPaginadoDto
 public class UsuarioUpdateDto
 {
     public string Id { get; set; } = "";
+
+    [StringLength(20)]
     public string? Nombre { get; set; }
+
+    [StringLength(20)]
     public string? Apellido { get; set; }
+
+    [Required, EmailAddress, StringLength(254)]
     public string Email { get; set; } = "";
+
+    [Required, StringLength(30)]
     public string NuevoRol { get; set; } = "";
 }
 
 /// <summary>Datos del perfil enviados como multipart/form-data.</summary>
 public class PerfilActualizarDto
 {
-    [Required]
+    [Required, StringLength(20)]
     public string Nombre { get; set; } = "";
 
-    [Required]
+    [Required, StringLength(20)]
     public string Apellido { get; set; } = "";
 
+    [StringLength(30)]
     public string? PhoneNumber { get; set; }
+
     public IFormFile? Avatar { get; set; }
 }
 

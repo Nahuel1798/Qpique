@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using QpiqueApi.Data;
 using QpiqueApi.DTOs;
 using QpiqueApi.Models;
+using QpiqueApi.Services;
 
 namespace QpiqueApi.Controllers.Api;
 
@@ -80,10 +81,11 @@ public class CategoriasApiController : ControllerBase
 
         if (form.Imagen != null && form.Imagen.Length > 0)
         {
-            if (!form.Imagen.ContentType.StartsWith("image/"))
-                return BadRequest(new ErrorDto { Message = "El archivo debe ser una imagen válida." });
+            var upload = await ImageStorage.SaveAsync(_env, form.Imagen, "categorias");
+            if (!upload.Success)
+                return BadRequest(new ErrorDto { Message = upload.Error! });
 
-            categoria.ImagenUrl = await GuardarImagen(form.Imagen);
+            categoria.ImagenUrl = upload.RelativeUrl!;
         }
 
         _context.Categorias.Add(categoria);
@@ -119,11 +121,12 @@ public class CategoriasApiController : ControllerBase
 
         if (form.Imagen != null && form.Imagen.Length > 0)
         {
-            if (!form.Imagen.ContentType.StartsWith("image/"))
-                return BadRequest(new ErrorDto { Message = "El archivo debe ser una imagen válida." });
+            var upload = await ImageStorage.SaveAsync(_env, form.Imagen, "categorias");
+            if (!upload.Success)
+                return BadRequest(new ErrorDto { Message = upload.Error! });
 
-            BorrarImagen(categoria.ImagenUrl);
-            categoria.ImagenUrl = await GuardarImagen(form.Imagen);
+            ImageStorage.Delete(_env, categoria.ImagenUrl);
+            categoria.ImagenUrl = upload.RelativeUrl!;
         }
 
         await _context.SaveChangesAsync();
@@ -147,7 +150,7 @@ public class CategoriasApiController : ControllerBase
         if (categoria == null)
             return NotFound(new ErrorDto { Message = "Categoría no encontrada." });
 
-        BorrarImagen(categoria.ImagenUrl);
+        ImageStorage.Delete(_env, categoria.ImagenUrl);
 
         categoria.Estado = true;
         _context.Categorias.Update(categoria);
@@ -156,29 +159,4 @@ public class CategoriasApiController : ControllerBase
         return NoContent();
     }
 
-    private async Task<string> GuardarImagen(IFormFile imagen)
-    {
-        var fileName = $"{Guid.NewGuid()}{Path.GetExtension(imagen.FileName)}";
-        var folderPath = Path.Combine(_env.WebRootPath ?? Path.Combine(Directory.GetCurrentDirectory(), "wwwroot"),
-            "img", "categorias");
-        Directory.CreateDirectory(folderPath);
-
-        using var stream = new FileStream(Path.Combine(folderPath, fileName), FileMode.Create);
-        await imagen.CopyToAsync(stream);
-
-        return $"/img/categorias/{fileName}";
-    }
-
-    private void BorrarImagen(string? imagenUrl)
-    {
-        if (string.IsNullOrEmpty(imagenUrl))
-            return;
-
-        var rutaImagen = Path.Combine(
-            _env.WebRootPath ?? Path.Combine(Directory.GetCurrentDirectory(), "wwwroot"),
-            imagenUrl.TrimStart('/').Replace('/', Path.DirectorySeparatorChar));
-
-        if (System.IO.File.Exists(rutaImagen))
-            System.IO.File.Delete(rutaImagen);
-    }
 }

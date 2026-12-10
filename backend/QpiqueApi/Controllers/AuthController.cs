@@ -1,10 +1,12 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using QpiqueApi.Data;
 using QpiqueApi.DTOs;
 using QpiqueApi.Models;
+using QpiqueApi.Services;
 
 namespace QpiqueApi.Controllers;
 
@@ -41,16 +43,31 @@ public class AuthController : ControllerBase
     /// <response code="401">Correo o contraseña incorrectos.</response>
     [HttpPost("login")]
     [AllowAnonymous]
+    [EnableRateLimiting("auth")]
     [ProducesResponseType(typeof(AuthResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status429TooManyRequests)]
     public async Task<IActionResult> Login([FromBody] LoginDto dto)
     {
-        var user = await _userManager.FindByEmailAsync(dto.Email);
+        var email = dto.Email.Trim();
+        var user = await _userManager.FindByEmailAsync(email);
+
+        // Mensaje único para no revelar si el correo existe o no.
         if (user == null)
             return Unauthorized(new ErrorDto { Message = "Correo o contraseña incorrectos." });
 
-        var result = await _signInManager.CheckPasswordSignInAsync(user, dto.Password, lockoutOnFailure: false);
+        var result = await _signInManager.CheckPasswordSignInAsync(user, dto.Password, lockoutOnFailure: true);
+
+        if (result.IsLockedOut)
+        {
+            // No distinguimos entre cuenta inexistente y cuenta bloqueada.
+            return Unauthorized(new ErrorDto
+            {
+                Message = "Correo o contraseña incorrectos, o la cuenta está bloqueada temporalmente."
+            });
+        }
+
         if (!result.Succeeded)
             return Unauthorized(new ErrorDto { Message = "Correo o contraseña incorrectos." });
 
@@ -62,19 +79,23 @@ public class AuthController : ControllerBase
     /// <response code="400">El correo ya existe o los datos no son válidos.</response>
     [HttpPost("register")]
     [AllowAnonymous]
+    [EnableRateLimiting("auth")]
     [ProducesResponseType(typeof(AuthResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status429TooManyRequests)]
     public async Task<IActionResult> Register([FromBody] RegisterDto dto)
     {
-        if (await _userManager.FindByEmailAsync(dto.Email) != null)
+        var email = dto.Email.Trim().ToLowerInvariant();
+
+        if (await _userManager.FindByEmailAsync(email) != null)
             return BadRequest(new ErrorDto { Message = "Ya existe un usuario con ese correo electrónico." });
 
         var user = new Usuario
         {
             Nombre = dto.Nombre.Trim(),
             Apellido = dto.Apellido.Trim(),
-            UserName = dto.Email.Trim(),
-            Email = dto.Email.Trim(),
+            UserName = email,
+            Email = email,
             Avatar = "/img/avatar.png"
         };
 
@@ -120,18 +141,20 @@ public class AuthController : ControllerBase
         if (user == null)
             return Unauthorized(new ErrorDto { Message = "No autorizado." });
 
-        user.Nombre = dto.Nombre;
-        user.Apellido = dto.Apellido;
+        user.Nombre = dto.Nombre.Trim();
+        user.Apellido = dto.Apellido.Trim();
 
         if (dto.PhoneNumber != null && dto.PhoneNumber != await _userManager.GetPhoneNumberAsync(user))
             await _userManager.SetPhoneNumberAsync(user, dto.PhoneNumber);
 
         if (dto.Avatar != null && dto.Avatar.Length > 0)
         {
-            if (!dto.Avatar.ContentType.StartsWith("image/"))
-                return BadRequest(new ErrorDto { Message = "El archivo debe ser una imagen válida." });
+            var upload = await ImageStorage.SaveAsync(_env, dto.Avatar, "avatars");
+            if (!upload.Success)
+                return BadRequest(new ErrorDto { Message = upload.Error! });
 
-            user.Avatar = await GuardarImagenAsync(dto.Avatar, "avatars");
+            ImageStorage.Delete(_env, user.Avatar);
+            user.Avatar = upload.RelativeUrl!;
         }
 
         var result = await _userManager.UpdateAsync(user);
@@ -147,9 +170,11 @@ public class AuthController : ControllerBase
     /// <response code="401">Refresh token inválido, vencido o revocado.</response>
     [HttpPost("refresh")]
     [AllowAnonymous]
+    [EnableRateLimiting("auth")]
     [ProducesResponseType(typeof(AuthResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status429TooManyRequests)]
     public async Task<IActionResult> Refresh([FromBody] RefreshTokenRequestDto dto)
     {
         var hash = JwtTokenService.HashToken(dto.RefreshToken);
@@ -157,8 +182,28 @@ public class AuthController : ControllerBase
             .Include(r => r.Usuario)
             .FirstOrDefaultAsync(r => r.TokenHash == hash);
 
-        if (stored == null || !stored.IsActive)
+        if (stored == null)
             return Unauthorized(new ErrorDto { Message = "Sesión inválida o vencida. Iniciá sesión nuevamente." });
+
+        if (!stored.IsActive)
+        {
+            // Si se reutiliza un token ya rotado/revocado, asumimos que pudo ser
+            // robado y cerramos todas las sesiones activas de ese usuario.
+            if (stored.ReplacedByTokenHash != null)
+            {
+                var activos = await _db.RefreshTokens
+                    .Where(r => r.UsuarioId == stored.UsuarioId && r.RevokedAt == null)
+                    .ToListAsync();
+
+                foreach (var token in activos)
+                    token.RevokedAt = DateTime.UtcNow;
+
+                if (activos.Count > 0)
+                    await _db.SaveChangesAsync();
+            }
+
+            return Unauthorized(new ErrorDto { Message = "Sesión inválida o vencida. Iniciá sesión nuevamente." });
+        }
 
         return Ok(await BuildResponseAsync(stored.Usuario, stored.TokenHash));
     }
@@ -187,6 +232,7 @@ public class AuthController : ControllerBase
     /// <response code="401">Token ausente, inválido o vencido.</response>
     [HttpPost("change-password")]
     [Authorize]
+    [EnableRateLimiting("auth")]
     [ProducesResponseType(typeof(MensajeDto), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
@@ -260,16 +306,4 @@ public class AuthController : ControllerBase
         };
     }
 
-    private async Task<string> GuardarImagenAsync(IFormFile imagen, string carpeta)
-    {
-        var rutaCarpeta = _env.WebRootPath ?? Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
-        var destino = Path.Combine(rutaCarpeta, "img", carpeta);
-        Directory.CreateDirectory(destino);
-
-        var nombreArchivo = $"{Guid.NewGuid()}{Path.GetExtension(imagen.FileName)}";
-        using var stream = new FileStream(Path.Combine(destino, nombreArchivo), FileMode.Create);
-        await imagen.CopyToAsync(stream);
-
-        return $"/img/{carpeta}/{nombreArchivo}";
-    }
 }
