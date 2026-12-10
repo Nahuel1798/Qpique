@@ -274,8 +274,8 @@ public class UsuarioCrearDto
     public string Rol { get; set; } = "Empleado";
 }
 
-/// <summary>Cuerpo para que un administrador cree un usuario con un rol.</summary>
-public class UsuarioCrearDto
+/// <summary>Datos para actualizar el perfil del usuario autenticado.</summary>
+public class PerfilActualizarDto
 {
     [Required]
     public string Nombre { get; set; } = "";
