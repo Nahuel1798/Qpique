@@ -6,6 +6,7 @@ import { auth } from '../stores/auth'
 import { useToasts } from '../composables/useToasts'
 import PageHeader from '../components/PageHeader.vue'
 import EmptyState from '../components/EmptyState.vue'
+import ProductoImagenModal from '../components/ProductoImagenModal.vue'
 import { descargarCodigoBarraProducto } from '../utils/barcode'
 
 const router = useRouter()
@@ -25,6 +26,7 @@ const modalCarrito = ref(null)
 const modalEliminar = ref(null)
 const modalEditar = ref(null)
 const inputImagen = ref(null)
+const visorImagen = ref(null)
 let instanciaCarrito = null
 let instanciaEliminar = null
 let instanciaEditar = null
@@ -322,7 +324,11 @@ onUnmounted(() => clearTimeout(debounceTimer))
       <div v-else class="row g-4">
         <div v-for="producto in productos" :key="producto.id" class="col-md-6 col-xl-4">
           <article class="card card-hover h-100" :class="{ 'border-primary': estaSeleccionado(producto.id) }">
-            <img :src="imagenProducto(producto.imagenUrl)" class="card-img-top product-image" alt="" />
+            <button type="button" class="product-image-button" :aria-label="`Ampliar imagen y ver descripción de ${producto.nombre}`"
+              @click="visorImagen?.abrir(producto)">
+              <img :src="imagenProducto(producto.imagenUrl)" class="card-img-top product-image" alt="" />
+              <span class="product-image-button__zoom"><i class="bi bi-zoom-in"></i></span>
+            </button>
             <div class="card-body d-flex flex-column">
               <div class="d-flex justify-content-between align-items-start gap-2">
                 <h3 class="card-title mb-1">{{ producto.nombre }}</h3>
@@ -509,5 +515,7 @@ onUnmounted(() => clearTimeout(debounceTimer))
         </div>
       </div>
     </div>
+
+    <ProductoImagenModal ref="visorImagen" />
   </div>
 </template>

@@ -6,6 +6,7 @@ import { auth } from '../stores/auth'
 import { useToasts } from '../composables/useToasts'
 import PageHeader from '../components/PageHeader.vue'
 import EmptyState from '../components/EmptyState.vue'
+import ProductoImagenModal from '../components/ProductoImagenModal.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -38,6 +39,7 @@ const cargandoDatos = ref(true)
 const modalSeleccionCliente = ref(null)
 const modalNuevoCliente = ref(null)
 const modalVentaExitosa = ref(null)
+const visorImagen = ref(null)
 
 let guardarCarrito = true
 let redirectTimer = null
@@ -278,7 +280,11 @@ onBeforeUnmount(() => {
         <div v-if="productos.length" class="row g-3">
           <div v-for="item in productos" :key="item.id" class="col-md-6 col-xl-4">
             <article class="card h-100">
-              <img :src="assetUrl(item.imagenUrl)" class="card-img-top product-image" alt="" />
+              <button type="button" class="product-image-button" :aria-label="`Ampliar imagen y ver descripción de ${item.nombre}`"
+                @click="visorImagen?.abrir(item)">
+                <img :src="assetUrl(item.imagenUrl)" class="card-img-top product-image" alt="" />
+                <span class="product-image-button__zoom"><i class="bi bi-zoom-in"></i></span>
+              </button>
               <div class="card-body d-flex flex-column">
                 <h3 class="card-title">{{ item.nombre }}</h3>
                 <p class="card-text small line-clamp-2 mb-2">{{ item.descripcion }}</p>
@@ -440,5 +446,7 @@ onBeforeUnmount(() => {
         </div>
       </div>
     </div>
+
+    <ProductoImagenModal ref="visorImagen" />
   </div>
 </template>
