@@ -86,11 +86,21 @@ if (typeof window !== 'undefined') {
   })
 }
 
+const isAuthenticated = computed(() => !!state.token)
+const roles = computed(() => state.user?.roles || [])
+const hasRole = (...r) => r.some(role => (state.user?.roles || []).includes(role))
+const isAdmin = computed(() => hasRole('Administrador'))
+const isStaff = computed(() => hasRole('Administrador', 'Empleado'))
+const isCliente = computed(() => hasRole('Cliente') && !hasRole('Administrador', 'Empleado'))
+
 export const auth = {
   state,
-  isAuthenticated: computed(() => !!state.token),
-  roles: computed(() => state.user?.roles || []),
-  hasRole: (...roles) => roles.some(role => (state.user?.roles || []).includes(role)),
+  isAuthenticated,
+  roles,
+  hasRole,
+  isAdmin,
+  isStaff,
+  isCliente,
   getToken: () => state.token,
   getRefreshToken: () => state.refreshToken,
   login,

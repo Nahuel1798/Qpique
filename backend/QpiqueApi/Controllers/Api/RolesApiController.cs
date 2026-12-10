@@ -31,7 +31,44 @@ public class RolesApiController : ControllerBase
     /// <summary>Roles disponibles para los formularios.</summary>
     [HttpGet("roles", Name = "GetRolesDisponibles")]
     [ProducesResponseType(typeof(List<string>), StatusCodes.Status200OK)]
-    public IActionResult GetRoles() => Ok(RolesPermitidos);
+    public IActionResult GetRoles() => Ok(new[] { "Administrador", "Empleado", "Cliente" });
+
+    /// <summary>Crea un usuario con el rol indicado (solo Administrador).</summary>
+    [HttpPost]
+    [ProducesResponseType(typeof(UsuarioDto), StatusCodes.Status201Created)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> CreateUser([FromBody] UsuarioCrearDto dto)
+    {
+        var rolesPermitidos = new[] { "Administrador", "Empleado", "Cliente" };
+        if (!rolesPermitidos.Contains(dto.Rol))
+            return BadRequest(new ErrorDto { Message = "El rol seleccionado no es válido." });
+
+        if (await _userManager.FindByEmailAsync(dto.Email) != null)
+            return BadRequest(new ErrorDto { Message = "Ya existe un usuario con ese correo electrónico." });
+
+        var user = new Usuario
+        {
+            Nombre = dto.Nombre.Trim(),
+            Apellido = dto.Apellido.Trim(),
+            UserName = dto.Email.Trim(),
+            Email = dto.Email.Trim(),
+            Avatar = "/img/avatar.png"
+        };
+
+        var result = await _userManager.CreateAsync(user, dto.Password);
+        if (!result.Succeeded)
+            return BadRequest(new ErrorDto { Message = string.Join(". ", result.Errors.Select(e => e.Description)) });
+
+        var roleResult = await _userManager.AddToRoleAsync(user, dto.Rol);
+        if (!roleResult.Succeeded)
+        {
+            await _userManager.DeleteAsync(user);
+            return BadRequest(new ErrorDto { Message = string.Join(". ", roleResult.Errors.Select(e => e.Description)) });
+        }
+
+        var creado = await ToDtoAsync(user);
+        return CreatedAtAction(nameof(GetUser), new { id = user.Id }, creado);
+    }
 
     /// <summary>Devuelve todos los usuarios, con búsqueda opcional por nombre o apellido.</summary>
     [HttpGet(Name = "GetUsuarios")]

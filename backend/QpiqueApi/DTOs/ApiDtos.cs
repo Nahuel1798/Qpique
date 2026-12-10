@@ -180,8 +180,8 @@ public class DetalleCrearDto
 /// <summary>Cuerpo para crear una venta. El precio se toma del catálogo, no del cliente.</summary>
 public class VentaCrearDto
 {
-    [Range(1, int.MaxValue)]
-    public int ClienteId { get; set; }
+    /// <summary>Cliente de la venta. Obligatorio para Admin/Empleado; los clientes compran para sí mismos.</summary>
+    public int? ClienteId { get; set; }
 
     /// <summary>Método de pago: Efectivo, MercadoPago o Tarjeta.</summary>
     [Required, StringLength(30)]
@@ -255,16 +255,34 @@ public class UsuarioUpdateDto
     public string NuevoRol { get; set; } = "";
 }
 
-/// <summary>Datos del perfil enviados como multipart/form-data.</summary>
-public class PerfilActualizarDto
+/// <summary>Cuerpo para que un administrador cree un usuario con un rol.</summary>
+public class UsuarioCrearDto
 {
-    [Required, StringLength(20)]
+    [Required]
     public string Nombre { get; set; } = "";
 
-    [Required, StringLength(20)]
+    [Required]
     public string Apellido { get; set; } = "";
 
-    [StringLength(30)]
+    [Required, EmailAddress]
+    public string Email { get; set; } = "";
+
+    [Required, MinLength(6)]
+    public string Password { get; set; } = "";
+
+    [Required]
+    public string Rol { get; set; } = "Empleado";
+}
+
+/// <summary>Cuerpo para que un administrador cree un usuario con un rol.</summary>
+public class UsuarioCrearDto
+{
+    [Required]
+    public string Nombre { get; set; } = "";
+
+    [Required]
+    public string Apellido { get; set; } = "";
+
     public string? PhoneNumber { get; set; }
 
     public IFormFile? Avatar { get; set; }

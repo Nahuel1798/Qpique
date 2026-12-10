@@ -14,6 +14,8 @@ const misRoles = ref([])
 
 const cargando = ref(true)
 const usuarioEdit = reactive({ id: '', nombre: '', apellido: '', email: '', nuevoRol: '' })
+const usuarioNuevo = reactive({ nombre: '', apellido: '', email: '', password: '', rol: 'Empleado' })
+const creando = ref(false)
 const usuarioAvatar = ref(null)
 const usuarioEliminar = ref(null)
 const selectedFile = ref(null)
@@ -27,7 +29,8 @@ const totalPages = computed(() => Math.max(1, Math.ceil(total.value / pageSize.v
 const modalEditarRef = ref(null)
 const modalAvatarRef = ref(null)
 const modalEliminarRef = ref(null)
-let modalEditar, modalAvatar, modalEliminar
+const modalCrearRef = ref(null)
+let modalEditar, modalAvatar, modalEliminar, modalCrear
 
 function limpiarPreview() {
   if (avatarPreview.value?.startsWith('blob:')) URL.revokeObjectURL(avatarPreview.value)
@@ -165,6 +168,41 @@ function cerrarEliminar() {
   usuarioEliminar.value = null
 }
 
+function abrirCrear() {
+  Object.assign(usuarioNuevo, { nombre: '', apellido: '', email: '', password: '', rol: 'Empleado' })
+  modalCrear?.show()
+}
+
+function cerrarCrear() {
+  modalCrear?.hide()
+  Object.assign(usuarioNuevo, { nombre: '', apellido: '', email: '', password: '', rol: 'Empleado' })
+}
+
+async function crearUsuario() {
+  if (creando.value) return
+  if (!usuarioNuevo.nombre.trim() || !usuarioNuevo.apellido.trim() || !usuarioNuevo.email.trim() || !usuarioNuevo.password) {
+    toast.error('Completá todos los campos obligatorios.')
+    return
+  }
+  creando.value = true
+  try {
+    await api.post('/api/RolesApi', {
+      nombre: usuarioNuevo.nombre.trim(),
+      apellido: usuarioNuevo.apellido.trim(),
+      email: usuarioNuevo.email.trim(),
+      password: usuarioNuevo.password,
+      rol: usuarioNuevo.rol
+    })
+    cerrarCrear()
+    await traerUsuarios()
+    toast.success('Usuario creado correctamente.')
+  } catch (err) {
+    toast.error(errorMessage(err))
+  } finally {
+    creando.value = false
+  }
+}
+
 async function eliminarUsuario() {
   if (!usuarioEliminar.value) return
   try {
@@ -182,6 +220,7 @@ onMounted(async () => {
     modalEditar = new window.bootstrap.Modal(modalEditarRef.value)
     modalAvatar = new window.bootstrap.Modal(modalAvatarRef.value)
     modalEliminar = new window.bootstrap.Modal(modalEliminarRef.value)
+    modalCrear = new window.bootstrap.Modal(modalCrearRef.value)
   }
   await traerUsuarios()
   try {
@@ -203,6 +242,7 @@ onBeforeUnmount(() => {
   modalEditar?.dispose()
   modalAvatar?.dispose()
   modalEliminar?.dispose()
+  modalCrear?.dispose()
 })
 </script>
 
@@ -212,6 +252,9 @@ onBeforeUnmount(() => {
       subtitle="Gestioná cuentas, permisos y avatares del equipo.">
       <template #actions>
         <span v-if="misRoles.length" class="badge-soft">{{ misRoles.join(', ') }}</span>
+        <button type="button" class="btn btn-primary" @click="abrirCrear">
+          <i class="bi bi-person-plus me-1"></i> Nuevo usuario
+        </button>
       </template>
     </PageHeader>
 
@@ -267,6 +310,54 @@ onBeforeUnmount(() => {
         </ul>
       </nav>
     </section>
+
+    <!-- Crear usuario -->
+    <div ref="modalCrearRef" class="modal fade" tabindex="-1" aria-labelledby="modalCrearUsuarioLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <form @submit.prevent="crearUsuario">
+            <div class="modal-header">
+              <h5 id="modalCrearUsuarioLabel" class="modal-title"><i class="bi bi-person-plus me-2"></i>Nuevo usuario</h5>
+              <button type="button" class="btn-close" aria-label="Cerrar" @click="cerrarCrear"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label" for="crearNombre">Nombre</label>
+                  <input id="crearNombre" v-model="usuarioNuevo.nombre" class="form-control" required maxlength="20" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="crearApellido">Apellido</label>
+                  <input id="crearApellido" v-model="usuarioNuevo.apellido" class="form-control" required maxlength="20" />
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="crearEmail">Correo electrónico</label>
+                  <input id="crearEmail" v-model="usuarioNuevo.email" type="email" class="form-control" required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="crearPassword">Contraseña</label>
+                  <input id="crearPassword" v-model="usuarioNuevo.password" type="password" class="form-control" minlength="6" required />
+                  <div class="form-text">Mínimo 6 caracteres.</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="crearRol">Rol</label>
+                  <select id="crearRol" v-model="usuarioNuevo.rol" class="form-select" required>
+                    <option v-for="rol in rolesDisponibles" :key="rol" :value="rol">{{ rol }}</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-outline-secondary" @click="cerrarCrear">Cancelar</button>
+              <button type="submit" class="btn btn-primary" :disabled="creando">
+                <span v-if="creando" class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+                Crear usuario
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
 
     <!-- Editar usuario -->
     <div ref="modalEditarRef" class="modal fade" tabindex="-1" aria-labelledby="modalEditarUsuarioLabel" aria-hidden="true">

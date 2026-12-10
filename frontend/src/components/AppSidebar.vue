@@ -24,16 +24,18 @@ defineEmits(['close'])
     </div>
 
     <nav class="sidebar-nav">
-      <p class="sidebar-label">Gestión</p>
-      <RouterLink class="nav-link" to="/productos" @click="$emit('close')">
-        <i class="bi bi-box-seam"></i>Productos
-      </RouterLink>
-      <RouterLink class="nav-link" to="/ventas" @click="$emit('close')">
-        <i class="bi bi-cart-check"></i>Ventas
-      </RouterLink>
-      <RouterLink class="nav-link" to="/clientes" @click="$emit('close')">
-        <i class="bi bi-people"></i>Clientes
-      </RouterLink>
+      <template v-if="auth.isStaff.value">
+        <p class="sidebar-label">Gestión</p>
+        <RouterLink class="nav-link" to="/productos" @click="$emit('close')">
+          <i class="bi bi-box-seam"></i>Productos
+        </RouterLink>
+        <RouterLink class="nav-link" to="/ventas" @click="$emit('close')">
+          <i class="bi bi-cart-check"></i>Ventas
+        </RouterLink>
+        <RouterLink class="nav-link" to="/clientes" @click="$emit('close')">
+          <i class="bi bi-people"></i>Clientes
+        </RouterLink>
+      </template>
 
       <template v-if="auth.hasRole('Administrador')">
         <p class="sidebar-label">Administración</p>
@@ -45,6 +47,16 @@ defineEmits(['close'])
         </RouterLink>
         <RouterLink class="nav-link" to="/ventas/ganancias" @click="$emit('close')">
           <i class="bi bi-graph-up-arrow"></i>Ganancias
+        </RouterLink>
+      </template>
+
+      <template v-if="auth.isCliente.value">
+        <p class="sidebar-label">Mi cuenta</p>
+        <RouterLink class="nav-link" to="/productos" @click="$emit('close')">
+          <i class="bi bi-shop"></i>Tienda
+        </RouterLink>
+        <RouterLink class="nav-link" to="/mis-compras" @click="$emit('close')">
+          <i class="bi bi-bag-check"></i>Mis compras
         </RouterLink>
       </template>
 

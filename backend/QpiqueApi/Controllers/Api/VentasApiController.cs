@@ -14,7 +14,7 @@ namespace QpiqueApi.Controllers.Api
     [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles = "Administrador, Empleado")]
+    [Authorize]
     [Produces("application/json")]
     public class VentasApiController : ControllerBase
     {
@@ -40,10 +40,59 @@ namespace QpiqueApi.Controllers.Api
             _context = context;
         }
 
+        private bool EsGestion() => User.IsInRole("Administrador") || User.IsInRole("Empleado");
+
+        private async Task<Cliente?> ObtenerOCrearClienteParaUsuarioActualAsync()
+        {
+            var email = User.FindFirstValue(ClaimTypes.Email);
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (string.IsNullOrWhiteSpace(email) && string.IsNullOrWhiteSpace(userId)) return null;
+
+            var emailNormalizado = (email ?? "").Trim().ToLower();
+            Cliente? cliente = null;
+            if (!string.IsNullOrEmpty(emailNormalizado))
+                cliente = await _context.Clientes.FirstOrDefaultAsync(c => c.Email.ToLower() == emailNormalizado);
+
+            Usuario? usuario = null;
+            if (!string.IsNullOrWhiteSpace(userId))
+                usuario = await _context.Usuarios.FirstOrDefaultAsync(u => u.Id == userId);
+            else if (!string.IsNullOrEmpty(emailNormalizado))
+                usuario = await _context.Usuarios.FirstOrDefaultAsync(u => u.Email != null && u.Email.ToLower() == emailNormalizado);
+
+            if (cliente != null)
+            {
+                var cambio = false;
+                if (string.IsNullOrWhiteSpace(cliente.Nombre) && !string.IsNullOrWhiteSpace(usuario?.Nombre)) { cliente.Nombre = usuario!.Nombre; cambio = true; }
+                if (string.IsNullOrWhiteSpace(cliente.Apellido) && !string.IsNullOrWhiteSpace(usuario?.Apellido)) { cliente.Apellido = usuario!.Apellido; cambio = true; }
+                if (string.IsNullOrWhiteSpace(cliente.Telefono) && !string.IsNullOrWhiteSpace(usuario?.PhoneNumber)) { cliente.Telefono = usuario!.PhoneNumber!; cambio = true; }
+                if (cambio) await _context.SaveChangesAsync();
+                return cliente;
+            }
+
+            var nombre = (usuario?.Nombre ?? "Cliente").Trim();
+            var apellido = (usuario?.Apellido ?? "Online").Trim();
+            var telefono = (usuario?.PhoneNumber ?? "").Trim();
+            var correo = (usuario?.Email ?? email ?? "").Trim();
+            if (string.IsNullOrWhiteSpace(correo)) return null;
+
+            cliente = new Cliente
+            {
+                Nombre = string.IsNullOrWhiteSpace(nombre) ? "Cliente" : nombre,
+                Apellido = string.IsNullOrWhiteSpace(apellido) ? "Online" : apellido,
+                Telefono = telefono,
+                Email = correo
+            };
+
+            _context.Clientes.Add(cliente);
+            await _context.SaveChangesAsync();
+            return cliente;
+        }
+
         /// <summary>Lista ventas con filtros y paginado.</summary>
         /// <remarks>Las fechas se interpretan como días calendario de Argentina (America/Argentina/Buenos_Aires). Enviarlas en formato ISO 8601, por ejemplo <c>2026-11-28</c>.</remarks>
         /// <response code="200">Objeto con <c>total</c> y <c>ventas</c>.</response>
         [HttpGet("Filtradas", Name = "GetVentasFiltradas")]
+        [Authorize(Roles = "Administrador, Empleado")]
         [ProducesResponseType(typeof(VentaPaginadaDto), StatusCodes.Status200OK)]
         public async Task<IActionResult> GetVentasFiltradas(
             [FromQuery] string? cliente,
@@ -112,7 +161,7 @@ namespace QpiqueApi.Controllers.Api
                         ProductoNombre = d.Producto != null ? d.Producto.Nombre : "",
                         Cantidad = d.Cantidad,
                         PrecioUnitario = d.PrecioUnitario,
-                        ImagenUrl = d.Producto.ImagenUrl
+                        ImagenUrl = d.Producto != null ? d.Producto.ImagenUrl : null
                     }).ToList()
                 })
                 .ToListAsync();
@@ -152,8 +201,49 @@ namespace QpiqueApi.Controllers.Api
             });
         }
 
+        /// <summary>Devuelve las compras del cliente autenticado.</summary>
+        [HttpGet("MisCompras", Name = "GetMisCompras")]
+        [Authorize(Roles = "Cliente")]
+        [ProducesResponseType(typeof(VentaPaginadaDto), StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetMisCompras([FromQuery] int page = 1, [FromQuery] int pageSize = 10)
+        {
+            var email = User.FindFirstValue(ClaimTypes.Email)?.Trim().ToLower();
+            if (string.IsNullOrEmpty(email))
+                return Ok(new VentaPaginadaDto { Total = 0, Ventas = new List<VentaResumenDto>() });
+
+            var query = _context.Ventas
+                .Include(v => v.Cliente)
+                .Include(v => v.Detalles).ThenInclude(d => d.Producto)
+                .Where(v => v.Cliente != null && v.Cliente.Email.ToLower() == email);
+
+            var total = await query.CountAsync();
+            var ventas = await query
+                .OrderByDescending(v => v.Fecha)
+                .Skip((Math.Max(page, 1) - 1) * pageSize)
+                .Take(pageSize)
+                .Select(v => new VentaResumenDto
+                {
+                    Id = v.Id,
+                    Fecha = v.Fecha,
+                    ClienteNombre = v.Cliente != null ? v.Cliente.Nombre : "",
+                    Total = v.Total,
+                    MetodoPago = v.MetodoPago,
+                    Detalles = v.Detalles.Select(d => new DetalleVentaDto
+                    {
+                        ProductoId = d.ProductoId,
+                        ProductoNombre = d.Producto != null ? d.Producto.Nombre : "",
+                        Cantidad = d.Cantidad,
+                        PrecioUnitario = d.PrecioUnitario,
+                        ImagenUrl = d.Producto != null ? d.Producto.ImagenUrl : null
+                    }).ToList()
+                })
+                .ToListAsync();
+
+            return Ok(new VentaPaginadaDto { Total = total, Ventas = ventas });
+        }
+
         /// <summary>Crea una venta, descuenta el stock y calcula el total desde el catálogo.</summary>
-        /// <remarks>El precio unitario NO se recibe del cliente: se toma de <c>Producto.Precio</c>.</remarks>
+        /// <remarks>El precio unitario NO se recibe del cliente: se toma de <c>Producto.Precio</c>. Los clientes compran para sí mismos; el personal puede registrar ventas para cualquier cliente.</remarks>
         /// <response code="200">Venta creada con su total.</response>
         /// <response code="400">Sin productos, productos inexistentes o stock insuficiente.</response>
         [HttpPost(Name = "PostVenta")]
@@ -190,10 +280,28 @@ namespace QpiqueApi.Controllers.Api
                     return BadRequest(new ErrorDto { Message = $"Stock insuficiente para el producto {producto.Nombre}." });
             }
 
+            int clienteId;
+            if (EsGestion())
+            {
+                if (!dto.ClienteId.HasValue || dto.ClienteId.Value <= 0)
+                    return BadRequest(new ErrorDto { Message = "Debe seleccionar un cliente." });
+                clienteId = dto.ClienteId.Value;
+                var existeCliente = await _context.Clientes.AnyAsync(c => c.Id == clienteId);
+                if (!existeCliente)
+                    return BadRequest(new ErrorDto { Message = "El cliente seleccionado no existe." });
+            }
+            else
+            {
+                var cliente = await ObtenerOCrearClienteParaUsuarioActualAsync();
+                if (cliente == null)
+                    return BadRequest(new ErrorDto { Message = "No se pudo identificar al cliente de la cuenta." });
+                clienteId = cliente.Id;
+            }
+
             // Crear venta
             var venta = new Venta
             {
-                ClienteId = dto.ClienteId,
+                ClienteId = clienteId,
                 Fecha = DateTime.UtcNow,
                 Total = 0,
                 MetodoPago = metodoPago,
@@ -227,6 +335,7 @@ namespace QpiqueApi.Controllers.Api
         /// <summary>Modifica los productos de una venta, recalculando el total y ajustando el stock.</summary>
         /// <remarks>El precio unitario de cada detalle sí se recibe del cliente en este endpoint.</remarks>
         [HttpPut("{id}", Name = "PutVenta")]
+        [Authorize(Roles = "Administrador, Empleado")]
         [ProducesResponseType(typeof(VentaActualizadaDto), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -313,6 +422,7 @@ namespace QpiqueApi.Controllers.Api
 
         /// <summary>Elimina una venta y devuelve el stock de sus productos.</summary>
         [HttpDelete("{id}", Name = "DeleteVenta")]
+        [Authorize(Roles = "Administrador, Empleado")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> DeleteVenta(int id)

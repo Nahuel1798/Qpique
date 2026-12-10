@@ -14,6 +14,7 @@ backend/QpiqueApi/wwwroot/img/avatars/*
 frontend/node_modules/
 frontend/dist/
 frontend/.vite/
+frontend/.env
 *.local
 
 # Configuración local de Docker (credenciales)

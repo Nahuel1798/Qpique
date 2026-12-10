@@ -214,7 +214,7 @@ using (var scope = app.Services.CreateScope())
 
     // Roles iniciales del sistema.
     var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
-    foreach (var role in new[] { "Administrador", "Empleado" })
+    foreach (var role in new[] { "Administrador", "Empleado", "Cliente" })
     {
         if (!await roleManager.RoleExistsAsync(role))
             await roleManager.CreateAsync(new IdentityRole(role));

@@ -62,6 +62,8 @@ y se comunican por HTTP:
 
 - Inicio con carrusel y secciones informativas.
 - Catálogo de productos con filtros por categoría, búsqueda y paginación.
+- Carrito y compra online en dos pasos: confirmación del pedido, elección del
+  método de pago (Mercado Pago o tarjeta) y envío del resumen por WhatsApp.
 - Páginas de **Nosotros** y **Contacto**.
 - Registro e inicio de sesión.
 
@@ -248,6 +250,7 @@ separador. Por ejemplo: `ConnectionStrings__PostgreSQL`, `Jwt__Key` o
 | Variable | Descripción |
 | --- | --- |
 | `VITE_API_URL` | URL base del backend. Por defecto `http://localhost:5210`. |
+| `VITE_WHATSAPP_NUMBER` | Número que recibe los pedidos por WhatsApp, solo dígitos y con código de país (ej. `5492664123456`). Si no se configura, se oculta la opción de enviar el pedido. |
 
 > **Seguridad:** las credenciales incluidas en `appsettings.json` son de desarrollo.
 > No las uses en producción. Configurá secretos con variables de entorno o

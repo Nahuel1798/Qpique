@@ -74,7 +74,7 @@ public class AuthController : ControllerBase
         return Ok(await BuildResponseAsync(user));
     }
 
-    /// <summary>Registra un usuario nuevo con el rol <c>Empleado</c>.</summary>
+    /// <summary>Registra un usuario nuevo con el rol <c>Cliente</c> para comprar en la tienda online.</summary>
     /// <response code="200">Token y datos del usuario creado.</response>
     /// <response code="400">El correo ya existe o los datos no son válidos.</response>
     [HttpPost("register")]
@@ -103,8 +103,8 @@ public class AuthController : ControllerBase
         if (!result.Succeeded)
             return BadRequest(new ErrorDto { Message = string.Join(". ", result.Errors.Select(e => e.Description)) });
 
-        // Todo usuario nuevo entra como Empleado; un administrador puede cambiar el rol.
-        await _userManager.AddToRoleAsync(user, "Empleado");
+        // Todo usuario nuevo entra como Cliente; un administrador puede asignarle otro rol.
+        await _userManager.AddToRoleAsync(user, "Cliente");
 
         return Ok(await BuildResponseAsync(user));
     }

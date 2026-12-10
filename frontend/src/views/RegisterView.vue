@@ -37,14 +37,14 @@ async function submit() {
     <aside class="auth-aside" aria-hidden="true">
       <div class="auth-aside__brand"><i class="bi bi-water fs-4"></i> Qpique</div>
       <h2>Sumate a la comunidad Qpique.</h2>
-      <p>Creá tu cuenta para acceder al catálogo completo y revisar tus compras cuando quieras.</p>
+      <p>Creá tu cuenta para comprar online, armar tu carrito y consultar el historial de tus compras cuando quieras.</p>
     </aside>
 
     <section class="auth-form">
       <div class="auth-form__inner">
         <span class="eyebrow">Comenzá acá</span>
         <h1>Crear cuenta</h1>
-        <p class="text-muted mb-4">Completá tus datos para registrarte.</p>
+        <p class="text-muted mb-4">Completá tus datos para registrarte y empezar a comprar online.</p>
 
         <div v-if="error" class="alert alert-danger d-flex align-items-start gap-2" role="alert">
           <i class="bi bi-exclamation-circle-fill mt-1"></i>

@@ -1,13 +1,18 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { api, assetUrl, errorMessage } from '../api/http'
+import { auth } from '../stores/auth'
 import { useToasts } from '../composables/useToasts'
 import PageHeader from '../components/PageHeader.vue'
 import EmptyState from '../components/EmptyState.vue'
 
+const route = useRoute()
 const router = useRouter()
 const toast = useToasts()
+
+const esStaff = computed(() => auth.isStaff.value)
+const esCompraCliente = computed(() => !esStaff.value)
 
 const productos = ref([])
 const clientes = ref([])
@@ -98,6 +103,7 @@ async function actualizarProductos() {
 }
 
 async function cargarClientes() {
+  if (!esStaff.value) return
   try {
     const { data } = await api.get('/api/ClientesApi')
     clientes.value = Array.isArray(data) ? data : []
@@ -147,25 +153,38 @@ async function crearClienteDesdeModal() {
   }
 }
 
-function irAlListado() { router.push('/ventas') }
+function irAlListado() { router.push(esStaff.value ? '/ventas' : '/mis-compras') }
+
+// El cliente confirma el pedido y pasa a elegir el método de pago en una vista aparte.
+function confirmarCompra() {
+  if (!cantidadValida()) {
+    toast.error('Hay productos con cantidades inválidas.')
+    return
+  }
+  guardarCarrito = true
+  guardarSession()
+  router.push({ name: 'pago' })
+}
 
 async function confirmarVenta() {
   if (!cantidadValida()) {
     toast.error('Hay productos con cantidades inválidas.')
     return
   }
-  if (!clienteSeleccionadoId.value) {
+  if (esStaff.value && !clienteSeleccionadoId.value) {
     toast.error('Seleccioná un cliente para continuar.')
     return
   }
 
   cargando.value = true
   try {
-    await api.post('/api/VentasApi', {
-      clienteId: clienteSeleccionadoId.value,
+    const payload = {
       metodoPago: metodoPago.value,
       detalles: productos.value.map(p => ({ productoId: p.id, cantidad: p.cantidad }))
-    })
+    }
+    if (esStaff.value) payload.clienteId = clienteSeleccionadoId.value
+
+    await api.post('/api/VentasApi', payload)
     guardarCarrito = false
     sessionStorage.removeItem('productosVenta')
     productos.value = []
@@ -178,7 +197,7 @@ async function confirmarVenta() {
     }
   } catch (err) {
     console.error(err)
-    toast.error(`Error al realizar la venta: ${errorMessage(err)}`)
+    toast.error(`Error al realizar la compra: ${errorMessage(err)}`)
   } finally {
     cargando.value = false
   }
@@ -209,8 +228,9 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="stack-lg">
-    <PageHeader eyebrow="Operaciones" title="Confirmar venta" icon="bi bi-cart-check"
-      subtitle="Revisá los productos, elegí el cliente y confirmá la operación.">
+    <PageHeader :eyebrow="esStaff ? 'Operaciones' : 'Tienda online'" :title="esStaff ? 'Confirmar venta' : 'Finalizar compra'"
+      icon="bi bi-cart-check"
+      :subtitle="esStaff ? 'Revisá los productos, elegí el cliente y confirmá la operación.' : 'Revisá tu pedido y confirmá la compra. Después elegirás cómo pagar.'">
       <template #actions>
         <RouterLink to="/productos" class="btn btn-outline-secondary">
           <i class="bi bi-arrow-left me-1"></i> Volver a productos
@@ -226,13 +246,20 @@ onBeforeUnmount(() => {
     <template v-else>
       <section class="panel">
         <div class="row g-3 align-items-end mb-4">
-          <div class="col-md">
+          <div v-if="esStaff" class="col-md">
             <label class="form-label" for="clienteSeleccionado">Cliente</label>
             <input id="clienteSeleccionado" type="text" readonly class="form-control fw-semibold"
               :value="clienteSeleccionado ? `${clienteSeleccionado.nombre} ${clienteSeleccionado.apellido}` : ''"
               placeholder="Ningún cliente seleccionado" />
           </div>
-          <div class="col-md-4">
+          <div v-else class="col-md">
+            <label class="form-label">Comprando como</label>
+            <div class="form-control bg-light fw-semibold">
+              {{ auth.state.user?.nombre }} {{ auth.state.user?.apellido }}
+              <span class="text-muted fw-normal small ms-2">{{ auth.state.user?.email }}</span>
+            </div>
+          </div>
+          <div v-if="esStaff" class="col-md-4">
             <label class="form-label" for="metodoPago">Método de pago</label>
             <select id="metodoPago" v-model="metodoPago" class="form-select">
               <option v-for="metodo in metodosPago" :key="metodo.value" :value="metodo.value">
@@ -240,7 +267,7 @@ onBeforeUnmount(() => {
               </option>
             </select>
           </div>
-          <div class="col-md-auto">
+          <div v-if="esStaff" class="col-md-auto">
             <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal"
               data-bs-target="#modalSeleccionCliente">
               <i class="bi bi-person-plus me-1"></i> Seleccionar cliente
@@ -287,11 +314,11 @@ onBeforeUnmount(() => {
         <div v-if="productos.length" class="divider"></div>
         <div v-if="productos.length" class="d-flex flex-wrap justify-content-between align-items-center gap-3">
           <div class="fs-5">Total de la venta: <span class="amount fs-3">${{ money(totalVenta) }}</span></div>
-          <button type="button" class="btn btn-success btn-lg" :disabled="!clienteSeleccionadoId || !cantidadValida() || cargando"
-            @click="confirmarVenta">
+          <button type="button" class="btn btn-success btn-lg" :disabled="(esStaff && !clienteSeleccionadoId) || !cantidadValida() || cargando"
+            @click="esCompraCliente ? confirmarCompra() : confirmarVenta()">
             <span v-if="cargando" class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
             <i v-else class="bi bi-check2-circle me-1"></i>
-            Confirmar venta
+            {{ esStaff ? 'Confirmar venta' : 'Confirmar compra' }}
           </button>
         </div>
       </section>
@@ -407,8 +434,8 @@ onBeforeUnmount(() => {
             <span class="feature-card__icon icon-success-lg mx-auto mb-3">
               <i class="bi bi-check2-circle"></i>
             </span>
-            <h2 id="modalVentaExitosaLabel" class="h4">Venta registrada</h2>
-            <p class="text-muted mb-0">La venta se guardó correctamente. Redirigiendo al listado...</p>
+            <h2 id="modalVentaExitosaLabel" class="h4">{{ esStaff ? 'Venta registrada' : '¡Compra confirmada!' }}</h2>
+            <p class="text-muted mb-0">{{ esStaff ? 'La venta se guardó correctamente. Redirigiendo al listado...' : 'Tu pedido fue registrado correctamente. Te mostramos tus compras...' }}</p>
           </div>
         </div>
       </div>

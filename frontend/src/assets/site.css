@@ -1236,6 +1236,26 @@ a:hover {
   object-fit: cover;
 }
 
+.payment-option {
+  cursor: pointer;
+  border-color: var(--qp-line);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.payment-option:hover {
+  border-color: #b9cdf7;
+}
+
+.payment-option.is-selected {
+  border-color: var(--qp-brand);
+  box-shadow: 0 0 0 0.2rem rgba(29, 78, 216, 0.12);
+}
+
+.payment-option:focus-within {
+  outline: 3px solid rgba(29, 78, 216, 0.35);
+  outline-offset: 2px;
+}
+
 .cart-fab {
   position: fixed;
   right: 1.75rem;

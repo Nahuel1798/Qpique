@@ -36,6 +36,9 @@ const totalVenta = computed(() =>
 )
 const estaLogueado = computed(() => auth.isAuthenticated.value)
 const esAdmin = computed(() => auth.hasRole('Administrador'))
+const esStaff = computed(() => auth.isStaff.value)
+const esCliente = computed(() => auth.isCliente.value)
+const puedeComprar = computed(() => !auth.isAuthenticated.value || auth.isCliente.value || auth.isStaff.value)
 
 function mostrarError(mensaje) { toast.error(mensaje) }
 function mostrarExito(mensaje) { toast.success(mensaje) }
@@ -256,7 +259,11 @@ function irACrearVenta() {
   }
   guardarSession()
   cerrarModalCarrito()
-  router.push('/ventas/nueva')
+  if (!auth.isAuthenticated.value) {
+    router.push({ name: 'login', query: { redirect: '/comprar' } })
+    return
+  }
+  router.push(auth.isStaff.value ? '/ventas/nueva' : '/comprar')
 }
 
 onMounted(() => {
@@ -272,7 +279,7 @@ onUnmounted(() => clearTimeout(debounceTimer))
 <template>
   <div class="stack-lg">
     <PageHeader eyebrow="Catálogo" title="Productos" icon="bi bi-box-seam"
-      subtitle="Explorá el catálogo, gestioná el stock y armá una venta.">
+      :subtitle="esStaff ? 'Explorá el catálogo, gestioná el stock y armá una venta.' : 'Explorá nuestro catálogo y armá tu pedido online.'">
       <template #actions>
         <RouterLink v-if="esAdmin" to="/productos/nuevo" class="btn btn-primary">
           <i class="bi bi-plus-lg me-1"></i> Nuevo producto
@@ -341,11 +348,11 @@ onUnmounted(() => clearTimeout(debounceTimer))
                 </button>
               </div>
 
-              <button v-if="estaLogueado" type="button" class="btn mt-auto w-100"
-                :class="estaSeleccionado(producto.id) ? 'btn-outline-danger' : 'btn-outline-primary'"
+              <button type="button" class="btn mt-auto w-100"
+                :class="estaSeleccionado(producto.id) ? 'btn-outline-danger' : 'btn-primary'"
                 :disabled="producto.stock === 0" @click="toggleSeleccion(producto)">
                 <i class="bi me-1" :class="estaSeleccionado(producto.id) ? 'bi-x-circle' : 'bi-cart-plus'"></i>
-                {{ estaSeleccionado(producto.id) ? 'Quitar del carrito' : 'Agregar al carrito' }}
+                {{ estaSeleccionado(producto.id) ? 'Quitar del carrito' : (producto.stock === 0 ? 'Sin stock' : 'Agregar al carrito') }}
               </button>
             </div>
           </article>
@@ -367,7 +374,7 @@ onUnmounted(() => clearTimeout(debounceTimer))
       </nav>
     </section>
 
-    <button v-if="estaLogueado" type="button" class="cart-fab" :disabled="productosSeleccionados.length === 0"
+    <button v-if="estaLogueado || productosSeleccionados.length > 0" type="button" class="cart-fab" :disabled="productosSeleccionados.length === 0"
       :title="`Ver carrito (${productosSeleccionados.length})`" aria-label="Ver carrito" @click="abrirModalCarrito">
       <i class="bi bi-cart3"></i>
       <span v-if="productosSeleccionados.length" class="cart-fab__count">{{ productosSeleccionados.length }}</span>
@@ -378,7 +385,7 @@ onUnmounted(() => clearTimeout(debounceTimer))
       <div class="modal-dialog modal-xl modal-dialog-scrollable">
         <div class="modal-content">
           <div class="modal-header">
-            <h5 id="modalCarritoLabel" class="modal-title"><i class="bi bi-cart3 me-2"></i>Carrito de venta</h5>
+            <h5 id="modalCarritoLabel" class="modal-title"><i class="bi bi-cart3 me-2"></i>{{ esStaff ? 'Carrito de venta' : 'Mi carrito' }}</h5>
             <button type="button" class="btn-close" aria-label="Cerrar" @click="cerrarModalCarrito"></button>
           </div>
           <div class="modal-body">
@@ -418,7 +425,7 @@ onUnmounted(() => clearTimeout(debounceTimer))
             <div class="d-flex align-items-center gap-3">
               <span class="amount">Total: {{ formatoPrecio(totalVenta) }}</span>
               <button type="button" class="btn btn-success" :disabled="!productosSeleccionados.length" @click="irACrearVenta">
-                Continuar <i class="bi bi-arrow-right ms-1"></i>
+                {{ esStaff ? 'Continuar venta' : (estaLogueado ? 'Finalizar compra' : 'Iniciar sesión para comprar') }} <i class="bi bi-arrow-right ms-1"></i>
               </button>
             </div>
           </div>

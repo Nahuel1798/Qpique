@@ -28,6 +28,24 @@ const routes = [
     meta: { requiresAuth: true, roles: ['Administrador', 'Empleado'] }
   },
   {
+    path: '/comprar',
+    name: 'comprar',
+    component: () => import('../views/VentaCreateView.vue'),
+    meta: { requiresAuth: true, roles: ['Cliente'] }
+  },
+  {
+    path: '/comprar/pago',
+    name: 'pago',
+    component: () => import('../views/PagoView.vue'),
+    meta: { requiresAuth: true, roles: ['Cliente'] }
+  },
+  {
+    path: '/mis-compras',
+    name: 'mis-compras',
+    component: () => import('../views/MisComprasView.vue'),
+    meta: { requiresAuth: true, roles: ['Cliente'] }
+  },
+  {
     path: '/ventas/ganancias',
     name: 'ganancias',
     component: () => import('../views/GananciasView.vue'),

@@ -33,6 +33,9 @@ function logout() {
         <ul class="navbar-nav app-nav flex-lg-row ms-lg-4 me-auto">
           <li class="nav-item"><RouterLink class="nav-link" to="/">Inicio</RouterLink></li>
           <li class="nav-item"><RouterLink class="nav-link" to="/productos">Productos</RouterLink></li>
+          <li v-if="auth.isCliente.value" class="nav-item">
+            <RouterLink class="nav-link" to="/mis-compras">Mis compras</RouterLink>
+          </li>
           <li class="nav-item"><RouterLink class="nav-link" to="/nosotros">Nosotros</RouterLink></li>
           <li class="nav-item"><RouterLink class="nav-link" to="/contacto">Contacto</RouterLink></li>
         </ul>
@@ -52,6 +55,9 @@ function logout() {
                 </li>
                 <li>
                   <RouterLink class="dropdown-item" to="/perfil"><i class="bi bi-person me-2"></i>Mi perfil</RouterLink>
+                </li>
+                <li v-if="auth.isCliente.value">
+                  <RouterLink class="dropdown-item" to="/mis-compras"><i class="bi bi-bag-check me-2"></i>Mis compras</RouterLink>
                 </li>
                 <li>
                   <button type="button" class="dropdown-item" @click="logout">
